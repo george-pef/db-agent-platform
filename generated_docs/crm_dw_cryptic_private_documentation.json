@@ -1,0 +1,3457 @@
+{
+  "tables": [
+    {
+      "table_name": "M_CAL",
+      "inferred_business_entity": "Calendar",
+      "table_description": "This table serves as a calendar reference, detailing various date attributes including weekdays, months, and holidays.",
+      "columns": [
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "20180101",
+            "20180102",
+            "20180103"
+          ],
+          "business_description": "A unique identifier for each date in the calendar.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FULL_DT",
+          "inferred_business_name": "Full Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-01-01, Max=2026-06-21, Distinct=3094, Nulls=0/3094]"
+          ],
+          "business_description": "The complete date representation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DY_WK",
+          "inferred_business_name": "Day of Week",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=7, Distinct=7]"
+          ],
+          "business_description": "The day of the week represented as an integer (1=Monday, 2=Tuesday, etc.).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DY_NM",
+          "inferred_business_name": "Day Name",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "Δευτέρα",
+            "Τρίτη",
+            "Τετάρτη"
+          ],
+          "business_description": "The name of the day in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DY_MON",
+          "inferred_business_name": "Day of Month",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=31, Distinct=31]"
+          ],
+          "business_description": "The day of the month represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DY_YR",
+          "inferred_business_name": "Day of Year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=366, Distinct=366]"
+          ],
+          "business_description": "The day of the year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "WK_YR",
+          "inferred_business_name": "Week of Year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=53, Distinct=53]"
+          ],
+          "business_description": "The week of the year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MON_NUM",
+          "inferred_business_name": "Month Number",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=12, Distinct=12]"
+          ],
+          "business_description": "The month of the year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MON_NM",
+          "inferred_business_name": "Month Name",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "Ιανουάριος",
+            "Φεβρουάριος",
+            "Μάρτιος"
+          ],
+          "business_description": "The name of the month in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "QTR",
+          "inferred_business_name": "Quarter",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=4, Distinct=4]"
+          ],
+          "business_description": "The quarter of the year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "QTR_NM",
+          "inferred_business_name": "Quarter Name",
+          "data_type": "VARCHAR(2)",
+          "sample_values": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "business_description": "The designation of the quarter (e.g., Q1, Q2).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "YR",
+          "inferred_business_name": "Year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "2018",
+            "2019",
+            "2020",
+            "[Integer Stats: Min=2018, Max=2026, Distinct=9]"
+          ],
+          "business_description": "The year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "WKND_FL",
+          "inferred_business_name": "Weekend Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "A flag indicating whether the date falls on a weekend (1=True, 0=False).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "HLDY_FL",
+          "inferred_business_name": "Holiday Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "A flag indicating whether the date is a holiday (1=True, 0=False).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "HLDY_NM",
+          "inferred_business_name": "Holiday Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Πρωτοχρονιά",
+            "Θεοφάνεια",
+            "Εθνική Εορτή"
+          ],
+          "business_description": "The name of the holiday in Greek, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FSC_YR",
+          "inferred_business_name": "Fiscal Year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "2018",
+            "2019",
+            "2020",
+            "[Integer Stats: Min=2018, Max=2026, Distinct=9]"
+          ],
+          "business_description": "The fiscal year represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FSC_QTR",
+          "inferred_business_name": "Fiscal Quarter",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=4, Distinct=4]"
+          ],
+          "business_description": "The fiscal quarter represented as an integer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_TRX",
+      "inferred_business_entity": "Transaction",
+      "table_description": "This table records transactions, detailing the involved accounts, customers, channels, and other related information.",
+      "columns": [
+        {
+          "column_name": "TRX_NO",
+          "inferred_business_name": "Transaction Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "357",
+            "2842",
+            "3601"
+          ],
+          "business_description": "A unique identifier for each transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_ID",
+          "inferred_business_name": "Transaction ID",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "TXN99999999",
+            "TXN99999999",
+            "TXN99999999"
+          ],
+          "business_description": "A unique alphanumeric identifier for the transaction, consistent across records.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "A reference to the date on which the transaction occurred.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NO",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_ACCT.ACCT_NO]"
+          ],
+          "business_description": "A reference to the account involved in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "A reference to the customer associated with the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_TP_NO",
+          "inferred_business_name": "Transaction Type Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_TRXTP.TRX_TP_NO]"
+          ],
+          "business_description": "A reference to the type of transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_NO",
+          "inferred_business_name": "Channel Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CHNL.CHNL_NO]"
+          ],
+          "business_description": "A reference to the channel through which the transaction was conducted.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_BRNCH.BRNCH_NO]"
+          ],
+          "business_description": "A reference to the branch where the transaction took place.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_NO",
+          "inferred_business_name": "Currency Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CURR.CURR_NO]"
+          ],
+          "business_description": "A reference to the currency used in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CPTY_ACCT",
+          "inferred_business_name": "Counterparty Account",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "GR99999999999999",
+            "GR99999999999999",
+            "GR99999999999999"
+          ],
+          "business_description": "The account number of the counterparty involved in the transaction, typically in IBAN format.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "AMT",
+          "inferred_business_name": "Transaction Amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=5.00, Max=2999.99]"
+          ],
+          "business_description": "The amount of money involved in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "AMT_BAS_CURR",
+          "inferred_business_name": "Amount in Base Currency",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=4.63, Max=3289.53]"
+          ],
+          "business_description": "The amount converted to the base currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FEE_AMT",
+          "inferred_business_name": "Fee Amount",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=5.00]"
+          ],
+          "business_description": "Any fees associated with the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FX_RT",
+          "inferred_business_name": "Foreign Exchange Rate",
+          "data_type": "DECIMAL(14,6)",
+          "sample_values": [
+            "[Numeric Range: Min=0.850010, Max=1.149995]"
+          ],
+          "business_description": "The exchange rate applied to the transaction, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BAL_AFT",
+          "inferred_business_name": "Balance After Transaction",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.04, Max=29999.99]"
+          ],
+          "business_description": "The account balance after the transaction has been processed.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_TS",
+          "inferred_business_name": "Transaction Timestamp",
+          "data_type": "DATETIME",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 00:01:16, Max=2026-06-21 23:57:54, Distinct=582595, Nulls=0/585320]"
+          ],
+          "business_description": "The exact date and time when the transaction took place.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_ACBAL",
+      "inferred_business_entity": "Account Balance",
+      "table_description": "This table records account balances at specific dates, providing insights into financial status over time.",
+      "columns": [
+        {
+          "column_name": "BAL_NO",
+          "inferred_business_name": "Balance Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "A unique identifier for each balance record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "A reference to the date of the balance record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NO",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_ACCT.ACCT_NO]"
+          ],
+          "business_description": "A reference to the account for which the balance is recorded.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "A reference to the customer associated with the account balance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_PROD.PROD_NO]"
+          ],
+          "business_description": "A reference to the product associated with the account balance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_BRNCH.BRNCH_NO]"
+          ],
+          "business_description": "A reference to the branch associated with the account balance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_NO",
+          "inferred_business_name": "Currency Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CURR.CURR_NO]"
+          ],
+          "business_description": "A reference to the currency of the account balance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OPN_BAL",
+          "inferred_business_name": "Opening Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=171267.27]"
+          ],
+          "business_description": "The balance at the start of the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CLS_BAL",
+          "inferred_business_name": "Closing Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=196380.76]"
+          ],
+          "business_description": "The balance at the end of the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "AVG_BAL",
+          "inferred_business_name": "Average Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=77.67, Max=182236.82]"
+          ],
+          "business_description": "The average balance over the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MIN_BAL",
+          "inferred_business_name": "Minimum Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=64.68, Max=162450.22]"
+          ],
+          "business_description": "The lowest balance recorded during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MAX_BAL",
+          "inferred_business_name": "Maximum Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=88.20, Max=221462.51]"
+          ],
+          "business_description": "The highest balance recorded during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TOT_CR",
+          "inferred_business_name": "Total Credits",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=40858.64]"
+          ],
+          "business_description": "The total amount credited to the account during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TOT_DR",
+          "inferred_business_name": "Total Debits",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.01, Max=26451.59]"
+          ],
+          "business_description": "The total amount debited from the account during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_CNT",
+          "inferred_business_name": "Transaction Count",
+          "data_type": "INT",
+          "sample_values": [
+            "7",
+            "18",
+            "31",
+            "[Integer Stats: Min=0, Max=45, Distinct=46]"
+          ],
+          "business_description": "The total number of transactions recorded during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INT_ACCR",
+          "inferred_business_name": "Interest Accrued",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.01, Max=306.15]"
+          ],
+          "business_description": "The interest accrued on the account during the period.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CLS_BAL_BAS",
+          "inferred_business_name": "Closing Balance in Base Currency",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=196380.76]"
+          ],
+          "business_description": "The closing balance expressed in the base currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_CUACR",
+      "inferred_business_entity": "Customer-Account Relationship",
+      "table_description": "This table captures the relationships between customers and accounts, including details about ownership percentages and relationship types.",
+      "columns": [
+        {
+          "column_name": "REL_NO",
+          "inferred_business_name": "Relationship Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "1",
+            "3",
+            "4"
+          ],
+          "business_description": "A unique identifier for each customer-account relationship record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "A reference to the customer involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NO",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_ACCT.ACCT_NO]"
+          ],
+          "business_description": "A reference to the account involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "REL_TP_NO",
+          "inferred_business_name": "Relationship Type Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_RELTP.REL_TP_NO]"
+          ],
+          "business_description": "A reference to the type of relationship (e.g., primary, joint).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STRT_DT_NO",
+          "inferred_business_name": "Start Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "A reference to the start date of the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "END_DT_NO",
+          "inferred_business_name": "End Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "A reference to the end date of the relationship, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OWN_PCT",
+          "inferred_business_name": "Ownership Percentage",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [
+            "[Numeric Range: Min=50.00, Max=100.00]"
+          ],
+          "business_description": "The percentage of ownership that the customer has in the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PRIM_FL",
+          "inferred_business_name": "Primary Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "A flag indicating whether this is the primary relationship for the customer (1=True, 0=False).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "A flag indicating whether the relationship is currently active (1=True).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_CINTR",
+      "inferred_business_entity": "Customer Interaction",
+      "table_description": "This table stores records of customer interactions, detailing the nature of each interaction, the involved parties, and the outcomes.",
+      "columns": [
+        {
+          "column_name": "INTR_NO",
+          "inferred_business_name": "Interaction Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "429",
+            "618",
+            "742"
+          ],
+          "business_description": "Unique identifier for each customer interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INTR_ID",
+          "inferred_business_name": "Interaction ID",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "INT9999999",
+            "INT9999999",
+            "INT9999999"
+          ],
+          "business_description": "Identifier for the interaction, formatted as a string starting with 'INT'.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "Foreign key referencing the date of the interaction from the Calendar table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "Foreign key referencing the customer involved in the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "EMP_NO",
+          "inferred_business_name": "Employee Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_EMP.EMP_NO]"
+          ],
+          "business_description": "Foreign key referencing the employee handling the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_NO",
+          "inferred_business_name": "Channel Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CHNL.CHNL_NO]"
+          ],
+          "business_description": "Foreign key referencing the channel through which the interaction took place.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_BRNCH.BRNCH_NO]"
+          ],
+          "business_description": "Foreign key referencing the branch where the interaction occurred.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPGN_NO",
+          "inferred_business_name": "Campaign Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CMPGN.CMPGN_NO]"
+          ],
+          "business_description": "Foreign key referencing the campaign associated with the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INTR_TP",
+          "inferred_business_name": "Interaction Type",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "General Feedback",
+            "Account Update",
+            "Inquiry"
+          ],
+          "business_description": "The type of interaction that occurred, such as feedback or inquiries.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INTR_SUBJ",
+          "inferred_business_name": "Interaction Subject",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Αναφορά ύποπτης συναλλαγής",
+            "Ερώτημα για επιτόκια",
+            "Αίτημα νέας κάρτας"
+          ],
+          "business_description": "The subject or topic of the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INTR_OUTC",
+          "inferred_business_name": "Interaction Outcome",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Pending",
+            "Closed - No Action",
+            "Resolved"
+          ],
+          "business_description": "The outcome of the interaction, indicating its resolution status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DUR_MNS",
+          "inferred_business_name": "Duration in Minutes",
+          "data_type": "DECIMAL(8,2)",
+          "sample_values": [
+            "[Numeric Range: Min=2.00, Max=45.00]"
+          ],
+          "business_description": "The duration of the interaction in minutes.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SAT_SCR",
+          "inferred_business_name": "Satisfaction Score",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "4",
+            "5",
+            "9"
+          ],
+          "business_description": "The customer satisfaction score provided after the interaction, ranging from 1 to 10.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "RSLV_FL",
+          "inferred_business_name": "Resolution Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Flag indicating whether the interaction was resolved (1) or not (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INTR_TS",
+          "inferred_business_name": "Interaction Timestamp",
+          "data_type": "DATETIME",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 11:17:00, Max=2026-06-21 17:32:00, Distinct=5973, Nulls=0/6000]"
+          ],
+          "business_description": "The timestamp of when the interaction occurred.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_CMRSP",
+      "inferred_business_entity": "Customer Response",
+      "table_description": "This table stores records of customer responses to campaigns, detailing the nature of the response and financial implications.",
+      "columns": [
+        {
+          "column_name": "RESP_NO",
+          "inferred_business_name": "Response Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "733",
+            "1097",
+            "1691"
+          ],
+          "business_description": "Unique identifier for each customer response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "Foreign key referencing the date of the response from the Calendar table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "Foreign key referencing the customer who made the response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPGN_NO",
+          "inferred_business_name": "Campaign Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CMPGN.CMPGN_NO]"
+          ],
+          "business_description": "Foreign key referencing the campaign related to the response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_NO",
+          "inferred_business_name": "Channel Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CHNL.CHNL_NO]"
+          ],
+          "business_description": "Foreign key referencing the channel through which the response was made.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_PROD.PROD_NO]"
+          ],
+          "business_description": "Foreign key referencing the product associated with the response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "RESP_TP",
+          "inferred_business_name": "Response Type",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Clicked",
+            "Sent",
+            "Opened"
+          ],
+          "business_description": "Type of response given by the customer, such as clicks or opens.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "RESP",
+          "inferred_business_name": "Response Value",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Value indicating the response, typically binary (1 or 0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CONV",
+          "inferred_business_name": "Conversion Value",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "business_description": "Value indicating whether the response led to a conversion (1) or not (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "REV_GEN",
+          "inferred_business_name": "Revenue Generated",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=4998.69]"
+          ],
+          "business_description": "The revenue generated from the response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CST",
+          "inferred_business_name": "Cost",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.50, Max=15.00]"
+          ],
+          "business_description": "The cost associated with the response.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "T_LNPMT",
+      "inferred_business_entity": "Loan Payment",
+      "table_description": "This table stores records of loan payments made by customers, including payment amounts and outstanding balances.",
+      "columns": [
+        {
+          "column_name": "LN_PMT_NO",
+          "inferred_business_name": "Loan Payment Number",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "5",
+            "38",
+            "40"
+          ],
+          "business_description": "Unique identifier for each loan payment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_NO",
+          "inferred_business_name": "Date Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CAL.DT_NO]"
+          ],
+          "business_description": "Foreign key referencing the date of the loan payment from the Calendar table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NO",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_ACCT.ACCT_NO]"
+          ],
+          "business_description": "Foreign key referencing the account for which the payment is made.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CUST.CUST_NO]"
+          ],
+          "business_description": "Foreign key referencing the customer making the payment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_PROD.PROD_NO]"
+          ],
+          "business_description": "Foreign key referencing the product related to the payment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_NO",
+          "inferred_business_name": "Currency Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CURR.CURR_NO]"
+          ],
+          "business_description": "Foreign key referencing the currency used for the payment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PMT_NUM",
+          "inferred_business_name": "Payment Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Indicates the sequence number of the payment made for the loan.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PMT_AMT",
+          "inferred_business_name": "Payment Amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=100.08, Max=2617.34]"
+          ],
+          "business_description": "The total amount paid in the loan payment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PRNC_AMT",
+          "inferred_business_name": "Principal Amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=100.00, Max=1499.97]"
+          ],
+          "business_description": "The portion of the payment that goes towards the principal balance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INT_AMT",
+          "inferred_business_name": "Interest Amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=1194.46]"
+          ],
+          "business_description": "The portion of the payment that goes towards interest.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OUTST_BAL",
+          "inferred_business_name": "Outstanding Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=199133.10]"
+          ],
+          "business_description": "The remaining balance on the loan after the payment is applied.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LT_FL",
+          "inferred_business_name": "Late Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "business_description": "Flag indicating whether the payment is late (1) or not (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DYS_LT",
+          "inferred_business_name": "Days Late",
+          "data_type": "INT",
+          "sample_values": [
+            "0",
+            "17",
+            "12"
+          ],
+          "business_description": "The number of days the payment is late, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_ACCT",
+      "inferred_business_entity": "Account",
+      "table_description": "This table stores information related to customer accounts, including account details, status, and associated entities.",
+      "columns": [
+        {
+          "column_name": "ACCT_NO",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "15",
+            "36"
+          ],
+          "business_description": "Unique identifier for each account record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_ID",
+          "inferred_business_name": "Account ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "ACC9999999",
+            "ACC9999999",
+            "ACC9999999"
+          ],
+          "business_description": "Identifier for the account used for tracking or referencing purposes.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NUM",
+          "inferred_business_name": "Account Number Format",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "GR999999999999999999",
+            "GR999999999999999999",
+            "GR999999999999999999"
+          ],
+          "business_description": "Account number in a specific format, often an IBAN or similar structure.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "IBAN",
+          "inferred_business_name": "IBAN Format",
+          "data_type": "VARCHAR(34)",
+          "sample_values": [
+            "GR9999999999999999999",
+            "GR9999999999999999999",
+            "GR9999999999999999999"
+          ],
+          "business_description": "International Bank Account Number associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_NM",
+          "inferred_business_name": "Account Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [],
+          "business_description": "Name associated with the account, typically the customer's name or business name.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the ACCT_NM column represent?"
+        },
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_PROD.PROD_NO]"
+          ],
+          "business_description": "Foreign key referencing the product associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_BRNCH.BRNCH_NO]"
+          ],
+          "business_description": "Foreign key referencing the branch where the account is held.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_NO",
+          "inferred_business_name": "Currency Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CURR.CURR_NO]"
+          ],
+          "business_description": "Foreign key referencing the currency used for the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STAT_NO",
+          "inferred_business_name": "Status Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_ACST.STAT_NO]"
+          ],
+          "business_description": "Foreign key referencing the current status of the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_OPN_DT",
+          "inferred_business_name": "Account Opening Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-01, Max=2026-06-21, Distinct=6245, Nulls=0/18001]"
+          ],
+          "business_description": "Date when the account was opened.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACCT_CLS_DT",
+          "inferred_business_name": "Account Closing Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2009-02-27, Max=2026-06-21, Distinct=621, Nulls=17304/18001]"
+          ],
+          "business_description": "Date when the account was closed, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INT_RT",
+          "inferred_business_name": "Interest Rate",
+          "data_type": "DECIMAL(7,4)",
+          "sample_values": [
+            "[Numeric Range: Min=0.0010, Max=0.0800]"
+          ],
+          "business_description": "Interest rate applied to the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CRD_LMT",
+          "inferred_business_name": "Credit Limit",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=500.44, Max=14999.69]"
+          ],
+          "business_description": "Credit limit associated with the account, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OVD_LMT",
+          "inferred_business_name": "Overdraft Limit",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.26, Max=2999.91]"
+          ],
+          "business_description": "Overdraft limit associated with the account, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "JNT_ACCT_FL",
+          "inferred_business_name": "Joint Account Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "business_description": "Flag indicating whether the account is a joint account (1) or not (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_EFF_DT",
+          "inferred_business_name": "SCD Effective Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/18001]"
+          ],
+          "business_description": "Effective date for the current record version in a slowly changing dimension context.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_END_DT",
+          "inferred_business_name": "SCD End Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/18001]"
+          ],
+          "business_description": "End date for the current record version in a slowly changing dimension context, indicating it's current.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_IS_CUR",
+          "inferred_business_name": "SCD Is Current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Flag indicating if this record is the current version in a slowly changing dimension context.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_VER",
+          "inferred_business_name": "SCD Version",
+          "data_type": "INT",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Version number for tracking changes in a slowly changing dimension context.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_BRNCH",
+      "inferred_business_entity": "Branch",
+      "table_description": "The M_BRNCH table stores information about branches, including their identification, geographical location, and operational status.",
+      "columns": [
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "29",
+            "33",
+            "60"
+          ],
+          "business_description": "A unique identifier for each branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_ID",
+          "inferred_business_name": "Branch ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "BR9999",
+            "BR9999",
+            "BR9999"
+          ],
+          "business_description": "A unique code assigned to each branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_CD",
+          "inferred_business_name": "Branch Code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "B-9999",
+            "B-9999",
+            "B-9999"
+          ],
+          "business_description": "A code representing the branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NM",
+          "inferred_business_name": "Branch Name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [
+            "Κατάστημα Aaaaa 9",
+            "Κατάστημα Aaaaaaaa 9",
+            "Κατάστημα Aaaaaaaaaaa 9"
+          ],
+          "business_description": "The name of the branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_TP",
+          "inferred_business_name": "Branch Type",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Digital",
+            "Sub",
+            "Main"
+          ],
+          "business_description": "Type of branch, indicating its operational model.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "GEO_NO",
+          "inferred_business_name": "Geographical Location Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_GEO.GEO_NO]"
+          ],
+          "business_description": "Reference to geographical information for the branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TEL",
+          "inferred_business_name": "Branch Phone Number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "+999999999999",
+            "9999999999",
+            "9999999999"
+          ],
+          "business_description": "Contact phone number for the branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OPN_DT",
+          "inferred_business_name": "Opening Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1995-10-06, Max=2022-11-02, Distinct=59, Nulls=0/60]"
+          ],
+          "business_description": "The date when the branch was opened.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicator of whether the branch is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_CHNL",
+      "inferred_business_entity": "Channel",
+      "table_description": "The M_CHNL table contains information about various channels used for customer interaction and transactions.",
+      "columns": [
+        {
+          "column_name": "CHNL_NO",
+          "inferred_business_name": "Channel Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each channel.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_CD",
+          "inferred_business_name": "Channel Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "BR",
+            "ATM",
+            "MOBILE"
+          ],
+          "business_description": "A code representing the type of channel.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_NM",
+          "inferred_business_name": "Channel Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κατάστημα",
+            "ATM",
+            "Mobile App"
+          ],
+          "business_description": "The name of the channel.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_CAT",
+          "inferred_business_name": "Channel Category",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Physical",
+            "Digital",
+            "Assisted"
+          ],
+          "business_description": "Category of the channel indicating its nature.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicator of whether the channel is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_CURR",
+      "inferred_business_entity": "Currency",
+      "table_description": "The M_CURR table stores information about different currencies used in transactions.",
+      "columns": [
+        {
+          "column_name": "CURR_NO",
+          "inferred_business_name": "Currency Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_CD",
+          "inferred_business_name": "Currency Code",
+          "data_type": "CHAR(3)",
+          "sample_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "business_description": "The code representing the currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_NM",
+          "inferred_business_name": "Currency Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ευρώ",
+            "Δολάριο ΗΠΑ",
+            "Λίρα Αγγλίας"
+          ],
+          "business_description": "The full name of the currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CURR_SYM",
+          "inferred_business_name": "Currency Symbol",
+          "data_type": "VARCHAR(5)",
+          "sample_values": [
+            "€",
+            "$",
+            "£"
+          ],
+          "business_description": "Symbol used to represent the currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BAS_CURR_FL",
+          "inferred_business_name": "Base Currency Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether this currency is the base currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_CUST",
+      "inferred_business_entity": "Customer",
+      "table_description": "The M_CUST table contains detailed information about customers, including personal and contact details.",
+      "columns": [
+        {
+          "column_name": "CUST_NO",
+          "inferred_business_name": "Customer Number",
+          "data_type": "INT",
+          "sample_values": [
+            "5875",
+            "5267",
+            "7597"
+          ],
+          "business_description": "Unique identifier for each customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_ID",
+          "inferred_business_name": "Customer ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "CUST999999",
+            "CUST999999",
+            "CUST999999"
+          ],
+          "business_description": "A unique code assigned to each customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CUST_TP",
+          "inferred_business_name": "Customer Type",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Individual",
+            "Corporate"
+          ],
+          "business_description": "Type of customer, indicating whether they are an individual or a corporate entity.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FRST_NM",
+          "inferred_business_name": "First Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaaa",
+            "Aaaaa",
+            "Aaaaaaaaaaaaa"
+          ],
+          "business_description": "The first name of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LST_NM",
+          "inferred_business_name": "Last Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaa",
+            "Aaaaaa",
+            "Aaaaaa"
+          ],
+          "business_description": "The last name of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FULL_NM",
+          "inferred_business_name": "Full Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Aaaaaaaaa Aaaaaaaa",
+            "Aaaaa Aaaaaa",
+            "Aaaaaaaaaaaaa Aaaaaa"
+          ],
+          "business_description": "The full name of the customer, combining first and last names.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPNY_NM",
+          "inferred_business_name": "Company Name",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Aaaaaaaaaa-Aaaaaaaa",
+            "Aaaaaaaa, Aaaaaa aaa Aaaaaaaaa…",
+            "Aaaaaaaaaa-Aaaaaaaaaa"
+          ],
+          "business_description": "The name of the company associated with the customer, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DT_BRTH",
+          "inferred_business_name": "Date of Birth",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1940-01-02, Max=2007-12-29, Distinct=7672, Nulls=784/10000]"
+          ],
+          "business_description": "The date of birth of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "GNDR",
+          "inferred_business_name": "Gender",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "F",
+            "M"
+          ],
+          "business_description": "The gender of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MRTL_STAT",
+          "inferred_business_name": "Marital Status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Married",
+            "Single",
+            "Widowed"
+          ],
+          "business_description": "The marital status of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TAX_ID",
+          "inferred_business_name": "Tax ID",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "999999999",
+            "999999999",
+            "999999999"
+          ],
+          "business_description": "The tax identification number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "NATL_ID",
+          "inferred_business_name": "National ID",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "999999999",
+            "999999999",
+            "999999999"
+          ],
+          "business_description": "The national identification number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "EML",
+          "inferred_business_name": "Email Address",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "aaaaaa.aaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaa99@aaaaaaa.aaa"
+          ],
+          "business_description": "Email address of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TEL",
+          "inferred_business_name": "Telephone Number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "9999999999",
+            "(+99) 9999 999999",
+            "9999999999"
+          ],
+          "business_description": "Telephone contact number for the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MOB",
+          "inferred_business_name": "Mobile Number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "(+99) 9999 999999",
+            "9999 999999",
+            "9999 999 999"
+          ],
+          "business_description": "Mobile contact number for the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OCC",
+          "inferred_business_name": "Occupation",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Δικηγόρος",
+            "Ιατρός",
+            "Συνταξιούχος"
+          ],
+          "business_description": "Occupation of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "INC_BRKT",
+          "inferred_business_name": "Income Bracket",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "<15K",
+            "30K-50K",
+            "50K-100K"
+          ],
+          "business_description": "Income bracket of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "EDU_LVL",
+          "inferred_business_name": "Education Level",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Διδακτορικό",
+            "Πτυχίο ΑΕΙ/ΤΕΙ",
+            "Δημοτικό"
+          ],
+          "business_description": "Education level of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "NAT",
+          "inferred_business_name": "Nationality",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ελληνική"
+          ],
+          "business_description": "Nationality of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SEG_NO",
+          "inferred_business_name": "Segmentation Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CSEG.SEG_NO]"
+          ],
+          "business_description": "Reference to customer segmentation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "GEO_NO",
+          "inferred_business_name": "Geographical Location Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_GEO.GEO_NO]"
+          ],
+          "business_description": "Reference to geographical information for the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "RSK_PRF",
+          "inferred_business_name": "Risk Profile",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Low",
+            "High",
+            "Medium"
+          ],
+          "business_description": "Risk profile classification of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "KYC_STAT",
+          "inferred_business_name": "KYC Status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Verified",
+            "Expired",
+            "Pending"
+          ],
+          "business_description": "Know Your Customer status for regulatory compliance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ONB_DT",
+          "inferred_business_name": "Onboarding Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-02, Max=2026-06-20, Distinct=5230, Nulls=0/10000]"
+          ],
+          "business_description": "The date when the customer was onboarded.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PREF_CHNL",
+          "inferred_business_name": "Preferred Channel",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "WEB",
+            "CALL",
+            "RM"
+          ],
+          "business_description": "The preferred channel of interaction for the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PREF_LANG",
+          "inferred_business_name": "Preferred Language",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "el"
+          ],
+          "business_description": "Preferred language of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MKT_CNST",
+          "inferred_business_name": "Marketing Consent",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether the customer has consented to marketing communications.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicator of whether the customer is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_EFF_DT",
+          "inferred_business_name": "SCD Effective Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/10000]"
+          ],
+          "business_description": "The date from which this version of the customer record became active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_END_DT",
+          "inferred_business_name": "SCD End Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/10000]"
+          ],
+          "business_description": "The date on which this version of the customer record expired.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_IS_CUR",
+          "inferred_business_name": "SCD Is Current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicator of whether this is the current version of the customer record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_VER",
+          "inferred_business_name": "SCD Version",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Version number for the slowly changing dimension record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_TRXTP",
+      "inferred_business_entity": "Transaction Type",
+      "table_description": "Stores various types of transactions that can occur in the system, including deposits, withdrawals, and transfers.",
+      "columns": [
+        {
+          "column_name": "TRX_TP_NO",
+          "inferred_business_name": "Transaction Type Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for the transaction type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_TP_CD",
+          "inferred_business_name": "Transaction Type Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "DEP",
+            "WD",
+            "TRF_IN"
+          ],
+          "business_description": "Code representing the type of transaction (e.g., deposit, withdrawal).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_TP_NM",
+          "inferred_business_name": "Transaction Type Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κατάθεση Μετρητών",
+            "Ανάληψη Μετρητών",
+            "Εισερχόμενο Έμβασμα"
+          ],
+          "business_description": "Human-readable name of the transaction type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRX_CAT",
+          "inferred_business_name": "Transaction Category",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "Credit",
+            "Debit"
+          ],
+          "business_description": "Category of the transaction (e.g., credit or debit).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DSCR",
+          "inferred_business_name": "Transaction Description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Κατάθεση μετρητών σε λογαριασμό",
+            "Ανάληψη μετρητών από λογαριασμό",
+            "Μεταφορά από άλλο λογαριασμό"
+          ],
+          "business_description": "Description of the transaction type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_PROD",
+      "inferred_business_entity": "Product",
+      "table_description": "Stores information about various banking products offered, including accounts, loans, and cards.",
+      "columns": [
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_ID",
+          "inferred_business_name": "Product ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "PRD0001",
+            "PRD0002",
+            "PRD0003"
+          ],
+          "business_description": "System identifier for the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_CD",
+          "inferred_business_name": "Product Code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "P-1001",
+            "P-1002",
+            "P-1003"
+          ],
+          "business_description": "A code representing the product, typically used in transactions.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_NM",
+          "inferred_business_name": "Product Name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [
+            "Λογαριασμός Ταμιευτηρίου",
+            "Λογαριασμός Όψεως",
+            "Προθεσμιακή Κατάθεση 3 μηνών"
+          ],
+          "business_description": "Human-readable name of the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_CAT",
+          "inferred_business_name": "Product Category",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Deposit",
+            "Loan",
+            "Card"
+          ],
+          "business_description": "Category of the product (e.g., deposit, loan, card).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_SUBCAT",
+          "inferred_business_name": "Product Subcategory",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Savings",
+            "Current",
+            "Term Deposit"
+          ],
+          "business_description": "Subcategory of the product under its main category.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_TP",
+          "inferred_business_name": "Product Type",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Savings Account",
+            "Current Account",
+            "Term Deposit"
+          ],
+          "business_description": "Type of the product being offered.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BAS_INT_RT",
+          "inferred_business_name": "Base Interest Rate",
+          "data_type": "DECIMAL(7,4)",
+          "sample_values": [
+            "[Numeric Range: Min=0.0000, Max=0.1990]"
+          ],
+          "business_description": "Base interest rate applicable to the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MIN_BAL",
+          "inferred_business_name": "Minimum Balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=5000.00]"
+          ],
+          "business_description": "Minimum balance required to maintain the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MTHLY_FEE",
+          "inferred_business_name": "Monthly Fee",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=8.00]"
+          ],
+          "business_description": "Monthly fee associated with the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ANNL_FEE",
+          "inferred_business_name": "Annual Fee",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=200.00]"
+          ],
+          "business_description": "Annual fee associated with the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LNCH_DT",
+          "inferred_business_name": "Launch Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2010-06-24, Max=2023-12-18, Distinct=25, Nulls=0/25]"
+          ],
+          "business_description": "The date when the product was launched.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicates if the product is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DSCR",
+          "inferred_business_name": "Description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Τραπεζικό προϊόν κατηγορίας Deposit",
+            "Τραπεζικό προϊόν κατηγορίας Loan",
+            "Τραπεζικό προϊόν κατηγορίας Card"
+          ],
+          "business_description": "Description of the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_RELTP",
+      "inferred_business_entity": "Relationship Type",
+      "table_description": "Stores information about the types of relationships customers can have with their accounts, such as primary, joint, or authorized signer.",
+      "columns": [
+        {
+          "column_name": "REL_TP_NO",
+          "inferred_business_name": "Relationship Type Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for the relationship type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "REL_TP_CD",
+          "inferred_business_name": "Relationship Type Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "PRIMARY",
+            "JOINT",
+            "AUTHORIZED"
+          ],
+          "business_description": "Code representing the relationship type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "REL_TP_NM",
+          "inferred_business_name": "Relationship Type Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κύριος Δικαιούχος",
+            "Συνδικαιούχος",
+            "Εξουσιοδοτημένος"
+          ],
+          "business_description": "Human-readable name for the relationship type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DSCR",
+          "inferred_business_name": "Description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Ο βασικός κάτοχος του λογαριασμού",
+            "Συνδικαιούχος σε κοινό λογαριασμό",
+            "Έχει δικαίωμα κίνησης χωρίς να είναι κάτοχος"
+          ],
+          "business_description": "Description of the relationship type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_CMPGN",
+      "inferred_business_entity": "Campaign",
+      "table_description": "Stores information about marketing campaigns designed to promote products and services to customers.",
+      "columns": [
+        {
+          "column_name": "CMPGN_NO",
+          "inferred_business_name": "Campaign Number",
+          "data_type": "INT",
+          "sample_values": [
+            "2",
+            "5",
+            "6"
+          ],
+          "business_description": "Unique identifier for the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPGN_ID",
+          "inferred_business_name": "Campaign ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "CMP9999",
+            "CMP9999",
+            "CMP9999",
+            "CMP9999"
+          ],
+          "business_description": "System identifier for the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPGN_NM",
+          "inferred_business_name": "Campaign Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Καμπάνια Aaaaaaaa aaaa aaaaaaa…",
+            "Καμπάνια Aaaaaaaa aaaaaaaaaa a…",
+            "Καμπάνια Aaaaaaaa aaaaaaaaaaa …",
+            "CMP9999"
+          ],
+          "business_description": "Human-readable name of the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CMPGN_TP",
+          "inferred_business_name": "Campaign Type",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Email",
+            "Outbound Call",
+            "Direct Mail"
+          ],
+          "business_description": "Type of the campaign (e.g., email, call, direct mail).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CHNL_NO",
+          "inferred_business_name": "Channel Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_CHNL.CHNL_NO]"
+          ],
+          "business_description": "Identifier for the channel through which the campaign is conducted.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PROD_NO",
+          "inferred_business_name": "Product Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_PROD.PROD_NO]"
+          ],
+          "business_description": "Identifier for the product associated with the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TRGT_SEG",
+          "inferred_business_name": "Target Segment",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "MASS_AFF",
+            "AFFLUENT",
+            "MASS"
+          ],
+          "business_description": "The target segment for the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "OBJ",
+          "inferred_business_name": "Objective",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Διατήρηση πελατών υψηλής αξίας",
+            "Αύξηση καταθέσεων",
+            "Προώθηση στεγαστικών δανείων"
+          ],
+          "business_description": "Objective of the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BDGT",
+          "inferred_business_name": "Budget",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=6146.72, Max=149754.67]"
+          ],
+          "business_description": "Budget allocated for the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STRT_DT",
+          "inferred_business_name": "Start Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-01-06, Max=2026-05-15, Distinct=78, Nulls=0/80]"
+          ],
+          "business_description": "Start date of the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "END_DT",
+          "inferred_business_name": "End Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-03-23, Max=2026-08-11, Distinct=79, Nulls=0/80]"
+          ],
+          "business_description": "End date of the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicates if the campaign is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_EMP",
+      "inferred_business_entity": "Employee",
+      "table_description": "This table stores information about employees, including their personal details, job titles, departmental affiliations, and employment status.",
+      "columns": [
+        {
+          "column_name": "EMP_NO",
+          "inferred_business_name": "Employee Number",
+          "data_type": "INT",
+          "sample_values": [
+            "119",
+            "146",
+            "150"
+          ],
+          "business_description": "Unique identifier for each employee in the organization.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "EMP_ID",
+          "inferred_business_name": "Employee ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "EMP99999",
+            "EMP99999",
+            "EMP99999"
+          ],
+          "business_description": "Identifier assigned to each employee, typically used for internal tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FRST_NM",
+          "inferred_business_name": "First Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaa",
+            "Aaaaaaaaa",
+            "Aaaaaaaa"
+          ],
+          "business_description": "The first name of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LST_NM",
+          "inferred_business_name": "Last Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaaa",
+            "Aaaaaaaaa",
+            "Aaaaaa"
+          ],
+          "business_description": "The last name of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "FULL_NM",
+          "inferred_business_name": "Full Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Aaaa Aaaaaaaaa",
+            "Aaaaaaaaa Aaaaaaaaa",
+            "Aaaaaaaa Aaaaaa"
+          ],
+          "business_description": "The full name of the employee, combining first and last names.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "JOB_TTL",
+          "inferred_business_name": "Job Title",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Private Banker",
+            "Relationship Manager",
+            "Loan Officer"
+          ],
+          "business_description": "The job title or position held by the employee within the company.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "DEPT",
+          "inferred_business_name": "Department",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Private Banking",
+            "Retail Banking",
+            "Credit"
+          ],
+          "business_description": "The department in which the employee works.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ROLE",
+          "inferred_business_name": "Role",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Private Banker",
+            "Relationship Manager",
+            "Loan Officer"
+          ],
+          "business_description": "The role of the employee within the organization, which may overlap with job title.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "BRNCH_NO",
+          "inferred_business_name": "Branch Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_BRNCH.BRNCH_NO]"
+          ],
+          "business_description": "Identifier for the branch where the employee works, linking to the Branch table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MGR_EMP_NO",
+          "inferred_business_name": "Manager Employee Number",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → M_EMP.EMP_NO]"
+          ],
+          "business_description": "Identifier for the employee's manager, linking back to the Employee table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "EML",
+          "inferred_business_name": "Email Address",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "aaaaaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaa.aaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaaa.aaaaaaaa@aaaaaaa.aa"
+          ],
+          "business_description": "Email address of the employee",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TEL",
+          "inferred_business_name": "Phone Number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "+99 9999 999999",
+            "9999 999 999",
+            "999 9999999"
+          ],
+          "business_description": "Phone number of the employee",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "HIRE_DT",
+          "inferred_business_name": "Hire Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2005-01-20, Max=2025-05-12, Distinct=394, Nulls=0/400]"
+          ],
+          "business_description": "The date when the employee was hired by the organization.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TERM_DT",
+          "inferred_business_name": "Termination Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-22, Max=2026-03-09, Distinct=21, Nulls=379/400]"
+          ],
+          "business_description": "The date when the employee's employment was terminated, if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_FL",
+          "inferred_business_name": "Active Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Indicator of whether the employee is currently active (1) or inactive (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_EFF_DT",
+          "inferred_business_name": "SCD Effective Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/400]"
+          ],
+          "business_description": "The date from which this version of the employee record became effective (Slowly Changing Dimension).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_END_DT",
+          "inferred_business_name": "SCD End Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/400]"
+          ],
+          "business_description": "The date on which this version of the employee record expires (Slowly Changing Dimension).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_IS_CUR",
+          "inferred_business_name": "SCD Is Current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicator of whether this record is the current version (1) or not (0) (Slowly Changing Dimension).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SCD_VER",
+          "inferred_business_name": "SCD Version",
+          "data_type": "INT",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Version counter for the employee record, incremented with each change (Slowly Changing Dimension).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_ACST",
+      "inferred_business_entity": "Account Status",
+      "table_description": "This table stores information about the status of accounts, including codes, names, and descriptions of various statuses.",
+      "columns": [
+        {
+          "column_name": "STAT_NO",
+          "inferred_business_name": "Status Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each account status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STAT_CD",
+          "inferred_business_name": "Status Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "ACT",
+            "DORM",
+            "FROZEN"
+          ],
+          "business_description": "Code representing the account status",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STAT_NM",
+          "inferred_business_name": "Status Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ενεργός",
+            "Αδρανής",
+            "Παγωμένος"
+          ],
+          "business_description": "Name of the account status in a specific language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "STAT_DSCR",
+          "inferred_business_name": "Status Description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Ο λογαριασμός λειτουργεί κανονικά",
+            "Καμία κίνηση πάνω από 12 μήνες",
+            "Δέσμευση λόγω νομικού/κανονιστικού ζητήματος"
+          ],
+          "business_description": "Description providing details about the account status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ACT_STAT_FL",
+          "inferred_business_name": "Active Status Flag",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Indicator of whether the status is currently active (1) or inactive (0).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_GEO",
+      "inferred_business_entity": "Geographical Location",
+      "table_description": "This table stores geographical information related to addresses, including city, region, country, and geographical coordinates.",
+      "columns": [
+        {
+          "column_name": "GEO_NO",
+          "inferred_business_name": "Geographical Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ADDR_LN1",
+          "inferred_business_name": "Address Line 1",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Aaaaaaaa Aaaaaa Aaaaa 99",
+            "Aaa. Aaaaaaaaaa 999",
+            "Aaaaaaaaaaaa 9"
+          ],
+          "business_description": "The first line of the address for the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "PST_CD",
+          "inferred_business_name": "Postal Code",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "999 99",
+            "ΤΚ 999 99",
+            "99999"
+          ],
+          "business_description": "Postal code associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CTY",
+          "inferred_business_name": "City",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Ηράκλειο",
+            "Καβάλα",
+            "Πάτρα"
+          ],
+          "business_description": "The city associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "RGN",
+          "inferred_business_name": "Region",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Κρήτη",
+            "Ανατολική Μακεδονία και Θράκη",
+            "Δυτική Ελλάδα"
+          ],
+          "business_description": "The region associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CTRY",
+          "inferred_business_name": "Country",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Ελλάδα"
+          ],
+          "business_description": "The country associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CTRY_CD",
+          "inferred_business_name": "Country Code",
+          "data_type": "CHAR(2)",
+          "sample_values": [
+            "GR"
+          ],
+          "business_description": "The ISO code representing the country of the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "CONT",
+          "inferred_business_name": "Continent",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Europe"
+          ],
+          "business_description": "The continent on which the geographical location is situated.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LAT",
+          "inferred_business_name": "Latitude",
+          "data_type": "DECIMAL(9,6)",
+          "sample_values": [
+            "[Numeric Range: Min=34.800637, Max=41.699923]"
+          ],
+          "business_description": "The latitude coordinate of the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "LON",
+          "inferred_business_name": "Longitude",
+          "data_type": "DECIMAL(9,6)",
+          "sample_values": [
+            "[Numeric Range: Min=19.300318, Max=28.199592]"
+          ],
+          "business_description": "The longitude coordinate of the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "M_CSEG",
+      "inferred_business_entity": "Customer Segmentation",
+      "table_description": "This table stores information regarding customer segments, including codes, names, descriptions, and tier levels.",
+      "columns": [
+        {
+          "column_name": "SEG_NO",
+          "inferred_business_name": "Segment Number",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SEG_CD",
+          "inferred_business_name": "Segment Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "MASS",
+            "MASS_AFF",
+            "AFFLUENT"
+          ],
+          "business_description": "Code representing the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SEG_NM",
+          "inferred_business_name": "Segment Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Mass Market",
+            "Mass Affluent",
+            "Affluent"
+          ],
+          "business_description": "Name of the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "SEG_DSCR",
+          "inferred_business_name": "Segment Description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Γενικό πελατολόγιο, χωρίς ειδικές απαιτήσεις",
+            "Πελάτες με αυξημένη αποταμίευση",
+            "Πελάτες υψηλού εισοδήματος"
+          ],
+          "business_description": "Description providing details about the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "TIER_LVL",
+          "inferred_business_name": "Tier Level",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Tier level of the customer segment, indicating its rank or status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MIN_REL_VAL",
+          "inferred_business_name": "Minimum Relative Value",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=1000000.00]"
+          ],
+          "business_description": "The minimum relative value associated with the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "MAX_REL_VAL",
+          "inferred_business_name": "Maximum Relative Value",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=10000.00, Max=100000000.00]"
+          ],
+          "business_description": "The maximum relative value associated with the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    }
+  ],
+  "overall_summary": "The database schema serves as a comprehensive data model for a financial or customer relationship management system, emphasizing the management of customers, accounts, transactions, and related entities. It encompasses various interconnected tables that capture essential information, including customer demographics, transaction records, account balances, and marketing campaigns. The well-defined foreign key relationships enhance data integrity and facilitate seamless analysis across different entities, ensuring a structured approach to data management that supports business operations and decision-making.",
+  "requires_human_feedback": true,
+  "relationships": [
+    {
+      "source_table": "T_TRX",
+      "source_column": "ACCT_NO",
+      "target_table": "M_ACCT",
+      "target_column": "ACCT_NO",
+      "relationship_label": "Transaction references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "BRNCH_NO",
+      "target_table": "M_BRNCH",
+      "target_column": "BRNCH_NO",
+      "relationship_label": "Transaction references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "CHNL_NO",
+      "target_table": "M_CHNL",
+      "target_column": "CHNL_NO",
+      "relationship_label": "Transaction references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "CURR_NO",
+      "target_table": "M_CURR",
+      "target_column": "CURR_NO",
+      "relationship_label": "Transaction references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Transaction references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Transaction references Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_TRX",
+      "source_column": "TRX_TP_NO",
+      "target_table": "M_TRXTP",
+      "target_column": "TRX_TP_NO",
+      "relationship_label": "Transaction references Transaction Type",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "ACCT_NO",
+      "target_table": "M_ACCT",
+      "target_column": "ACCT_NO",
+      "relationship_label": "Account Balance references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "BRNCH_NO",
+      "target_table": "M_BRNCH",
+      "target_column": "BRNCH_NO",
+      "relationship_label": "Account Balance references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "CURR_NO",
+      "target_table": "M_CURR",
+      "target_column": "CURR_NO",
+      "relationship_label": "Account Balance references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Account Balance references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Account Balance references Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_ACBAL",
+      "source_column": "PROD_NO",
+      "target_table": "M_PROD",
+      "target_column": "PROD_NO",
+      "relationship_label": "Account Balance references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CUACR",
+      "source_column": "ACCT_NO",
+      "target_table": "M_ACCT",
+      "target_column": "ACCT_NO",
+      "relationship_label": "Customer-Account Relationship references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CUACR",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Customer-Account Relationship references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CUACR",
+      "source_column": "END_DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Customer-Account Relationship references End Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CUACR",
+      "source_column": "REL_TP_NO",
+      "target_table": "M_RELTP",
+      "target_column": "REL_TP_NO",
+      "relationship_label": "Customer-Account Relationship references Relationship Type",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CUACR",
+      "source_column": "STRT_DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Customer-Account Relationship references Start Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "BRNCH_NO",
+      "target_table": "M_BRNCH",
+      "target_column": "BRNCH_NO",
+      "relationship_label": "Customer Interaction references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "CHNL_NO",
+      "target_table": "M_CHNL",
+      "target_column": "CHNL_NO",
+      "relationship_label": "Customer Interaction references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "CMPGN_NO",
+      "target_table": "M_CMPGN",
+      "target_column": "CMPGN_NO",
+      "relationship_label": "Customer Interaction references Campaign",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Customer Interaction references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Customer Interaction references Calendar",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CINTR",
+      "source_column": "EMP_NO",
+      "target_table": "M_EMP",
+      "target_column": "EMP_NO",
+      "relationship_label": "Customer Interaction references Employee",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CMRSP",
+      "source_column": "CHNL_NO",
+      "target_table": "M_CHNL",
+      "target_column": "CHNL_NO",
+      "relationship_label": "Customer Response references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CMRSP",
+      "source_column": "CMPGN_NO",
+      "target_table": "M_CMPGN",
+      "target_column": "CMPGN_NO",
+      "relationship_label": "Customer Response references Campaign",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CMRSP",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Customer Response references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CMRSP",
+      "source_column": "DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Customer Response references Calendar",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_CMRSP",
+      "source_column": "PROD_NO",
+      "target_table": "M_PROD",
+      "target_column": "PROD_NO",
+      "relationship_label": "Customer Response references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_LNPMT",
+      "source_column": "ACCT_NO",
+      "target_table": "M_ACCT",
+      "target_column": "ACCT_NO",
+      "relationship_label": "Loan Payment references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_LNPMT",
+      "source_column": "CURR_NO",
+      "target_table": "M_CURR",
+      "target_column": "CURR_NO",
+      "relationship_label": "Loan Payment references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_LNPMT",
+      "source_column": "CUST_NO",
+      "target_table": "M_CUST",
+      "target_column": "CUST_NO",
+      "relationship_label": "Loan Payment references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_LNPMT",
+      "source_column": "DT_NO",
+      "target_table": "M_CAL",
+      "target_column": "DT_NO",
+      "relationship_label": "Loan Payment references Calendar",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "T_LNPMT",
+      "source_column": "PROD_NO",
+      "target_table": "M_PROD",
+      "target_column": "PROD_NO",
+      "relationship_label": "Loan Payment references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_ACCT",
+      "source_column": "BRNCH_NO",
+      "target_table": "M_BRNCH",
+      "target_column": "BRNCH_NO",
+      "relationship_label": "Account references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_ACCT",
+      "source_column": "CURR_NO",
+      "target_table": "M_CURR",
+      "target_column": "CURR_NO",
+      "relationship_label": "Account references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_ACCT",
+      "source_column": "PROD_NO",
+      "target_table": "M_PROD",
+      "target_column": "PROD_NO",
+      "relationship_label": "Account references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_ACCT",
+      "source_column": "STAT_NO",
+      "target_table": "M_ACST",
+      "target_column": "STAT_NO",
+      "relationship_label": "Account references Account Status",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_BRNCH",
+      "source_column": "GEO_NO",
+      "target_table": "M_GEO",
+      "target_column": "GEO_NO",
+      "relationship_label": "Branch references Geographical Information",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_CUST",
+      "source_column": "GEO_NO",
+      "target_table": "M_GEO",
+      "target_column": "GEO_NO",
+      "relationship_label": "Customer references Geographical Information",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_CUST",
+      "source_column": "SEG_NO",
+      "target_table": "M_CSEG",
+      "target_column": "SEG_NO",
+      "relationship_label": "Customer references Customer Segmentation",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_CMPGN",
+      "source_column": "CHNL_NO",
+      "target_table": "M_CHNL",
+      "target_column": "CHNL_NO",
+      "relationship_label": "Campaign references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_CMPGN",
+      "source_column": "PROD_NO",
+      "target_table": "M_PROD",
+      "target_column": "PROD_NO",
+      "relationship_label": "Campaign references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_EMP",
+      "source_column": "BRNCH_NO",
+      "target_table": "M_BRNCH",
+      "target_column": "BRNCH_NO",
+      "relationship_label": "Employee belongs to Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "M_EMP",
+      "source_column": "MGR_EMP_NO",
+      "target_table": "M_EMP",
+      "target_column": "EMP_NO",
+      "relationship_label": "Employee manages Employee",
+      "relationship_source": "database_fk"
+    }
+  ]
+}

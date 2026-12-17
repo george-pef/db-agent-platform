@@ -1,0 +1,596 @@
+{
+ "input": "Dashboard of customer interactions by channel: number of interactions, resolution rate, duration and satisfaction",
+ "session_id": "sess-e26h26t3-mxcbwi65",
+ "intent": "dashboard",
+ "focus": "Customer interactions by channel including number of interactions, resolution rate, duration, and satisfaction",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Customer Interactions by Channel Overview",
+  "not_available": [],
+  "summary": [
+   "The total number of customer interactions is 6,000, with the Mobile App channel having the highest interactions at 1,036 and the Relationship Manager channel the lowest at 967.",
+   "The average satisfaction score across all interactions is 5.49, with the Τηλεφωνικό Κέντρο channel achieving the highest score of 5.61 and Κατάστημα the lowest at 5.41.",
+   "The share of resolved interactions is 75.02%, with the Relationship Manager channel having the highest resolution rate at 76.63% and the Mobile App the lowest at 74.13%."
+  ],
+  "summary_grounded": true,
+  "period": "2024-07 → 2026-06",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 0,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 2,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 6
+      }
+     ]
+    },
+    {
+     "name": "Channel Details",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 5,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 1,
+       "w": 7,
+       "h": 2,
+       "r": 0,
+       "c": 5
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: page 'Overview' did not fit: 2 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total number of customer interactions?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(interaction_key) AS total_interactions FROM fact_customer_interaction",
+   "columns": [
+    "total_interactions"
+   ],
+   "rows": [
+    [
+     6000
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 6000.0,
+    "label": "Total interactions",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Customer Interactions",
+   "insight": "The total number of customer interactions is 6,000.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average satisfaction score of customer interactions?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(satisfaction_score) AS average_satisfaction_score FROM fact_customer_interaction",
+   "columns": [
+    "average_satisfaction_score"
+   ],
+   "rows": [
+    [
+     5.486
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 5.486,
+    "label": "Average satisfaction score",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Satisfaction Score of Interactions",
+   "insight": "The average satisfaction score of customer interactions is 5.49.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer interactions where Is Resolved = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT (COUNT(CASE WHEN is_resolved = 1 THEN 1 END) / COUNT(*)) * 100 AS share_of_resolved_interactions FROM fact_customer_interaction",
+   "columns": [
+    "share_of_resolved_interactions"
+   ],
+   "rows": [
+    [
+     75.0167
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 75.0167,
+    "label": "Share of resolved interactions",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Share of Resolved Customer Interactions",
+   "insight": "The share of customer interactions that were resolved is 75.02%. This indicates that a majority of customer interactions are successfully resolved.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average duration in minutes of customer interactions?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(duration_minutes) AS average_duration FROM fact_customer_interaction",
+   "columns": [
+    "average_duration"
+   ],
+   "rows": [
+    [
+     23.26891
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 23.26891,
+    "label": "Average duration",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Duration of Customer Interactions",
+   "insight": "The average duration of customer interactions is 23.27 minutes.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the number of customer interactions per Channel Name? | What is the average satisfaction score per Channel Name? | What is the share of customer interactions where Is Resolved = 1 per Channel Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Customer Interactions by Channel\nSELECT dim_channel.channel_name, COUNT(fact_customer_interaction.interaction_key) AS interaction_count FROM fact_customer_interaction JOIN dim_channel ON fact_customer_interaction.channel_key = dim_channel.channel_key GROUP BY dim_channel.channel_name\n\n-- Average Satisfaction Score by Channel\nSELECT dim_channel.channel_name, AVG(fact_customer_interaction.satisfaction_score) AS average_satisfaction, COUNT(*) AS n_rows FROM fact_customer_interaction JOIN dim_channel ON fact_customer_interaction.channel_key = dim_channel.channel_key GROUP BY dim_channel.channel_name\n\n-- Resolved Share by Customer Interaction Channel\nSELECT dim_channel.channel_name, SUM(CASE WHEN fact_customer_interaction.is_resolved = 1 THEN 1 ELSE 0 END) / COUNT(*) * 100 AS resolved_share FROM fact_customer_interaction JOIN dim_channel ON fact_customer_interaction.channel_key = dim_channel.channel_key GROUP BY dim_channel.channel_name",
+   "columns": [
+    "Channel name",
+    "Customer Interactions by Channel",
+    "Average Satisfaction Score by Channel",
+    "Resolved Share by Customer Interaction Channel"
+   ],
+   "rows": [
+    [
+     "Mobile App",
+     1036.0,
+     5.4363,
+     74.1313
+    ],
+    [
+     "Internet Banking",
+     1014.0,
+     5.4438,
+     74.8521
+    ],
+    [
+     "Τηλεφωνικό Κέντρο",
+     1003.0,
+     5.6082,
+     75.7727
+    ],
+    [
+     "ATM",
+     998.0,
+     5.4639,
+     74.3487
+    ],
+    [
+     "Κατάστημα",
+     982.0,
+     5.4124,
+     74.4399
+    ],
+    [
+     "Relationship Manager",
+     967.0,
+     5.5543,
+     76.6287
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Mobile App",
+     "Internet Banking",
+     "Τηλεφωνικό Κέντρο",
+     "ATM",
+     "Κατάστημα",
+     "Relationship Manager"
+    ],
+    "series": [
+     {
+      "name": "Customer Interactions by Channel",
+      "metric": "Interaction count",
+      "values": [
+       1036.0,
+       1014.0,
+       1003.0,
+       998.0,
+       982.0,
+       967.0
+      ],
+      "value_format": "integer",
+      "purpose": "comparison",
+      "display": "bar"
+     },
+     {
+      "name": "Average Satisfaction Score by Channel",
+      "metric": "Average satisfaction",
+      "values": [
+       5.4363,
+       5.4438,
+       5.6082,
+       5.4639,
+       5.4124,
+       5.5543
+      ],
+      "value_format": "decimal",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Resolved Share by Customer Interaction Channel",
+      "metric": "Resolved share",
+      "values": [
+       74.1313,
+       74.8521,
+       75.7727,
+       74.3487,
+       74.4399,
+       76.6287
+      ],
+      "value_format": "percent",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "integer",
+    "x_label": "Channel name",
+    "y_label": "Interaction count"
+   },
+   "title": "Channel scorecard",
+   "insight": "The Mobile App channel has the highest number of customer interactions with 1,036, while the Relationship Manager channel has the lowest with 967 interactions. The highest average satisfaction score is for Τηλεφωνικό Κέντρο at 5.61, while the lowest is for Κατάστημα at 5.41. Other channels like Relationship Manager, ATM, Internet Banking, and Mobile App have scores ranging from 5.44 to 5.55. The Relationship Manager channel has the highest resolved share at 76.63%, while the Mobile App channel has the lowest at 74.13%. This indicates that interactions through Relationship Managers are more likely to be resolved compared to those through the Mobile App.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average duration in minutes per Channel Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_channel.channel_name, AVG(fact_customer_interaction.duration_minutes) AS average_duration, COUNT(*) AS n_rows FROM fact_customer_interaction JOIN dim_channel ON fact_customer_interaction.channel_key = dim_channel.channel_key GROUP BY dim_channel.channel_name",
+   "columns": [
+    "channel_name",
+    "average_duration",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Κατάστημα",
+     23.250794,
+     982
+    ],
+    [
+     "ATM",
+     23.168707,
+     998
+    ],
+    [
+     "Mobile App",
+     23.2475,
+     1036
+    ],
+    [
+     "Internet Banking",
+     23.342436,
+     1014
+    ],
+    [
+     "Τηλεφωνικό Κέντρο",
+     22.897119,
+     1003
+    ],
+    [
+     "Relationship Manager",
+     23.722192,
+     967
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "categories": [
+     "Relationship Manager",
+     "Internet Banking",
+     "Κατάστημα",
+     "Mobile App",
+     "ATM",
+     "Τηλεφωνικό Κέντρο"
+    ],
+    "series": [
+     {
+      "name": "Average duration",
+      "values": [
+       23.722192,
+       23.342436,
+       23.250794,
+       23.2475,
+       23.168707,
+       22.897119
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average duration",
+    "x_label": "Channel name",
+    "value_format": "decimal"
+   },
+   "title": "Average Duration by Channel Name",
+   "insight": "The Relationship Manager channel has the highest average duration at 23.72 minutes, while the Τηλεφωνικό Κέντρο channel has the lowest at 22.9 minutes.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the trend of number of customer interactions per month?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_date.month_number, YEAR(dim_date.date_key) AS year, COUNT(fact_customer_interaction.interaction_key) AS interaction_count FROM fact_customer_interaction JOIN dim_date ON fact_customer_interaction.date_key = dim_date.date_key GROUP BY YEAR(dim_date.date_key), dim_date.month_number ORDER BY year, dim_date.month_number",
+   "columns": [
+    "month_number",
+    "year",
+    "interaction_count"
+   ],
+   "rows": [
+    [
+     7,
+     2024,
+     269
+    ],
+    [
+     8,
+     2024,
+     267
+    ],
+    [
+     9,
+     2024,
+     239
+    ],
+    [
+     10,
+     2024,
+     246
+    ],
+    [
+     11,
+     2024,
+     263
+    ],
+    [
+     12,
+     2024,
+     247
+    ],
+    [
+     1,
+     2025,
+     237
+    ],
+    [
+     2,
+     2025,
+     241
+    ],
+    [
+     3,
+     2025,
+     243
+    ],
+    [
+     4,
+     2025,
+     278
+    ],
+    [
+     5,
+     2025,
+     253
+    ],
+    [
+     6,
+     2025,
+     255
+    ],
+    [
+     7,
+     2025,
+     263
+    ],
+    [
+     8,
+     2025,
+     243
+    ],
+    [
+     9,
+     2025,
+     243
+    ],
+    [
+     10,
+     2025,
+     265
+    ],
+    [
+     11,
+     2025,
+     273
+    ],
+    [
+     12,
+     2025,
+     240
+    ],
+    [
+     1,
+     2026,
+     248
+    ],
+    [
+     2,
+     2026,
+     230
+    ],
+    [
+     3,
+     2026,
+     271
+    ],
+    [
+     4,
+     2026,
+     230
+    ],
+    [
+     5,
+     2026,
+     273
+    ],
+    [
+     6,
+     2026,
+     183
+    ]
+   ],
+   "row_count": 24,
+   "spec": {
+    "categories": [
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06"
+    ],
+    "series": [
+     {
+      "name": "Interaction count",
+      "values": [
+       269.0,
+       267.0,
+       239.0,
+       246.0,
+       263.0,
+       247.0,
+       237.0,
+       241.0,
+       243.0,
+       278.0,
+       253.0,
+       255.0,
+       263.0,
+       243.0,
+       243.0,
+       265.0,
+       273.0,
+       240.0,
+       248.0,
+       230.0,
+       271.0,
+       230.0,
+       273.0,
+       183.0
+      ]
+     }
+    ],
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Interaction count",
+    "value_format": "integer",
+    "partial_period": "2026-06",
+    "note": "The last period (2026-06) is incomplete: the data end on 21 Jun 2026."
+   },
+   "title": "Monthly Customer Interaction Trend",
+   "insight": "The number of customer interactions peaked at 278 in April 2025 and reached its lowest at 230 in February 2026. The trend shows fluctuations with no consistent upward or downward pattern.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

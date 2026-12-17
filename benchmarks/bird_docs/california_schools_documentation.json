@@ -1,0 +1,1087 @@
+{
+ "tables": [
+  {
+   "table_name": "frpm",
+   "inferred_business_entity": "Frpm",
+   "table_description": "Table frpm of the california_schools database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "CDSCode",
+     "inferred_business_name": "Cdscode",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "01100170109835",
+      "01100170112607",
+      "01100170118489"
+     ],
+     "business_description": "CDSCode",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Academic Year",
+     "inferred_business_name": "Academic Year",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2014-2015"
+     ],
+     "business_description": "Academic Year",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "County Code",
+     "inferred_business_name": "County Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "01",
+      "02",
+      "03"
+     ],
+     "business_description": "County Code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "District Code",
+     "inferred_business_name": "District Code",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "District Code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "School Code",
+     "inferred_business_name": "School Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0109835",
+      "0112607",
+      "0118489"
+     ],
+     "business_description": "School Code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "County Name",
+     "inferred_business_name": "County Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda",
+      "Alpine",
+      "Amador"
+     ],
+     "business_description": "County Code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "District Name",
+     "inferred_business_name": "District Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda County Office of Education",
+      "California School for the Blind (State Special Schl)",
+      "California School for the Deaf-Fremont (State Special Schl)"
+     ],
+     "business_description": "District Name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "School Name",
+     "inferred_business_name": "School Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "FAME Public Charter",
+      "Envision Academy for Arts & Technology",
+      "Aspire California College Preparatory Academy"
+     ],
+     "business_description": "School Name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "District Type",
+     "inferred_business_name": "District Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "County Office of Education (COE)",
+      "State Special Schools",
+      "Unified School District"
+     ],
+     "business_description": "District Type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "School Type",
+     "inferred_business_name": "School Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "K-12 Schools (Public)",
+      "High Schools (Public)",
+      "Elementary Schools (Public)"
+     ],
+     "business_description": "School Type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Educational Option Type",
+     "inferred_business_name": "Educational Option Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Traditional",
+      "Juvenile Court School",
+      "County Community School"
+     ],
+     "business_description": "Educational Option Type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "NSLP Provision Status",
+     "inferred_business_name": "Nslp Provision Status",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Breakfast Provision 2",
+      "Provision 2",
+      "CEP"
+     ],
+     "business_description": "NSLP Provision Status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Charter School (Y/N)",
+     "inferred_business_name": "Charter School (Y/N)",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Charter School (Y/N) Values: 0: N; 1: Y",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Charter School Number",
+     "inferred_business_name": "Charter School Number",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0728",
+      "0811",
+      "1049"
+     ],
+     "business_description": "Charter School Number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Charter Funding Type",
+     "inferred_business_name": "Charter Funding Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Directly funded",
+      "Locally funded",
+      "Not in CS funding model"
+     ],
+     "business_description": "Charter Funding Type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IRC",
+     "inferred_business_name": "Irc",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Values: Not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Low Grade",
+     "inferred_business_name": "Low Grade",
+     "data_type": "TEXT",
+     "sample_values": [
+      "K",
+      "9",
+      "1"
+     ],
+     "business_description": "Low Grade",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "High Grade",
+     "inferred_business_name": "High Grade",
+     "data_type": "TEXT",
+     "sample_values": [
+      "12",
+      "8",
+      "5"
+     ],
+     "business_description": "High Grade",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Enrollment (K-12)",
+     "inferred_business_name": "Enrollment (K-12)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Enrollment (K-12) Values: commonsense evidence: K-12: 1st grade - 12nd grade",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Free Meal Count (K-12)",
+     "inferred_business_name": "Free Meal Count (K-12)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Free Meal Count (K-12) Values: commonsense evidence: eligible free rate = Free Meal Count / Enrollment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Percent (%) Eligible Free (K-12)",
+     "inferred_business_name": "Percent (%) Eligible Free (K-12)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Percent (%) Eligible Free (K-12)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "FRPM Count (K-12)",
+     "inferred_business_name": "Frpm Count (K-12)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Free or Reduced Price Meal Count (K-12) Values: commonsense evidence: eligible FRPM rate = FRPM / Enrollment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Percent (%) Eligible FRPM (K-12)",
+     "inferred_business_name": "Percent (%) Eligible Frpm (K-12)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Percent (%) Eligible Frpm (K-12)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Enrollment (Ages 5-17)",
+     "inferred_business_name": "Enrollment (Ages 5-17)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Enrollment (Ages 5-17)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Free Meal Count (Ages 5-17)",
+     "inferred_business_name": "Free Meal Count (Ages 5-17)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Free Meal Count (Ages 5-17) Values: commonsense evidence: eligible free rate = Free Meal Count / Enrollment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Percent (%) Eligible Free (Ages 5-17)",
+     "inferred_business_name": "Percent (%) Eligible Free (Ages 5-17)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Percent (%) Eligible Free (Ages 5-17)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "FRPM Count (Ages 5-17)",
+     "inferred_business_name": "Frpm Count (Ages 5-17)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Frpm Count (Ages 5-17)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Percent (%) Eligible FRPM (Ages 5-17)",
+     "inferred_business_name": "Percent (%) Eligible Frpm (Ages 5-17)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Percent (%) Eligible Frpm (Ages 5-17)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "2013-14 CALPADS Fall 1 Certification Status",
+     "inferred_business_name": "2013-14 Calpads Fall 1 Certification Status",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "2013-14 CALPADS Fall 1 Certification Status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "satscores",
+   "inferred_business_entity": "Satscores",
+   "table_description": "Table satscores of the california_schools database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "cds",
+     "inferred_business_name": "Cds",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "01100170000000",
+      "01100170109835",
+      "01100170112607"
+     ],
+     "business_description": "California Department Schools",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "rtype",
+     "inferred_business_name": "Rtype",
+     "data_type": "TEXT",
+     "sample_values": [
+      "D",
+      "S"
+     ],
+     "business_description": "rtype Values: unuseful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "sname",
+     "inferred_business_name": "school name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "FAME Public Charter",
+      "Envision Academy for Arts & Technology",
+      "Aspire California College Preparatory Academy"
+     ],
+     "business_description": "school name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "dname",
+     "inferred_business_name": "district name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda County Office of Education",
+      "Alameda Unified",
+      "Albany City Unified"
+     ],
+     "business_description": "district segment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "cname",
+     "inferred_business_name": "county name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda",
+      "Amador",
+      "Butte"
+     ],
+     "business_description": "county name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "enroll12",
+     "inferred_business_name": "enrollment (1st-12nd grade)",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "enrollment (1st-12nd grade)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "NumTstTakr",
+     "inferred_business_name": "Number of Test Takers",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Number of Test Takers in this school Values: number of test takers in each school",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AvgScrRead",
+     "inferred_business_name": "average scores in Reading",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "average scores in Reading Values: average scores in Reading",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AvgScrMath",
+     "inferred_business_name": "average scores in Math",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "average scores in Math Values: average scores in Math",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AvgScrWrite",
+     "inferred_business_name": "average scores in writing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "average scores in writing Values: average scores in writing",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "NumGE1500",
+     "inferred_business_name": "Number of Test Takers Whose Total SAT Scores Are Greater or Equal to 1500",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Number of Test Takers Whose Total SAT Scores Are Greater or Equal to 1500 Values: Number of Test Takers Whose Total SAT Scores Are Greater or Equal to 1500 commonsense evidence: Excellence Rate = NumGE1500 / NumTstTakr",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "schools",
+   "inferred_business_entity": "Schools",
+   "table_description": "Table schools of the california_schools database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "CDSCode",
+     "inferred_business_name": "CDSCode",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "01100170000000",
+      "01100170109835",
+      "01100170112607"
+     ],
+     "business_description": "CDSCode",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "NCESDist",
+     "inferred_business_name": "National Center for Educational Statistics school district identification number",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0691051",
+      "0600002",
+      "0600003"
+     ],
+     "business_description": "This field represents the 7-digit National Center for Educational Statistics (NCES) school district identification number. The first 2 digits identify the state and the last 5 digits identify the school district. Combined, they make a unique 7-digit ID for each school district.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "NCESSchool",
+     "inferred_business_name": "National Center for Educational Statistics school identification number",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10546",
+      "10947",
+      "12283"
+     ],
+     "business_description": "This field represents the 5-digit NCES school identification number. The NCESSchool combined with the NCESDist form a unique 12-digit ID for each school.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "StatusType",
+     "inferred_business_name": "Statustype",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Active",
+      "Closed",
+      "Merged"
+     ],
+     "business_description": "This field identifies the status of the district. Values: Definitions of the valid status types are listed below: · Active: The district is in operation and providing instructional services. · Closed: The district is not in operation and no longer providing instructional services. · Merged: The district has combined with another district or districts. · Pending: The district has not opened for operation and instructional services yet, but plans to open within the next 9–12 months.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "County",
+     "inferred_business_name": "County",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda",
+      "Alpine",
+      "Amador"
+     ],
+     "business_description": "County name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "District",
+     "inferred_business_name": "District",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Alameda County Office of Education",
+      "California School for the Blind (State Special Schl)",
+      "California School for the Deaf-Fremont (State Special Schl)"
+     ],
+     "business_description": "District",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "School",
+     "inferred_business_name": "School",
+     "data_type": "TEXT",
+     "sample_values": [
+      "FAME Public Charter",
+      "Envision Academy for Arts & Technology",
+      "Aspire California College Preparatory Academy"
+     ],
+     "business_description": "School",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Street",
+     "inferred_business_name": "Street",
+     "data_type": "TEXT",
+     "sample_values": [
+      "313 West Winton Avenue",
+      "39899 Balentine Drive, Suite 335",
+      "1515 Webster Street"
+     ],
+     "business_description": "Street",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "StreetAbr",
+     "inferred_business_name": "street address",
+     "data_type": "TEXT",
+     "sample_values": [
+      "313 West Winton Ave.",
+      "39899 Balentine Dr., Ste. 335",
+      "1515 Webster St."
+     ],
+     "business_description": "The abbreviated street address of the school, district, or administrative authority’s physical location. Values: The abbreviated street address of the school, district, or administrative authority’s physical location. Note: Some records (primarily records of closed or retired schools) may not have data in this field.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "City",
+     "inferred_business_name": "City",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Hayward",
+      "Newark",
+      "Oakland"
+     ],
+     "business_description": "City",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Zip",
+     "inferred_business_name": "Zip",
+     "data_type": "TEXT",
+     "sample_values": [
+      "94544-1136",
+      "94560-5359",
+      "94612-3355"
+     ],
+     "business_description": "Zip",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "State",
+     "inferred_business_name": "State",
+     "data_type": "TEXT",
+     "sample_values": [
+      "CA"
+     ],
+     "business_description": "State",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "MailStreet",
+     "inferred_business_name": "Mailstreet",
+     "data_type": "TEXT",
+     "sample_values": [
+      "313 West Winton Avenue",
+      "39899 Balentine Drive, Suite 335",
+      "1515 Webster Street"
+     ],
+     "business_description": "MailStreet Values: The unabbreviated mailing address of the school, district, or administrative authority. Note: 1) Some entities (primarily closed or retired schools) may not have data in this field; 2) Many active entities have not provided a mailing street address. For your convenience we have filled the unpopulated MailStreet cells with Street data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "MailStrAbr",
+     "inferred_business_name": "mailing street address",
+     "data_type": "TEXT",
+     "sample_values": [
+      "313 West Winton Ave.",
+      "39899 Balentine Dr., Ste. 335",
+      "1515 Webster St."
+     ],
+     "business_description": "Values: the abbreviated mailing street address of the school, district, or administrative authority.Note: Many active entities have not provided a mailing street address. For your convenience we have filled the unpopulated MailStrAbr cells with StreetAbr data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "MailCity",
+     "inferred_business_name": "mailing city",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Hayward",
+      "Newark",
+      "Oakland"
+     ],
+     "business_description": "Values: The city associated with the mailing address of the school, district, or administrative authority. Note: Many entities have not provided a mailing address city. For your convenience we have filled the unpopulated MailCity cells with City data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "MailZip",
+     "inferred_business_name": "mailing zip",
+     "data_type": "TEXT",
+     "sample_values": [
+      "94544-1136",
+      "94560-5359",
+      "94612"
+     ],
+     "business_description": "Values: The zip code associated with the mailing address of the school, district, or administrative authority. Note: Many entities have not provided a mailing address zip code. For your convenience we have filled the unpopulated MailZip cells with Zip data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "MailState",
+     "inferred_business_name": "mailing state",
+     "data_type": "TEXT",
+     "sample_values": [
+      "CA"
+     ],
+     "business_description": "Values: The state within the mailing address. For your convenience we have filled the unpopulated MailState cells with State data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Phone",
+     "inferred_business_name": "Phone",
+     "data_type": "TEXT",
+     "sample_values": [
+      "(510) 887-0152",
+      "(510) 596-8901",
+      "(510) 686-4131"
+     ],
+     "business_description": "Phone",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Ext",
+     "inferred_business_name": "extension",
+     "data_type": "TEXT",
+     "sample_values": [
+      "130",
+      "1240",
+      "1200"
+     ],
+     "business_description": "The phone number extension of the school, district, or administrative authority. Values: The phone number extension of the school, district, or administrative authority.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Website",
+     "inferred_business_name": "Website",
+     "data_type": "TEXT",
+     "sample_values": [
+      "www.acoe.org",
+      "www.envisionacademy.org/",
+      "www.aspirepublicschools.org"
+     ],
+     "business_description": "The website address of the school, district, or administrative authority. Values: The website address of the school, district, or administrative authority.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "OpenDate",
+     "inferred_business_name": "Opendate",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "The date the school opened.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ClosedDate",
+     "inferred_business_name": "Closeddate",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "The date the school closed.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Charter",
+     "inferred_business_name": "Charter",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "This field identifies a charter school. Values: The field is coded as follows: · 1 = The school is a charter · 0 = The school is not a charter",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CharterNum",
+     "inferred_business_name": "Charternum",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0728",
+      "0811",
+      "1049"
+     ],
+     "business_description": "The charter school number, Values: 4-digit number assigned to a charter school.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "FundingType",
+     "inferred_business_name": "Fundingtype",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Directly funded",
+      "Locally funded",
+      "Not in CS funding model"
+     ],
+     "business_description": "Indicates the charter school funding type Values: Values are as follows: · Not in CS (California School) funding model · Locally funded · Directly funded",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DOC",
+     "inferred_business_name": "District Ownership Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "00",
+      "31",
+      "34"
+     ],
+     "business_description": "District Ownership Code Values: The District Ownership Code (DOC) is the numeric code used to identify the category of the Administrative Authority. • 00 - County Office of Education • 02 – State Board of Education • 03 – Statewide Benefit Charter • 31 – State Special Schools • 34 – Non-school Location* • 52 – Elementary School District • 54 – Unified School District • 56 – High School District • 98 – Regional Occupational Center/Program (ROC/P) commonsense evidence: *Only the California Education Authority has been included in the non-school location category.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DOCType",
+     "inferred_business_name": "The District Ownership Code Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "County Office of Education (COE)",
+      "State Special Schools",
+      "Non-School Locations"
+     ],
+     "business_description": "The District Ownership Code Type is the text description of the DOC category. Values: (See text values in DOC field description above)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SOC",
+     "inferred_business_name": "School Ownership Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "65",
+      "66",
+      "60"
+     ],
+     "business_description": "The School Ownership Code is a numeric code used to identify the type of school. Values: • 08 - Preschool • 09 – Special Education Schools (Public) • 11 – Youth Authority Facilities (CEA) • 13 – Opportunity Schools • 14 – Juvenile Court Schools • 15 – Other County or District Programs • 31 – State Special Schools • 60 – Elementary School (Public) • 61 – Elementary School in 1 School District (Public) • 62 – Intermediate/Middle Schools (Public) • 63 – Alternative Schools of Choice • 64 – Junior High Schools (Public) • 65 – K-12 Schools (Public) • 66 – High Schools (Public) • 67 – High Schools in 1 School District (Public) • 68 – Continuation High Schools • 69 – District Community Day Schools • 70 – Adult Education Centers • 98 – Regional Occupational Center/Program (ROC/P)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SOCType",
+     "inferred_business_name": "School Ownership Code Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "K-12 Schools (Public)",
+      "High Schools (Public)",
+      "Elementary Schools (Public)"
+     ],
+     "business_description": "The School Ownership Code Type is the text description of the type of school. Values: The School Ownership Code Type is the text description of the type of school.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "EdOpsCode",
+     "inferred_business_name": "Education Option Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "TRAD",
+      "JUV",
+      "COMM"
+     ],
+     "business_description": "The Education Option Code is a short text description of the type of education offered. Values: • ALTSOC – Alternative School of Choice • COMM – County Community School • COMMDAY – Community Day School • CON – Continuation School • JUV – Juvenile Court School • OPP – Opportunity School • YTH – Youth Authority School • SSS – State Special School • SPEC – Special Education School • TRAD – Traditional • ROP – Regional Occupational Program • HOMHOS – Home and Hospital • SPECON – District Consortia Special Education School",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "EdOpsName",
+     "inferred_business_name": "Educational Option Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Traditional",
+      "Juvenile Court School",
+      "County Community School"
+     ],
+     "business_description": "Educational Option Name Values: The Educational Option Name is the long text description of the type of education being offered.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "EILCode",
+     "inferred_business_name": "Educational Instruction Level Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "ELEMHIGH",
+      "HS",
+      "ELEM"
+     ],
+     "business_description": "The Educational Instruction Level Code is a short text description of the institution's type relative to the grade range served. Values: • A – Adult • ELEM – Elementary • ELEMHIGH – Elementary-High Combination • HS – High School • INTMIDJR – Intermediate/Middle/Junior High • PS – Preschool • UG – Ungraded",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "EILName",
+     "inferred_business_name": "Educational Instruction Level Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Elementary-High Combination",
+      "High School",
+      "Elementary"
+     ],
+     "business_description": "The Educational Instruction Level Name is the long text description of the institution’s type relative to the grade range served. Values: The Educational Instruction Level Name is the long text description of the institution’s type relative to the grade range served.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GSoffered",
+     "inferred_business_name": "grade span offered",
+     "data_type": "TEXT",
+     "sample_values": [
+      "K-12",
+      "9-12",
+      "K-8"
+     ],
+     "business_description": "The grade span offered is the lowest grade and the highest grade offered or supported by the school, district, or administrative authority. This field might differ from the grade span served as reported in the most recent certified California Longitudinal Pupil Achievement (CALPADS) Fall 1 data collection. Values: For example XYZ School might display the following data: GSoffered = P–Adult GSserved = K–12",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GSserved",
+     "inferred_business_name": "grade span served.",
+     "data_type": "TEXT",
+     "sample_values": [
+      "K-12",
+      "9-12",
+      "K-7"
+     ],
+     "business_description": "It is the lowest grade and the highest grade of student enrollment as reported in the most recent certified CALPADS Fall 1 data collection. Only K–12 enrollment is reported through CALPADS. This field may differ from the grade span offered. Values: commonsense evidence: 1. Only K–12 enrollment is reported through CALPADS 2. Note: Special programs at independent study, alternative education, and special education schools will often exceed the typical grade span for schools of that type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Virtual",
+     "inferred_business_name": "Virtual",
+     "data_type": "TEXT",
+     "sample_values": [
+      "P",
+      "N",
+      "F"
+     ],
+     "business_description": "This field identifies the type of virtual instruction offered by the school. Virtual instruction is instruction in which students and teachers are separated by time and/or location, and interaction occurs via computers and/or telecommunications technologies. Values: The field is coded as follows: · F = Exclusively Virtual – The school has no physical building where students meet with each other or with teachers, all instruction is virtual. · V = Primarily Virtual – The school focuses on a systematic program of virtual instruction but includes some physical meetings among students or with teachers. · C = Primarily Classroom – The school offers virtual courses but virtual instruction is not the primary means of instruction. · N = Not Virtual – The school does not offer any virtual instruction. · P = Partial Virtual – The school offers some, but not all, instruction through virtual instruction. Note: This value was retired and replaced with the Primarily Virtual and Primarily Classroom values beginning with the 2016–17 school year.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Magnet",
+     "inferred_business_name": "Magnet",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "This field identifies whether a school is a magnet school and/or provides a magnet program. Values: The field is coded as follows: · 1 = Magnet - The school is a magnet school and/or offers a magnet program. · 0 = Not Magnet - The school is not a magnet school and/or does not offer a magnet program. commonsense evidence: Note: Preschools and adult education centers do not contain a magnet school indicator.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Latitude",
+     "inferred_business_name": "Latitude",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the equator measured north to south. Values: The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the equator measured north to south.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Longitude",
+     "inferred_business_name": "Longitude",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the prime meridian (Greenwich, England) measured from west to east. Values: The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the prime meridian (Greenwich, England) measured from west to east.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmFName1",
+     "inferred_business_name": "administrator's first name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "L Karen",
+      "Laura",
+      "Clifford"
+     ],
+     "business_description": "administrator's first name Values: The superintendent’s or principal’s first name. commonsense evidence: Only active and pending districts and schools will display administrator information, if applicable.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmLName1",
+     "inferred_business_name": "administrator's last name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Monroe",
+      "Robell",
+      "Thompson"
+     ],
+     "business_description": "administrator's last name Values: The superintendent’s or principal’s last name. commonsense evidence: Only active and pending districts and schools will display administrator information, if applicable.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmEmail1",
+     "inferred_business_name": "administrator's email address",
+     "data_type": "TEXT",
+     "sample_values": [
+      "lkmonroe@acoe.org",
+      "laura@envisionacademy.org",
+      "cliffordt@communityschoolforcreativeeducation.org"
+     ],
+     "business_description": "administrator's email address Values: The superintendent’s or principal’s email address. commonsense evidence: Only active and pending districts and schools will display administrator information, if applicable.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmFName2",
+     "inferred_business_name": "Admfname2",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Sau-Lim (Lance)",
+      "Jennifer",
+      "Annalisa"
+     ],
+     "business_description": "Values: SAME as 1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmLName2",
+     "inferred_business_name": "Admlname2",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Tsang",
+      "Koelling",
+      "Moore"
+     ],
+     "business_description": "Admlname2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmEmail2",
+     "inferred_business_name": "Admemail2",
+     "data_type": "TEXT",
+     "sample_values": [
+      "stsang@unityhigh.org",
+      "jkoelling@efcps.net",
+      "annalisa.moore@neaclc.org"
+     ],
+     "business_description": "Admemail2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmFName3",
+     "inferred_business_name": "Admfname3",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Drew",
+      "Irma",
+      "Vickie"
+     ],
+     "business_description": "Values: not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmLName3",
+     "inferred_business_name": "Admlname3",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Sarratore",
+      "Munoz",
+      "Chang"
+     ],
+     "business_description": "Values: not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AdmEmail3",
+     "inferred_business_name": "Admemail3",
+     "data_type": "TEXT",
+     "sample_values": [
+      "dsarratore@vincentacademy.org",
+      "gmunoz@piedmont.k12.ca.us",
+      "vickiechang@acoe.org"
+     ],
+     "business_description": "Values: not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LastUpdate",
+     "inferred_business_name": "Lastupdate",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "Values: when is this record updated last time",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The california_schools database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "frpm",
+   "source_column": "CDSCode",
+   "target_table": "schools",
+   "target_column": "CDSCode",
+   "relationship_label": "Frpm references Schools",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "satscores",
+   "source_column": "cds",
+   "target_table": "schools",
+   "target_column": "CDSCode",
+   "relationship_label": "Satscores references Schools",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

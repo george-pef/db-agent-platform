@@ -1,0 +1,689 @@
+{
+ "tables": [
+  {
+   "table_name": "account",
+   "inferred_business_entity": "Account",
+   "table_description": "Table account of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "account_id",
+     "inferred_business_name": "account id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "district_id",
+     "inferred_business_name": "location of branch",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "location of branch",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "frequency",
+     "inferred_business_name": "frequency",
+     "data_type": "TEXT",
+     "sample_values": [
+      "POPLATEK MESICNE",
+      "POPLATEK TYDNE",
+      "POPLATEK PO OBRATU"
+     ],
+     "business_description": "frequency of the acount",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the creation date of the account Values: in the form YYMMDD",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "card",
+   "inferred_business_entity": "Card",
+   "table_description": "Table card of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "card_id",
+     "inferred_business_name": "credit card id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number of credit card",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "disp_id",
+     "inferred_business_name": "disposition id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "disposition id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "gold",
+      "classic",
+      "junior"
+     ],
+     "business_description": "type of credit card Values: \"junior\": junior class of credit card; \"classic\": standard class of credit card; \"gold\": high-level credit card",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "issued",
+     "inferred_business_name": "Issued",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the date when the credit card issued Values: in the form YYMMDD",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "client",
+   "inferred_business_entity": "Client",
+   "table_description": "Table client of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "client_id",
+     "inferred_business_name": "Client Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gender",
+     "inferred_business_name": "Gender",
+     "data_type": "TEXT",
+     "sample_values": [
+      "F",
+      "M"
+     ],
+     "business_description": "Values: F：female M：male",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "birth_date",
+     "inferred_business_name": "Birth Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "birth date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "district_id",
+     "inferred_business_name": "location of branch",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "location of branch",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "disp",
+   "inferred_business_entity": "Disp",
+   "table_description": "Table disp of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "disp_id",
+     "inferred_business_name": "disposition id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique number of identifying this row of record",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "client_id",
+     "inferred_business_name": "Client Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number of client",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account_id",
+     "inferred_business_name": "Account Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number of account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "OWNER",
+      "DISPONENT"
+     ],
+     "business_description": "type of disposition Values: \"OWNER\" : \"USER\" : \"DISPONENT\" commonsense evidence: the account can only have the right to issue permanent orders or apply for loans",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "district",
+   "inferred_business_entity": "District",
+   "table_description": "Table district of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "district_id",
+     "inferred_business_name": "location of branch",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "location of branch",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A2",
+     "inferred_business_name": "district_name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Hl.m. Praha",
+      "Benesov",
+      "Beroun"
+     ],
+     "business_description": "district_name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A3",
+     "inferred_business_name": "region",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Prague",
+      "central Bohemia",
+      "south Bohemia"
+     ],
+     "business_description": "region",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A4",
+     "inferred_business_name": "number of inhabitants",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1204953",
+      "88884",
+      "75232"
+     ],
+     "business_description": "number of inhabitants",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A5",
+     "inferred_business_name": "no. of municipalities with inhabitants < 499",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "80",
+      "55"
+     ],
+     "business_description": "municipality < district < region",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A6",
+     "inferred_business_name": "no. of municipalities with inhabitants 500-1999",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "26",
+      "29"
+     ],
+     "business_description": "municipality < district < region",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A7",
+     "inferred_business_name": "no. of municipalities with inhabitants 2000-9999",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "6",
+      "4"
+     ],
+     "business_description": "municipality < district < region",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A8",
+     "inferred_business_name": "no. of municipalities with inhabitants > 10000",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "municipality < district < region",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A9",
+     "inferred_business_name": "A9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Values: not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A10",
+     "inferred_business_name": "ratio of urban inhabitants",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "ratio of urban inhabitants",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A11",
+     "inferred_business_name": "average salary",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "average salary",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A12",
+     "inferred_business_name": "unemployment rate 1995",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "unemployment rate 1995",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A13",
+     "inferred_business_name": "unemployment rate 1996",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "unemployment rate 1996",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A14",
+     "inferred_business_name": "no. of entrepreneurs per 1000 inhabitants",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "no. of entrepreneurs per 1000 inhabitants",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A15",
+     "inferred_business_name": "no. of committed crimes 1995",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "no. of committed crimes 1995",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "A16",
+     "inferred_business_name": "no. of committed crimes 1996",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "no. of committed crimes 1996",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "loan",
+   "inferred_business_entity": "Loan",
+   "table_description": "Table loan of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "loan_id",
+     "inferred_business_name": "Loan Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id number identifying the loan data",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account_id",
+     "inferred_business_name": "Account Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id number identifying the account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the date when the loan is approved",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "amount",
+     "inferred_business_name": "Amount",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "approved amount Values: unit：US dollar",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "duration",
+     "inferred_business_name": "Duration",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "loan duration Values: unit：month",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "payments",
+     "inferred_business_name": "monthly payments",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "monthly payments Values: unit：month",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "status",
+     "inferred_business_name": "Status",
+     "data_type": "TEXT",
+     "sample_values": [
+      "A",
+      "B",
+      "D"
+     ],
+     "business_description": "repayment status Values: 'A' stands for contract finished, no problems; 'B' stands for contract finished, loan not paid; 'C' stands for running contract, OK so far; 'D' stands for running contract, client in debt",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "order",
+   "inferred_business_entity": "Order",
+   "table_description": "Table order of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "order_id",
+     "inferred_business_name": "Order Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "identifying the unique order",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account_id",
+     "inferred_business_name": "Account Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number of account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "bank_to",
+     "inferred_business_name": "bank of the recipient",
+     "data_type": "TEXT",
+     "sample_values": [
+      "YZ",
+      "ST",
+      "QR"
+     ],
+     "business_description": "bank of the recipient",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account_to",
+     "inferred_business_name": "account of the recipient",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "account of the recipient Values: each bank has unique two-letter code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "amount",
+     "inferred_business_name": "debited amount",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "debited amount",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "k_symbol",
+     "inferred_business_name": "characterization of the payment",
+     "data_type": "TEXT",
+     "sample_values": [
+      "SIPO",
+      "UVER",
+      ""
+     ],
+     "business_description": "purpose of the payment Values: \"POJISTNE\" stands for insurance payment \"SIPO\" stands for household payment \"LEASING\" stands for leasing \"UVER\" stands for loan payment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "trans",
+   "inferred_business_entity": "Trans",
+   "table_description": "Table trans of the financial database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "trans_id",
+     "inferred_business_name": "transaction id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "transaction id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account_id",
+     "inferred_business_name": "Account Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Account Id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "date of transaction",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "date of transaction",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "+/- transaction",
+     "data_type": "TEXT",
+     "sample_values": [
+      "PRIJEM",
+      "VYDAJ",
+      "VYBER"
+     ],
+     "business_description": "+/- transaction Values: \"PRIJEM\" stands for credit \"VYDAJ\" stands for withdrawal",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "operation",
+     "inferred_business_name": "mode of transaction",
+     "data_type": "TEXT",
+     "sample_values": [
+      "VKLAD",
+      "PREVOD Z UCTU",
+      "PREVOD NA UCET"
+     ],
+     "business_description": "mode of transaction Values: \"VYBER KARTOU\": credit card withdrawal \"VKLAD\": credit in cash \"PREVOD Z UCTU\" :collection from another bank \"VYBER\": withdrawal in cash \"PREVOD NA UCET\": remittance to another bank",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "amount",
+     "inferred_business_name": "amount of money",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "amount of money Values: Unit：USD",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "balance",
+     "inferred_business_name": "balance after transaction",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "balance after transaction Values: Unit：USD",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "k_symbol",
+     "inferred_business_name": "characterization of the transaction",
+     "data_type": "TEXT",
+     "sample_values": [
+      "SIPO",
+      "SLUZBY",
+      "UVER"
+     ],
+     "business_description": "Values: \"POJISTNE\": stands for insurrance payment \"SLUZBY\": stands for payment for statement \"UROK\": stands for interest credited \"SANKC. UROK\": sanction interest if negative balance \"SIPO\": stands for household \"DUCHOD\": stands for old-age pension \"UVER\": stands for loan payment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "bank",
+     "inferred_business_name": "bank of the partner",
+     "data_type": "TEXT",
+     "sample_values": [
+      "AB",
+      "YZ",
+      "ST"
+     ],
+     "business_description": "Values: each bank has unique two-letter code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "account",
+     "inferred_business_name": "account of the partner",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "account of the partner",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The financial database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "account",
+   "source_column": "district_id",
+   "target_table": "district",
+   "target_column": "district_id",
+   "relationship_label": "Account references District",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "card",
+   "source_column": "disp_id",
+   "target_table": "disp",
+   "target_column": "disp_id",
+   "relationship_label": "Card references Disp",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "client",
+   "source_column": "district_id",
+   "target_table": "district",
+   "target_column": "district_id",
+   "relationship_label": "Client references District",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "disp",
+   "source_column": "account_id",
+   "target_table": "account",
+   "target_column": "account_id",
+   "relationship_label": "Disp references Account",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "disp",
+   "source_column": "client_id",
+   "target_table": "client",
+   "target_column": "client_id",
+   "relationship_label": "Disp references Client",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "loan",
+   "source_column": "account_id",
+   "target_table": "account",
+   "target_column": "account_id",
+   "relationship_label": "Loan references Account",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "order",
+   "source_column": "account_id",
+   "target_table": "account",
+   "target_column": "account_id",
+   "relationship_label": "Order references Account",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "trans",
+   "source_column": "account_id",
+   "target_table": "account",
+   "target_column": "account_id",
+   "relationship_label": "Trans references Account",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

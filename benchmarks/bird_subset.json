@@ -1,0 +1,1379 @@
+[
+ {
+  "id": "B710",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "In posts with 1 comment, how many of the comments have 0 score?",
+  "evidence": "in posts with 1 comment refers to CommentCount = 1;",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`id`)\nFROM `comments` AS `T1`\nINNER JOIN `posts` AS `T2`\n  ON `T1`.`PostId` = `T2`.`Id`\nWHERE\n  `T2`.`CommentCount` = 1 AND `T2`.`Score` = 0",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B248",
+  "category": "simple",
+  "db_id": "toxicology",
+  "question": "What are the atoms of the triple bond with the molecule \"TR041\"?",
+  "evidence": "TR041 is the molecule id; triple bond refers to bond_type = '#';",
+  "gold_sql": "SELECT\n  `T2`.`atom_id`,\n  `T2`.`atom_id2`\nFROM `atom` AS `T1`\nINNER JOIN `connected` AS `T2`\n  ON `T1`.`atom_id` = `T2`.`atom_id`\nINNER JOIN `bond` AS `T3`\n  ON `T2`.`bond_id` = `T3`.`bond_id`\nWHERE\n  `T3`.`bond_type` = '#' AND `T3`.`molecule_id` = 'TR041'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B872",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "In the race No. 45, for the driver who had the Q3 time as 0:01:33, what is his abbreviated code?",
+  "evidence": "race number refers to raceId; had the Q3 time as 0:0M:SS refers to q3 LIKE 'M:SS%'",
+  "gold_sql": "SELECT\n  `T2`.`code`\nFROM `qualifying` AS `T1`\nINNER JOIN `drivers` AS `T2`\n  ON `T2`.`driverId` = `T1`.`driverId`\nWHERE\n  `T1`.`raceId` = 45 AND `T1`.`q3` LIKE '1:33%'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1035",
+  "category": "simple",
+  "db_id": "european_football_2",
+  "question": "Give the team_fifa_api_id of teams with more than 50 but less than 60 build-up play speed.",
+  "evidence": "teams with more than 50 but less than 60 build-up play speed refers to buildUpPlaySpeed >50 AND buildUpPlaySpeed <60; ",
+  "gold_sql": "SELECT DISTINCT\n  `team_fifa_api_id`\nFROM `Team_Attributes`\nWHERE\n  `buildUpPlaySpeed` > 50 AND `buildUpPlaySpeed` < 60",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B743",
+  "category": "challenging",
+  "db_id": "superhero",
+  "question": "What is the percentage of superheroes who act in their own self-interest or make decisions based on their own moral code? Indicate how many of the said superheroes were published by Marvel Comics.",
+  "evidence": "published by Marvel Comics refers to publisher_name = 'Marvel Comics'; superheroes who act in their own self-interest or make decisions based on their own moral code refers to alignment = 'Bad'; calculation = MULTIPLY(DIVIDE(SUM(alignment = 'Bad); count(id)), 100)",
+  "gold_sql": "SELECT\n  (\n    CAST(COUNT(*) AS DOUBLE) * 100 / (\n      SELECT\n        COUNT(*)\n      FROM `superhero`\n    )\n  ),\n  CAST(SUM(CASE WHEN `T2`.`publisher_name` = 'Marvel Comics' THEN 1 ELSE 0 END) AS DOUBLE)\nFROM `superhero` AS `T1`\nINNER JOIN `publisher` AS `T2`\n  ON `T1`.`publisher_id` = `T2`.`id`\nINNER JOIN `alignment` AS `T3`\n  ON `T3`.`id` = `T1`.`alignment_id`\nWHERE\n  `T3`.`alignment` = 'Bad'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1531",
+  "category": "moderate",
+  "db_id": "debit_card_specializing",
+  "question": "Who is the top spending customer and how much is the average price per single item purchased by this customer? What currency was being used?",
+  "evidence": "average price per single item = Total(price) / Total(amount)",
+  "gold_sql": "SELECT\n  `T2`.`CustomerID`,\n  SUM(`T2`.`Price` / `T2`.`Amount`),\n  `T1`.`Currency`\nFROM `customers` AS `T1`\nINNER JOIN `transactions_1k` AS `T2`\n  ON `T1`.`CustomerID` = `T2`.`CustomerID`\nWHERE\n  `T2`.`CustomerID` = (\n    SELECT\n      `CustomerID`\n    FROM `yearmonth`\n    ORDER BY\n      `Consumption` DESC\n    LIMIT 1\n  )\nGROUP BY\n  `T2`.`CustomerID`,\n  `T1`.`Currency`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B901",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "Name the races along with its circuit name and location for f1 races hosted in September 2005.",
+  "evidence": "in September 2005 refers to MONTH(date) = 9 and YEAR(date) = 2005",
+  "gold_sql": "SELECT DISTINCT\n  `T2`.`name`,\n  `T1`.`name`,\n  `T1`.`location`\nFROM `circuits` AS `T1`\nINNER JOIN `races` AS `T2`\n  ON `T2`.`circuitID` = `T1`.`circuitId`\nWHERE\n  `T2`.`year` = 2005 AND DATE_FORMAT(CAST(`T2`.`date` AS DATETIME), '%m') = '09'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B100",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "Among the account opened, how many female customers who were born before 1950 and stayed in Sokolov?",
+  "evidence": "Customers refer to clients; Female refers to gender = 'F'; Names of districts appear in column A2",
+  "gold_sql": "SELECT\n  COUNT(`T2`.`client_id`)\nFROM `district` AS `T1`\nINNER JOIN `client` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nWHERE\n  `T2`.`gender` = 'F'\n  AND DATE_FORMAT(CAST(`T2`.`birth_date` AS DATETIME), '%Y') < '1950'\n  AND `T1`.`A2` = 'Sokolov'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B824",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Identify superheroes who can control wind and list their names in alphabetical order.",
+  "evidence": "superheroes refers to superhero_name; can control wind refers to power_name = 'Wind Control';",
+  "gold_sql": "SELECT\n  `T1`.`superhero_name`\nFROM `superhero` AS `T1`\nINNER JOIN `hero_power` AS `T2`\n  ON `T1`.`id` = `T2`.`hero_id`\nINNER JOIN `superpower` AS `T3`\n  ON `T2`.`power_id` = `T3`.`id`\nWHERE\n  `T3`.`power_name` = 'Wind Control'\nORDER BY\n  `T1`.`superhero_name`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B327",
+  "category": "moderate",
+  "db_id": "toxicology",
+  "question": "Which non-carcinogenic molecules consisted more than 5 atoms?",
+  "evidence": "label = '-' means molecules are non-carcinogenic; molecules consisted more than 5 atoms refers to COUNT(molecule_id) > 5",
+  "gold_sql": "SELECT\n  `T`.`molecule_id`\nFROM (\n  SELECT\n    `T1`.`molecule_id`,\n    COUNT(`T2`.`atom_id`)\n  FROM `molecule` AS `T1`\n  INNER JOIN `atom` AS `T2`\n    ON `T1`.`molecule_id` = `T2`.`molecule_id`\n  WHERE\n    `T1`.`label` = '-'\n  GROUP BY\n    `T1`.`molecule_id`\n  HAVING\n    COUNT(`T2`.`atom_id`) > 5\n) AS `t`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B240",
+  "category": "challenging",
+  "db_id": "toxicology",
+  "question": "List all the elements of the toxicology of the molecule \"TR004\".",
+  "evidence": "TR004 is the molecule id;",
+  "gold_sql": "SELECT DISTINCT\n  `T`.`element`\nFROM `atom` AS `T`\nWHERE\n  `T`.`molecule_id` = 'TR004'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1242",
+  "category": "challenging",
+  "db_id": "thrombosis_prediction",
+  "question": "For laboratory examinations take in 1984, list all patients below 50 years old with normal platelet level.",
+  "evidence": "laboratory examinations take in 1984 refers to YEAR(Date) = '1984'; below 50 years old = SUBTRACT(year(current_timestamp), year(Birthday)) < 50; normal platelet level refers to PLT between 100 and 400; ",
+  "gold_sql": "SELECT DISTINCT\n  `T1`.`ID`\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T2`.`PLT` BETWEEN 100 AND 400\n  AND DATE_FORMAT(CAST(`T2`.`Date` AS DATETIME), '%Y') - DATE_FORMAT(CAST(`T1`.`Birthday` AS DATETIME), '%Y') < 50\n  AND DATE_FORMAT(CAST(`T2`.`Date` AS DATETIME), '%Y') = '1984'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1220",
+  "category": "simple",
+  "db_id": "thrombosis_prediction",
+  "question": "Provide all ID, sex and birthday of patients whose urea nitrogen (UN) just within the borderline of passing?",
+  "evidence": "urea nitrogen (UN) just within the borderline of passing refers to UN = 29; ",
+  "gold_sql": "SELECT DISTINCT\n  `T1`.`ID`,\n  `T1`.`SEX`,\n  `T1`.`Birthday`\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T2`.`UN` = 29",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B48",
+  "category": "moderate",
+  "db_id": "california_schools",
+  "question": "What is the ratio of merged Unified School District schools in Orange County to merged Elementary School District schools?",
+  "evidence": "Elementary School District refers to DOC = 52; Unified School District refers to DOC = 54.",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `DOC` = 54 THEN 1 ELSE 0 END) AS DOUBLE) / SUM(CASE WHEN `DOC` = 52 THEN 1 ELSE 0 END)\nFROM `schools`\nWHERE\n  `StatusType` = 'Merged' AND `County` = 'Orange'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B168",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "What percentage of clients who opened their accounts in the district with an average salary of over 10000 are women?",
+  "evidence": "Female refers to gender = 'F'; Woman and female are closed; Average salary can be found in A11",
+  "gold_sql": "SELECT\n  CAST(SUM(`T2`.`gender` = 'F') AS DOUBLE) * 100 / COUNT(`T2`.`client_id`)\nFROM `district` AS `T1`\nINNER JOIN `client` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nWHERE\n  `T1`.`A11` > 10000",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B587",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Calculate the average view count of each post tagged as 'humor' and list the title and the comment of each post.",
+  "evidence": "tagged as  'humor' refers to tag = '<humor>'; comment of the post refers to Text; average view count = AVG(ViewCount)",
+  "gold_sql": "SELECT AVG(T2.ViewCount) AS average_view_count, T2.Title, T1.Text FROM comments AS T1 INNER JOIN posts AS T2 ON T2.Id = T1.PostId WHERE T2.Tags = '<humor>' GROUP BY T2.Title, T1.Text",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B28",
+  "category": "challenging",
+  "db_id": "california_schools",
+  "question": "Consider the average difference between K-12 enrollment and 15-17 enrollment of schools that are locally funded, list the names and DOC type of schools which has a difference above this average.",
+  "evidence": "Difference between K-12 enrollment and 15-17 enrollment can be computed by `Enrollment (K-12)` - `Enrollment (Ages 5-17)`",
+  "gold_sql": "SELECT\n  `T2`.`School`,\n  `T2`.`DOC`\nFROM `frpm` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`CDSCode` = `T2`.`CDSCode`\nWHERE\n  `T2`.`FundingType` = 'Locally funded'\n  AND (\n    `T1`.`Enrollment (K-12)` - `T1`.`Enrollment (Ages 5-17)`\n  ) > (\n    SELECT\n      AVG(`T3`.`Enrollment (K-12)` - `T3`.`Enrollment (Ages 5-17)`)\n    FROM `frpm` AS `T3`\n    INNER JOIN `schools` AS `T4`\n      ON `T3`.`CDSCode` = `T4`.`CDSCode`\n    WHERE\n      `T4`.`FundingType` = 'Locally funded'\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B764",
+  "category": "simple",
+  "db_id": "superhero",
+  "question": "What are the superpowers of heroes with ID 1?",
+  "evidence": "superpowers refers to power_name; heroes with ID 1 refers to hero_id = 1;",
+  "gold_sql": "SELECT DISTINCT\n  `T2`.`power_name`\nFROM `hero_power` AS `T1`\nINNER JOIN `superpower` AS `T2`\n  ON `T1`.`power_id` = `T2`.`id`\nWHERE\n  `T1`.`hero_id` = 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B797",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Which superheroes have blue eyes with brown hair?",
+  "evidence": "which superheroes refers to superhero_name; blue eyes refers to color = 'Blue' and color.id = eye_colour_id; brown hair refers to color = 'Brown' and color.id = hair_colour_id;",
+  "gold_sql": "SELECT\n  `T1`.`superhero_name`\nFROM `superhero` AS `T1`\nINNER JOIN `colour` AS `T2`\n  ON `T1`.`eye_colour_id` = `T2`.`id`\nINNER JOIN `colour` AS `T3`\n  ON `T1`.`hair_colour_id` = `T3`.`id`\nWHERE\n  `T2`.`colour` = 'Blue' AND `T3`.`colour` = 'Brown'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B89",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "How many accounts who choose issuance after transaction are staying in East Bohemia region?",
+  "evidence": "A3 contains the data of region; 'POPLATEK PO OBRATU' represents for 'issuance after transaction'.",
+  "gold_sql": "SELECT\n  COUNT(`T2`.`account_id`)\nFROM `district` AS `T1`\nINNER JOIN `account` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nWHERE\n  `T1`.`A3` = 'east Bohemia' AND `T2`.`frequency` = 'POPLATEK PO OBRATU'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B948",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "What are the maximum points of British constructors?",
+  "evidence": "maximum points = MAX(points); British is a nationality",
+  "gold_sql": "SELECT\n  MAX(`T1`.`points`)\nFROM `constructorStandings` AS `T1`\nINNER JOIN `constructors` AS `T2`\n  ON `T1`.`constructorId` = `T2`.`constructorId`\nWHERE\n  `T2`.`nationality` = 'British'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B728",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Rank superheroes from Marvel Comics by their eye color popularity, starting with the most common color.",
+  "evidence": "the superheroes from Marvel Comics refers to publisher_name = 'Marvel Comics'; most common color refers to COUNT(superhero.id) DESC;",
+  "gold_sql": "SELECT\n  `colour`.`colour` AS `EyeColor`,\n  COUNT(`superhero`.`id`) AS `Count`,\n  RANK() OVER (ORDER BY COUNT(`superhero`.`id`) DESC) AS `PopularityRank`\nFROM `superhero`\nINNER JOIN `colour`\n  ON `superhero`.`eye_colour_id` = `colour`.`id`\nINNER JOIN `publisher`\n  ON `superhero`.`publisher_id` = `publisher`.`id`\nWHERE\n  `publisher`.`publisher_name` = 'Marvel Comics'\nGROUP BY\n  `colour`.`colour`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1164",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "How many of the patients with the most serious thrombosis cases examined in 1997 are women?",
+  "evidence": "the most serious thrombosis refers to Thrombosis = '1' (the most severe one); women refers to sex = 'F'",
+  "gold_sql": "SELECT\n  COUNT(*)\nFROM `Patient` AS `T1`\nINNER JOIN `Examination` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T1`.`SEX` = 'F'\n  AND DATE_FORMAT(CAST(`T2`.`Examination Date` AS DATETIME), '%Y') = '1997'\n  AND `T2`.`Thrombosis` = 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1464",
+  "category": "challenging",
+  "db_id": "student_club",
+  "question": "Write the full names of students who received funds on the date of 9/9/2019 and include the amount received.",
+  "evidence": "full name refers to first_name, last_name, amount of funds received refers to amount, received funds on date refers to date_received",
+  "gold_sql": "SELECT DISTINCT\n  `T3`.`first_name`,\n  `T3`.`last_name`,\n  `T4`.`amount`\nFROM `event` AS `T1`\nINNER JOIN `attendance` AS `T2`\n  ON `T1`.`event_id` = `T2`.`link_to_event`\nINNER JOIN `member` AS `T3`\n  ON `T3`.`member_id` = `T2`.`link_to_member`\nINNER JOIN `income` AS `T4`\n  ON `T4`.`link_to_member` = `T3`.`member_id`\nWHERE\n  `T4`.`date_received` = '2019-09-09'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B487",
+  "category": "challenging",
+  "db_id": "card_games",
+  "question": "What is the percentage of incredibly powerful cards in the set Coldsnap?",
+  "evidence": "card set Coldsnap refers to name = 'Coldsnap'; foil is incredibly powerful refers to cardKingdomFoilId is not null AND cardKingdomId is not null; the percentage of incredibly powerful cards in the set refers to DIVIDE(SUM(incredibly powerful), SUM(name = 'Coldsnap'))*100",
+  "gold_sql": "SELECT\n  CAST(SUM(\n    CASE\n      WHEN NOT `T1`.`cardKingdomFoilId` IS NULL AND NOT `T1`.`cardKingdomId` IS NULL\n      THEN 1\n      ELSE 0\n    END\n  ) AS DOUBLE) * 100 / COUNT(`T1`.`id`)\nFROM `cards` AS `T1`\nINNER JOIN `sets` AS `T2`\n  ON `T2`.`code` = `T1`.`setCode`\nWHERE\n  `T2`.`name` = 'Coldsnap'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B12",
+  "category": "moderate",
+  "db_id": "california_schools",
+  "question": "Among the schools with an SAT excellence rate of over 0.3, what is the highest eligible free rate for students aged 5-17?",
+  "evidence": "Excellence rate = NumGE1500 / NumTstTakr; Eligible free rates for students aged 5-17 = `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)`",
+  "gold_sql": "SELECT\n  MAX(\n    CAST(`T1`.`Free Meal Count (Ages 5-17)` AS DOUBLE) / `T1`.`Enrollment (Ages 5-17)`\n  )\nFROM `frpm` AS `T1`\nINNER JOIN `satscores` AS `T2`\n  ON `T1`.`CDSCode` = `T2`.`cds`\nWHERE\n  CAST(`T2`.`NumGE1500` AS DOUBLE) / `T2`.`NumTstTakr` > 0.3",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B760",
+  "category": "challenging",
+  "db_id": "superhero",
+  "question": "In superheroes with height between 150 to 180, what is the percentage of heroes published by Marvel Comics?",
+  "evidence": "height between 150 to 180 refers to height_cm BETWEEN 150 AND 180; heroes published by Marvel Comics refers to publisher_name = 'Marvel Comics'; calculation = MULTIPLY(DIVIDE(SUM(publisher.id = 13)), COUNT(publisher.id), 100)",
+  "gold_sql": "SELECT\n  CAST(COUNT(CASE WHEN `T2`.`publisher_name` = 'Marvel Comics' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / COUNT(`T1`.`id`)\nFROM `superhero` AS `T1`\nINNER JOIN `publisher` AS `T2`\n  ON `T1`.`publisher_id` = `T2`.`id`\nWHERE\n  `T1`.`height_cm` BETWEEN 150 AND 180",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1509",
+  "category": "moderate",
+  "db_id": "debit_card_specializing",
+  "question": "Among the transactions made in the gas stations in the Czech Republic, how many of them are taken place after 2012/1/1?",
+  "evidence": "Czech Republic can be represented as the Country value in the gasstations table is 'CZE'",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`TransactionID`)\nFROM `transactions_1k` AS `T1`\nINNER JOIN `gasstations` AS `T2`\n  ON `T1`.`GasStationID` = `T2`.`GasStationID`\nWHERE\n  `T2`.`Country` = 'CZE'\n  AND DATE_FORMAT(CAST(`T1`.`Date` AS DATETIME), '%Y') >= '2012'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B892",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "State the driver with the most points scored. Find his full name with that points.",
+  "evidence": "the most points scored refers to max(points); Full name of the driver refers to drivers.forename and drivers.surname;",
+  "gold_sql": "SELECT\n  `T3`.`forename`,\n  `T3`.`surname`,\n  `T2`.`points`\nFROM `races` AS `T1`\nINNER JOIN `driverStandings` AS `T2`\n  ON `T2`.`raceId` = `T1`.`raceId`\nINNER JOIN `drivers` AS `T3`\n  ON `T3`.`driverId` = `T2`.`driverId`\nORDER BY\n  `T2`.`points` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B869",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "For the constructor which got the highest point in the race No. 9 , what is its introduction website?",
+  "evidence": "race number refers to raceId; constructor which got the highest point refers to MAX(constructorResults.points); introduction website of the constructor refers to url;",
+  "gold_sql": "SELECT\n  `T2`.`url`\nFROM `constructorResults` AS `T1`\nINNER JOIN `constructors` AS `T2`\n  ON `T2`.`constructorId` = `T1`.`constructorId`\nWHERE\n  `T1`.`raceId` = 9\nORDER BY\n  `T1`.`points` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1096",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "Calculate the average overall rating of Pietro Marino.",
+  "evidence": "Pietro Marino refers to player_name = 'Pietro Marino'; average overall rating AVG(T1.overall_rating)",
+  "gold_sql": "SELECT\n  CAST(SUM(`t2`.`overall_rating`) AS DOUBLE) / COUNT(`t2`.`id`)\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  `t1`.`player_name` = 'Pietro Marino'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B349",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Name the card and artist with the most ruling information. Also state if the card is a promotional printing.",
+  "evidence": "with the most ruling information refers to Max(count(rulings.uuid)); the card is the promotional printing refers to isPromo = 1;",
+  "gold_sql": "SELECT `T1`.`name`, `T1`.`artist`, `T1`.`isPromo` FROM `cards` AS `T1` INNER JOIN `rulings` AS `T2` ON `T1`.`uuid` = `T2`.`uuid` WHERE `T1`.`isPromo` = 1 AND `T1`.`artist` = ( SELECT `artist` FROM `cards` WHERE `isPromo` = 1 GROUP BY `artist` HAVING COUNT(DISTINCT `uuid`) = (SELECT MAX(card_counts.max_count) FROM (SELECT COUNT(DISTINCT `uuid`) AS max_count FROM `cards` WHERE `isPromo` = 1 GROUP BY `artist`) AS card_counts))LIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B531",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "Which user has a higher reputation, Harlan or Jarrod Dixon?",
+  "evidence": "\"Harlan\" and \"Jarrod Dixon\" are both DisplayName; highest reputation refers to Max(Reputation)",
+  "gold_sql": "SELECT\n  `DisplayName`\nFROM `users`\nWHERE\n  `DisplayName` IN ('Harlan', 'Jarrod Dixon')\n  AND `Reputation` = (\n    SELECT\n      MAX(`Reputation`)\n    FROM `users`\n    WHERE\n      `DisplayName` IN ('Harlan', 'Jarrod Dixon')\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B671",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "What is the display name of the user who acquired the first Autobiographer badge?",
+  "evidence": "Autobiographer is the name of the badge; acquired the first refers to MIN(Date);",
+  "gold_sql": "SELECT\n  `T1`.`DisplayName`\nFROM `users` AS `T1`\nINNER JOIN `badges` AS `T2`\n  ON `T1`.`Id` = `T2`.`UserId`\nWHERE\n  `T2`.`Name` = 'Autobiographer'\nORDER BY\n  `T2`.`Date`\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1105",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "How was Francesco Migliore's attacking work rate on 2015/5/1?",
+  "evidence": "Francesco Migliore refers to player_name = 'Francesco Migliore'; on 2015/5/1 refers to date LIKE '2015-05-01%';",
+  "gold_sql": "SELECT\n  `t2`.`attacking_work_rate`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  `t2`.`date` LIKE '2015-05-01%' AND `t1`.`player_name` = 'Francesco Migliore'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B898",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "How old is the youngest Japanese driver? What is his name?",
+  "evidence": "date of birth refers to drivers.dob; The larger the birthday value, the younger the person is, and vice versa; Japanese refers to nationality = 'Japanese'; age = YEAR(CURRENT_TIMESTAMP) - YEAR(dob);",
+  "gold_sql": "SELECT\n  DATE_FORMAT(CAST(CURRENT_TIMESTAMP() AS DATETIME), '%Y') - DATE_FORMAT(CAST(`dob` AS DATETIME), '%Y'),\n  `forename`,\n  `surname`\nFROM `drivers`\nWHERE\n  `nationality` = 'Japanese'\nORDER BY\n  `dob` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1171",
+  "category": "challenging",
+  "db_id": "thrombosis_prediction",
+  "question": "How many underage patients were examined during the course of the three-year period from 1990 to 1993?",
+  "evidence": "underage patients refers to year(Birthday) < 18; three-year period from 1990 to 1993 refers to year(`Examination Date`) between '1990' and '1993'",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`ID`)\nFROM `Patient` AS `T1`\nINNER JOIN `Examination` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  DATE_FORMAT(CAST(`T2`.`Examination Date` AS DATETIME), '%Y') BETWEEN '1990' AND '1993'\n  AND DATE_FORMAT(CAST(`T2`.`Examination Date` AS DATETIME), '%Y') - DATE_FORMAT(CAST(`T1`.`Birthday` AS DATETIME), '%Y') < '18'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B220",
+  "category": "challenging",
+  "db_id": "toxicology",
+  "question": "Please list top three elements of the toxicology of the molecule TR000 in alphabetical order.",
+  "evidence": "TR000 is the molecule id;",
+  "gold_sql": "SELECT DISTINCT\n  `T`.`element`\nFROM `atom` AS `T`\nWHERE\n  `T`.`molecule_id` = 'TR000'\nORDER BY\n  `T`.`element`\nLIMIT 3",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1281",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "Among the patients who have an abnormal level of glutamic oxaloacetic transaminase, when was the youngest of them born?",
+  "evidence": "abnormal level of glutamic oxaloacetic transaminase refers to GOT > = 60; The larger the birthday value, the younger the person is, and vice versa;",
+  "gold_sql": "SELECT\n  `T1`.`Birthday`\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T2`.`GOT` >= 60\nORDER BY\n  `T1`.`Birthday` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1427",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "What are the budget category of the events located at MU 215 and a guest speaker type with a 0 budget spent?",
+  "evidence": "budget category refers to category; events located at refers to location; type = 'Guest Speaker'; 0 budget spent refers to spent = 0; ",
+  "gold_sql": "SELECT DISTINCT\n  `T2`.`category`,\n  `T1`.`type`\nFROM `event` AS `T1`\nINNER JOIN `budget` AS `T2`\n  ON `T1`.`event_id` = `T2`.`link_to_event`\nWHERE\n  `T1`.`location` = 'MU 215' AND `T2`.`spent` = 0 AND `T1`.`type` = 'Guest Speaker'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B368",
+  "category": "simple",
+  "db_id": "card_games",
+  "question": "What is the percentage of borderless cards?",
+  "evidence": "borderless card refers to borderColor = 'borderless'; percentage = Divide(Count (id) where borderColor = 'borderless', Count(id)) *100",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `borderColor` = 'borderless' THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`id`)\nFROM `cards`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B469",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Did the set of cards with \"Angel of Mercy\" appear on Magic: The Gathering Online?",
+  "evidence": "card set \"Angel of Mercy\" refers to name = 'Angel of Mercy'; appear on Magic: The Gathering Online refers to mtgoCode is NOT NULL and vice versa",
+  "gold_sql": "SELECT\n  CASE WHEN NOT `T2`.`mtgoCode` IS NULL THEN 'YES' ELSE 'NO' END\nFROM `cards` AS `T1`\nINNER JOIN `sets` AS `T2`\n  ON `T2`.`code` = `T1`.`setCode`\nWHERE\n  `T1`.`name` = 'Angel of Mercy'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1134",
+  "category": "simple",
+  "db_id": "european_football_2",
+  "question": "What is the difference between players 6 and 23's jumping scores?",
+  "evidence": "difference between players 6 and 23's jumping scores refers to SUBTRACT(jumping AND id = 6,jumping AND id = 23)",
+  "gold_sql": "SELECT\n  SUM(CASE WHEN `t1`.`id` = 6 THEN `t1`.`jumping` ELSE 0 END) - SUM(CASE WHEN `t1`.`id` = 23 THEN `t1`.`jumping` ELSE 0 END)\nFROM `Player_Attributes` AS `t1`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B136",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "Between 1/1/1995 and 12/31/1997, how many loans in the amount of at least 250,000 per account that chose monthly statement issuance were approved?",
+  "evidence": "Frequency = 'POPLATEK MESICNE' stands for monthly issurance",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`account_id`)\nFROM `account` AS `T1`\nINNER JOIN `loan` AS `T2`\n  ON `T1`.`account_id` = `T2`.`account_id`\nWHERE\n  `T2`.`date` BETWEEN '1995-01-01' AND '1997-12-31'\n  AND `T1`.`frequency` = 'POPLATEK MESICNE'\n  AND `T2`.`amount` >= 250000",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B340",
+  "category": "simple",
+  "db_id": "card_games",
+  "question": "Which are the cards that have incredibly powerful foils.",
+  "evidence": "incredibly poweful foils refers to cardKingdomFoilId is not null AND cardKingdomId is not null",
+  "gold_sql": "SELECT\n  `id`\nFROM `cards`\nWHERE\n  NOT `cardKingdomFoilId` IS NULL AND NOT `cardKingdomId` IS NULL",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1401",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "Indicate the cost of posters for 'September Speaker' event.",
+  "evidence": "'Posters' is the expense description; 'September Speaker' is an event name",
+  "gold_sql": "SELECT\n  `T3`.`cost`\nFROM `event` AS `T1`\nINNER JOIN `budget` AS `T2`\n  ON `T1`.`event_id` = `T2`.`link_to_event`\nINNER JOIN `expense` AS `T3`\n  ON `T2`.`budget_id` = `T3`.`link_to_budget`\nWHERE\n  `T1`.`event_name` = 'September Speaker'\n  AND `T3`.`expense_description` = 'Posters'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1529",
+  "category": "moderate",
+  "db_id": "debit_card_specializing",
+  "question": "What is the amount spent by customer \"38508\" at the gas stations? How much had the customer spent in January 2012?",
+  "evidence": "January 2012 refers to the Date value = '201201'",
+  "gold_sql": "SELECT\n  SUM(`T1`.`Price` ),\n  SUM(CASE WHEN `T3`.`Date` = '201201' THEN `T1`.`Price` ELSE 0 END)\nFROM `transactions_1k` AS `T1`\nINNER JOIN `gasstations` AS `T2`\n  ON `T1`.`GasStationID` = `T2`.`GasStationID`\nINNER JOIN `yearmonth` AS `T3`\n  ON `T1`.`CustomerID` = `T3`.`CustomerID`\nWHERE\n  `T1`.`CustomerID` = '38508'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B586",
+  "category": "challenging",
+  "db_id": "codebase_community",
+  "question": "Which user added a bounty amount of 50 to the post title mentioning variance?",
+  "evidence": "bounty amount of 50 refers to BountyAmount = 50; user refers to DisplayName; title mentioning variance refers to Title include 'variance'",
+  "gold_sql": "SELECT\n  `T3`.`DisplayName`,\n  `T1`.`Title`\nFROM `posts` AS `T1`\nINNER JOIN `votes` AS `T2`\n  ON `T1`.`Id` = `T2`.`PostId`\nINNER JOIN `users` AS `T3`\n  ON `T3`.`Id` = `T2`.`UserId`\nWHERE\n  `T2`.`BountyAmount` = 50 AND `T1`.`Title` LIKE '%variance%'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1378",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "What is the highest amount of budget spend for an event?",
+  "evidence": "highest amount of budget spend refers to MAX(spent)",
+  "gold_sql": "SELECT\n  MAX(`spent`)\nFROM `budget`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B149",
+  "category": "challenging",
+  "db_id": "financial",
+  "question": "Please list the account types that are not eligible for loans, and the average income of residents in the district where the account is located exceeds $8000 but is no more than $9000.",
+  "evidence": "A11 represents the average salary; Salary and income share the similar meanings; when the account type = 'OWNER', it's eligible for loans",
+  "gold_sql": "SELECT\n  `T3`.`type`\nFROM `district` AS `T1`\nINNER JOIN `account` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nINNER JOIN `disp` AS `T3`\n  ON `T2`.`account_id` = `T3`.`account_id`\nWHERE\n  `T3`.`type` <> 'OWNER' AND `T1`.`A11` BETWEEN 8000 AND 9000",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B829",
+  "category": "challenging",
+  "db_id": "superhero",
+  "question": "Which publisher created more superheroes: DC or Marvel Comics? Find the difference in the number of superheroes.",
+  "evidence": "DC refers to publisher_name = 'DC Comics'; Marvel Comics refers to publisher_name = 'Marvel Comics'; difference = SUBTRACT(SUM(publisher_name = 'DC Comics'), SUM(publisher_name = 'Marvel Comics'));",
+  "gold_sql": "SELECT\n  SUM(CASE WHEN `T2`.`publisher_name` = 'DC Comics' THEN 1 ELSE 0 END) - SUM(CASE WHEN `T2`.`publisher_name` = 'Marvel Comics' THEN 1 ELSE 0 END)\nFROM `superhero` AS `T1`\nINNER JOIN `publisher` AS `T2`\n  ON `T1`.`publisher_id` = `T2`.`id`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B557",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Among the posts with a score of over 5, what is the percentage of them being owned by an elder user?",
+  "evidence": "score of over 5 refers to Score > 5; elder user refers to Age > 65; percentage = Divide (Count(Id where Age>65), Count(Id)) * 100",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `T2`.`Age` > 65 THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`T1`.`Id`)\nFROM `posts` AS `T1`\nINNER JOIN `users` AS `T2`\n  ON `T1`.`OwnerUserId` = `T2`.`Id`\nWHERE\n  `T1`.`Score` > 5",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B880",
+  "category": "challenging",
+  "db_id": "formula_1",
+  "question": "Paul di Resta was in the No. 853 race, what percent faster did he finish in the 853rd race than the next race for the fastest lap speed?",
+  "evidence": "Paul di Resta refers to the full name of the driver; Full name of the driver refers to drivers.forename ='Paul' and drivers.surname = 'di Resta'; race number refers to raceId; percentage = DIVIDE(SUBTRACT(fastestLapSpeed(raceId = 853), (fastestLapSpeed (raceId = 854)) * 100 , (fastestLapSpeed(raceId = 853))",
+  "gold_sql": "SELECT\n  (\n    SUM(CASE WHEN `T2`.`raceId` = 853 THEN `T2`.`fastestLapSpeed` ELSE 0 END) - SUM(CASE WHEN `T2`.`raceId` = 854 THEN `T2`.`fastestLapSpeed` ELSE 0 END)\n  ) * 100 / SUM(CASE WHEN `T2`.`raceId` = 853 THEN `T2`.`fastestLapSpeed` ELSE 0 END)\nFROM `drivers` AS `T1`\nINNER JOIN `results` AS `T2`\n  ON `T2`.`driverId` = `T1`.`driverId`\nWHERE\n  `T1`.`forename` = 'Paul' AND `T1`.`surname` = 'di Resta'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1084",
+  "category": "challenging",
+  "db_id": "european_football_2",
+  "question": "Among the players born before the year 1986, how many of them would remain in his position and defense while the team attacked?",
+  "evidence": "players born before the year 1986 refers to strftime('%Y', birthday)<'1986'; players who would remain in his position and defense while the team attacked refers to defensive_work_rate = 'high'; Should consider DISTINCT in the final result;",
+  "gold_sql": "SELECT\n  COUNT(DISTINCT `t1`.`player_name`)\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  DATE_FORMAT(CAST(`t1`.`birthday` AS DATETIME), '%Y') < '1986'\n  AND `t2`.`defensive_work_rate` = 'high'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B39",
+  "category": "simple",
+  "db_id": "california_schools",
+  "question": "What is the average number of test takers from Fresno schools that opened between 1/1/1980 and 12/31/1980?",
+  "evidence": "between 1/1/1980 and 12/31/1980 means the year = 1980",
+  "gold_sql": "SELECT\n  AVG(`T1`.`NumTstTakr`)\nFROM `satscores` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`cds` = `T2`.`CDSCode`\nWHERE\n  DATE_FORMAT(CAST(`T2`.`OpenDate` AS DATETIME), '%Y') = '1980'\n  AND `T2`.`County` = 'Fresno'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B598",
+  "category": "challenging",
+  "db_id": "codebase_community",
+  "question": "What is the percentage difference of student badges given during 2010 and 2011?",
+  "evidence": "student badges refers to badge's name = 'Student'; during 2010 refers to Year(Date) = 2010; during 2011 refers to Year(Date) = 2011; percentage difference = Subtract (Divide(Count(Name where Year(Date) = 2010), Count (Name)) *100, Divide(Count(Name where Year(Date) = 2011), Count(Name)) * 100)",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN DATE_FORMAT(CAST(`Date` AS DATETIME), '%Y') = '2010' THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`Id`) - CAST(SUM(CASE WHEN DATE_FORMAT(CAST(`Date` AS DATETIME), '%Y') = '2011' THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`Id`)\nFROM `badges`\nWHERE\n  `Name` = 'Student'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B138",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "In the branch where the second-highest number of crimes were committed in 1995 occurred, how many male clients are there?",
+  "evidence": "Male refers to gender = 'M'; A15 stands for no. of commited crimes 1995",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`client_id`)\nFROM `client` AS `T1`\nINNER JOIN `district` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nWHERE\n  `T1`.`gender` = 'M'\n  AND `T2`.`A15` = (\n    SELECT\n      `T3`.`A15`\n    FROM `district` AS `T3`\n    ORDER BY\n      `T3`.`A15` DESC\n    LIMIT 1\n    OFFSET 1\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1238",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "Among the patients who were diagnosed with SLE, who is the oldest with normal hemoglobin level. Provide the ID and sex.",
+  "evidence": "diagnosed with SLE refers to Diagnosis = 'SLE'; The larger the birthday value, the younger the person is, and vice versa; normal hemoglobin level refers to 10 < HGB < 17;",
+  "gold_sql": "SELECT\n  `T1`.`ID`,\n  `T1`.`SEX`\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T1`.`Diagnosis` = 'SLE' AND `T2`.`HGB` > 10 AND `T2`.`HGB` < 17\nORDER BY\n  `T1`.`Birthday` ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1505",
+  "category": "simple",
+  "db_id": "debit_card_specializing",
+  "question": "Among the customers who paid in euro, how many of them have a monthly consumption of over 1000?",
+  "evidence": "Pays in euro = Currency = 'EUR'.",
+  "gold_sql": "SELECT\n  COUNT(*)\nFROM `yearmonth` AS `T1`\nINNER JOIN `customers` AS `T2`\n  ON `T1`.`CustomerID` = `T2`.`CustomerID`\nWHERE\n  `T2`.`Currency` = 'EUR' AND `T1`.`Consumption` > 1000.00",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B247",
+  "category": "challenging",
+  "db_id": "toxicology",
+  "question": "List all the elements of atoms that can not bond with any other atoms.",
+  "evidence": " atoms cannot bond with other atoms means atom_id NOT in connected table;",
+  "gold_sql": "SELECT DISTINCT\n  `T`.`element`\nFROM `atom` AS `T`\nWHERE\n  NOT `T`.`element` IN (\n    SELECT DISTINCT\n      `T1`.`element`\n    FROM `atom` AS `T1`\n    INNER JOIN `connected` AS `T2`\n      ON `T1`.`atom_id` = `T2`.`atom_id`\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B857",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "Give the coordinate position for Abu Dhabi Grand Prix.",
+  "evidence": "coordinate position/location refers to lat, lng; Abu Dhabi Grand Prix refers to races.name = 'Abu Dhabi Grand Prix'",
+  "gold_sql": "SELECT DISTINCT\n  `T1`.`lat`,\n  `T1`.`lng`\nFROM `circuits` AS `T1`\nINNER JOIN `races` AS `T2`\n  ON `T2`.`circuitID` = `T1`.`circuitId`\nWHERE\n  `T2`.`name` = 'Abu Dhabi Grand Prix'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1399",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "Did Maya Mclean attend the 'Women's Soccer' event?",
+  "evidence": "Maya Mclean is the full name; full name refers to first_name, last_name; 'Women's Soccer' is an event_name",
+  "gold_sql": "SELECT\n  CASE WHEN `T3`.`event_name` = 'Women''s Soccer' THEN 'YES' END AS `result`\nFROM `member` AS `T1`\nINNER JOIN `attendance` AS `T2`\n  ON `T1`.`member_id` = `T2`.`link_to_member`\nINNER JOIN `event` AS `T3`\n  ON `T2`.`link_to_event` = `T3`.`event_id`\nWHERE\n  `T1`.`first_name` = 'Maya' AND `T1`.`last_name` = 'Mclean'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B112",
+  "category": "simple",
+  "db_id": "financial",
+  "question": "For the female client who was born in 1976/1/29, which district did she opened her account?",
+  "evidence": "Female refers to gender = 'F'; A2 refers to district names",
+  "gold_sql": "SELECT\n  `T1`.`A2`\nFROM `district` AS `T1`\nINNER JOIN `client` AS `T2`\n  ON `T1`.`district_id` = `T2`.`district_id`\nWHERE\n  `T2`.`birth_date` = '1976-01-29' AND `T2`.`gender` = 'F'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1198",
+  "category": "simple",
+  "db_id": "thrombosis_prediction",
+  "question": "How many female patients were given an APS diagnosis?",
+  "evidence": "female refers to SEX = 'F'; APS diagnosis refers to Diagnosis='APS'",
+  "gold_sql": "SELECT\n  COUNT(`ID`)\nFROM `Patient`\nWHERE\n  `SEX` = 'F' AND `Diagnosis` = 'APS'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1356",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "Which department was the President of the club in?",
+  "evidence": "'President' is a position of Student Club",
+  "gold_sql": "SELECT\n  `T2`.`department`\nFROM `member` AS `T1`\nINNER JOIN `major` AS `T2`\n  ON `T1`.`link_to_major` = `T2`.`major_id`\nWHERE\n  `T1`.`position` = 'President'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B955",
+  "category": "challenging",
+  "db_id": "formula_1",
+  "question": "What is the average time in seconds of champion for each year, before year 1975?",
+  "evidence": "only champion's finished time is represented by 'HH:MM:SS.mmm'; finished the game refers to time is not null; before year 1975 refers to year < 1975;",
+  "gold_sql": "WITH time_in_seconds AS (SELECT T2.year, T2.raceId, T1.positionOrder, CASE WHEN T1.positionOrder = 1 THEN (CAST(SUBSTR(T1.time, 1, 1) AS FLOAT) * 3600) + (CAST(SUBSTR(T1.time, 3, 2) AS FLOAT) * 60) + CAST(SUBSTR(T1.time, 6, 2) AS FLOAT) + CAST(SUBSTR(T1.time, 9) AS FLOAT) / 1000 ELSE 0 END AS time_seconds FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId WHERE NOT T1.time IS NULL), champion_time AS (SELECT year, raceId, time_seconds FROM time_in_seconds WHERE positionOrder = 1) SELECT year, AVG(time_seconds) FROM champion_time WHERE year < 1975 GROUP BY year HAVING NOT AVG(time_seconds) IS NULL",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B578",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Which user made a post titled 'Understanding what Dassault iSight is doing?' and how much is the reputation of the user?",
+  "evidence": "\"Understanding what Dassault iSight is doing?\" is the Title of post; user refers to DisplayName;",
+  "gold_sql": "SELECT\n  `T1`.`DisplayName`,\n  `T1`.`Reputation`\nFROM `users` AS `T1`\nINNER JOIN `posts` AS `T2`\n  ON `T1`.`Id` = `T2`.`OwnerUserId`\nWHERE\n  `T2`.`Title` = 'Understanding what Dassault iSight is doing?'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1115",
+  "category": "challenging",
+  "db_id": "european_football_2",
+  "question": "What percentage is Landon Donovan's overall rating higher than Jordan Bowery on 2013/7/12?",
+  "evidence": "Landon Donovan's refers to player_name = 'Landon Donovan'; Jordan Bowery refers to player_name = 'Jordan Bowery'; percentage refers to DIVIDE(SUBTRACT(player_name = 'Landon Donovan' overall_rating; player_name = 'Jordan Bowery' overall_rating), player_name = 'Landon Donovan' overall_rating)*100",
+  "gold_sql": "SELECT\n  (\n    SUM(\n      CASE\n        WHEN `t1`.`player_name` = 'Landon Donovan'\n        THEN `t2`.`overall_rating`\n        ELSE 0\n      END\n    ) * 1.0 - SUM(\n      CASE WHEN `t1`.`player_name` = 'Jordan Bowery' THEN `t2`.`overall_rating` ELSE 0 END\n    )\n  ) * 100 / SUM(\n    CASE\n      WHEN `t1`.`player_name` = 'Landon Donovan'\n      THEN `t2`.`overall_rating`\n      ELSE 0\n    END\n  ) AS `LvsJ_percent`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_fifa_api_id` = `t2`.`player_fifa_api_id`\nWHERE\n  SUBSTR(`t2`.`date`, 1, 10) = '2013-07-12'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B707",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Among the posts with views ranging from 100 to 150, what is the comment with the highest score?",
+  "evidence": "views ranging from 100 to 150 refers to ViewCount BETWEEN 100 and 150; comment with the highest score refers to Text where MAX(Score);",
+  "gold_sql": "SELECT\n  `Text`\nFROM `comments`\nWHERE\n  `PostId` IN (\n    SELECT\n      `Id`\n    FROM `posts`\n    WHERE\n      `ViewCount` BETWEEN 100 AND 150\n  )\nORDER BY\n  `Score` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1189",
+  "category": "challenging",
+  "db_id": "thrombosis_prediction",
+  "question": "What number of patients with a degree of thrombosis level 2 and ANA pattern of only S, have a level of anti-Cardiolip in antibody (IgM) 20% higher than average?",
+  "evidence": "thrombosis level 2 refers to Thrombosis = 2; ANA pattern of only S refers to ANA = 'S'; average anti-Cardiolip in antibody (IgM) refers to AVG(`aCL IgM`); calculation = MULTIPLY(AVG + AVG, 0.2)",
+  "gold_sql": "SELECT\n  COUNT(*)\nFROM `Examination`\nWHERE\n  `Thrombosis` = 2\n  AND `ANA Pattern` = 'S'\n  AND `aCL IgM` > (\n    SELECT\n      AVG(`aCL IgM`) * 1.2\n    FROM `Examination`\n    WHERE\n      `Thrombosis` = 2 AND `ANA Pattern` = 'S'\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1339",
+  "category": "challenging",
+  "db_id": "student_club",
+  "question": "Calculate the total average cost that Elijah Allen spent in the events on September and October.",
+  "evidence": "Elijah Allen is the full name; full name refers to first_name, last_name; The 5th and 6th string of the expense_date in the expense table can refer to month; events in September and October refers to month(expense_date) = 9 OR month(expense_date) = 10",
+  "gold_sql": "SELECT\n  AVG(`T2`.`cost`)\nFROM `member` AS `T1`\nINNER JOIN `expense` AS `T2`\n  ON `T1`.`member_id` = `T2`.`link_to_member`\nWHERE\n  `T1`.`last_name` = 'Allen'\n  AND `T1`.`first_name` = 'Elijah'\n  AND (\n    SUBSTR(`T2`.`expense_date`, 6, 2) = '09'\n    OR SUBSTR(`T2`.`expense_date`, 6, 2) = '10'\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1147",
+  "category": "simple",
+  "db_id": "european_football_2",
+  "question": "Please name one player whose overall strength is the greatest.",
+  "evidence": "overall strength is the greatest refers to MAX(overall_rating)",
+  "gold_sql": "SELECT DISTINCT\n  `t1`.`player_name`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  `t2`.`overall_rating` = (\n    SELECT\n      MAX(`overall_rating`)\n    FROM `Player_Attributes`\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B723",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Among the superheroes with blue eyes, how many of them have the super power of \"Agility\"?",
+  "evidence": "blue eyes refers to colour = 'Blue' and eye_colour_id = colour.id; super power of \"Agility\" refers to power_name = 'Agility'",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`id`)\nFROM `superhero` AS `T1`\nINNER JOIN `hero_power` AS `T2`\n  ON `T1`.`id` = `T2`.`hero_id`\nINNER JOIN `superpower` AS `T3`\n  ON `T2`.`power_id` = `T3`.`id`\nINNER JOIN `colour` AS `T4`\n  ON `T1`.`eye_colour_id` = `T4`.`id`\nWHERE\n  `T3`.`power_name` = 'Agility' AND `T4`.`colour` = 'Blue'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1185",
+  "category": "challenging",
+  "db_id": "thrombosis_prediction",
+  "question": "For the patient who was born on 1959/2/18, what is the decrease rate for his/her total cholesterol from November to December in 1981?",
+  "evidence": "born on 1959/2/18 refers to Birthday = '1959-02-18'; calculation = DIVISION(SUBTRACT(SUM(Birthday = '1959-02-18' and Date like '1981-11-%' THEN `T-CHO`), SUM(Birthday = '1959-02-18' and Date like '1981-12-%' THEN `T-CHO`)), SUM(Birthday = '1959-02-18' and Date like '1981-12-%' THEN `T-CHO`))",
+  "gold_sql": "SELECT\n  CAST((\n    SUM(CASE WHEN `T2`.`Date` LIKE '1981-11-%' THEN `T2`.`T-CHO` ELSE 0 END) - SUM(CASE WHEN `T2`.`Date` LIKE '1981-12-%' THEN `T2`.`T-CHO` ELSE 0 END)\n  ) AS DOUBLE) / SUM(CASE WHEN `T2`.`Date` LIKE '1981-12-%' THEN `T2`.`T-CHO` ELSE 0 END)\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T1`.`Birthday` = '1959-02-18'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B232",
+  "category": "moderate",
+  "db_id": "toxicology",
+  "question": "Please list top three molecules that have single bonds between two atoms and are not carcinogenic in alphabetical order.",
+  "evidence": "label = '-' means molecules are not carcinogenic; single type bond refers to bond_type = '-'; list top three molecules refers to return molecule_id and order by molecule_id;",
+  "gold_sql": "SELECT DISTINCT\n  `T2`.`molecule_id`\nFROM `bond` AS `T1`\nINNER JOIN `molecule` AS `T2`\n  ON `T1`.`molecule_id` = `T2`.`molecule_id`\nWHERE\n  `T1`.`bond_type` = '-' AND `T2`.`label` = '-'\nORDER BY\n  `T2`.`molecule_id`\nLIMIT 3",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B397",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "What is the mana cost of cards with a normal layout, a 2003 frame version, with a black border color, and available in paper and mtgo?",
+  "evidence": "available in paper and mtgo refers to availability = 'mtgo,paper'; frameVersion = 2003;borderColor = 'black'",
+  "gold_sql": "SELECT\n  `manaCost`\nFROM `cards`\nWHERE\n  `availability` = 'mtgo,paper'\n  AND `borderColor` = 'black'\n  AND `frameVersion` = 2003\n  AND `layout` = 'normal'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B116",
+  "category": "challenging",
+  "db_id": "financial",
+  "question": "For the client whose loan was approved first in 1993/7/5, what is the increase rate of his/her account balance from 1993/3/22 to 1998/12/27?",
+  "evidence": "Increase rate of his/her account balance = [(balance of date A - balance of date B) / balance of Date B] * 100%",
+  "gold_sql": "SELECT\n  CAST((\n    SUM(CASE WHEN `T3`.`date` = '1998-12-27' THEN `T3`.`balance` ELSE 0 END) - SUM(CASE WHEN `T3`.`date` = '1993-03-22' THEN `T3`.`balance` ELSE 0 END)\n  ) AS DOUBLE) * 100 / SUM(CASE WHEN `T3`.`date` = '1993-03-22' THEN `T3`.`balance` ELSE 0 END)\nFROM `loan` AS `T1`\nINNER JOIN `account` AS `T2`\n  ON `T1`.`account_id` = `T2`.`account_id`\nINNER JOIN `trans` AS `T3`\n  ON `T3`.`account_id` = `T2`.`account_id`\nWHERE\n  `T1`.`date` = '1993-07-05'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B11",
+  "category": "simple",
+  "db_id": "california_schools",
+  "question": "Please list the codes of the schools with a total enrollment of over 500.",
+  "evidence": "Total enrollment can be represented by `Enrollment (K-12)` + `Enrollment (Ages 5-17)`",
+  "gold_sql": "SELECT\n  `T2`.`CDSCode`\nFROM `schools` AS `T1`\nINNER JOIN `frpm` AS `T2`\n  ON `T1`.`CDSCode` = `T2`.`CDSCode`\nWHERE\n  `T2`.`Enrollment (K-12)` + `T2`.`Enrollment (Ages 5-17)` > 500",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1390",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "Based on the total cost for all event, what is the percentage of cost for Yearly Kickoff event?",
+  "evidence": "percentage = DIVIDE(SUM(cost where event_name = 'Yearly Kickoff'), SUM(cost)) * 100",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `T1`.`event_name` = 'Yearly Kickoff' THEN `T3`.`cost` ELSE 0 END) AS DOUBLE) * 100 / SUM(`T3`.`cost`)\nFROM `event` AS `T1`\nINNER JOIN `budget` AS `T2`\n  ON `T1`.`event_id` = `T2`.`link_to_event`\nINNER JOIN `expense` AS `T3`\n  ON `T2`.`budget_id` = `T3`.`link_to_budget`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B473",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Is the set of cards with Adarkar Valkyrie only available outside the United States?",
+  "evidence": "card set Adarkar Valkyrie refers to name = 'Adarkar Valkyrie'; isForeignOnly = 1 means only available outside the United States;",
+  "gold_sql": "SELECT\n  CASE WHEN `isForeignOnly` = 1 THEN 'YES' ELSE 'NO' END\nFROM `cards` AS `T1`\nINNER JOIN `sets` AS `T2`\n  ON `T2`.`code` = `T1`.`setCode`\nWHERE\n  `T1`.`name` = 'Adarkar Valkyrie'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B412",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "What is the foreign name of the card in French of type Creature, normal layout and black border color, by artist Matthew D. Wilson?",
+  "evidence": "in French refers to language = 'French'; black border color refers to borderColor = 'black'",
+  "gold_sql": "SELECT\n  `name`\nFROM `foreign_data`\nWHERE\n  `uuid` IN (\n    SELECT\n      `uuid`\n    FROM `cards`\n    WHERE\n      `types` = 'Creature'\n      AND `layout` = 'normal'\n      AND `borderColor` = 'black'\n      AND `artist` = 'Matthew D. Wilson'\n  )\n  AND `language` = 'French'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1136",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "How many players had the highest potential score for crossing that preferred to use their left foots while attacking?",
+  "evidence": "highest potential score for crossing refers to MAX(crossing); preferred to use their left foots while attacking refers to preferred_foot = 'left'",
+  "gold_sql": "SELECT\n  COUNT(`t1`.`id`)\nFROM `Player_Attributes` AS `t1`\nWHERE\n  `t1`.`preferred_foot` = 'left'\n  AND `t1`.`crossing` = (\n    SELECT\n      MAX(`crossing`)\n    FROM `Player_Attributes`\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B486",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "What is the percentage of the cards with a converted mana cost of 7 in the set Coldsnap?",
+  "evidence": "converted mana cost of 7 refers to convertedManaCost = 7; card set Coldsnap refers to name = 'Coldsnap'; percentage = DIVIDE(SUM(convertedManaCost = 7), SUM(convertedManaCost))*100",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `T1`.`convertedManaCost` = 7 THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`T1`.`id`)\nFROM `cards` AS `T1`\nINNER JOIN `sets` AS `T2`\n  ON `T2`.`code` = `T1`.`setCode`\nWHERE\n  `T2`.`name` = 'Coldsnap'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B897",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "Name the driver with the most winning. Mention his nationality and what is his maximum point scores.",
+  "evidence": "Full name of the driver refers to drivers.forename and drivers.surname; the most winning refers to MAX(COUNT(wins)); average point scores refers to MAX(points);",
+  "gold_sql": "SELECT\n  `T1`.`forename`,\n  `T1`.`surname`,\n  `T1`.`nationality`,\n  MAX(`T2`.`points`)\nFROM `drivers` AS `T1`\nINNER JOIN `driverStandings` AS `T2`\n  ON `T2`.`driverId` = `T1`.`driverId`\nWHERE\n  `T2`.`wins` >= 1\nGROUP BY\n  `T1`.`forename`,\n  `T1`.`surname`,\n  `T1`.`nationality`\nORDER BY\n  COUNT(`T2`.`wins`) DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B781",
+  "category": "simple",
+  "db_id": "superhero",
+  "question": "Provide the heights of the heroes whose eye colours are amber.",
+  "evidence": "heights of the heroes refers to height_cm; eye colours are amber refers to colour.colour = 'Amber' WHERE eye_colour_id = colour.id;",
+  "gold_sql": "SELECT\n  `T1`.`height_cm`\nFROM `superhero` AS `T1`\nINNER JOIN `colour` AS `T2`\n  ON `T1`.`eye_colour_id` = `T2`.`id`\nWHERE\n  `T2`.`colour` = 'Amber'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B532",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "Please list the display names of all the users whose accounts were created in the year 2011.",
+  "evidence": "account created in the year 2011 refers to year(CreationDate) = 2011",
+  "gold_sql": "SELECT\n  `DisplayName`\nFROM `users`\nWHERE\n  DATE_FORMAT(CAST(`CreationDate` AS DATETIME), '%Y') = '2011'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1483",
+  "category": "simple",
+  "db_id": "debit_card_specializing",
+  "question": "How much did customer 6 consume in total between August and November 2013?",
+  "evidence": "Between August And November 2013 refers to Between 201308 And 201311; The first 4 strings of the Date values in the yearmonth table can represent year; The 5th and 6th string of the date can refer to month.",
+  "gold_sql": "SELECT\n  SUM(`Consumption`)\nFROM `yearmonth`\nWHERE\n  `CustomerID` = 6 AND `Date` BETWEEN '201308' AND '201311'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1124",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "Who are the players that tend to be attacking when their mates were doing attack moves? List down their name.",
+  "evidence": "tend to be attacking when their mates were doing attack moves refers to attacking_work_rate = 'high';",
+  "gold_sql": "SELECT DISTINCT\n  `t1`.`player_name`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  `t2`.`attacking_work_rate` = 'high'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B685",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Identify the total views on the post 'Computer Game Datasets'. Name the user who posted it last time.",
+  "evidence": "total views refer to ViewCount; Name the user refers to DisplayName; post 'Computer Game Datasets' refers to Text = 'Computer Game Datasets';",
+  "gold_sql": "SELECT\n  `T2`.`ViewCount`,\n  `T3`.`DisplayName`\nFROM `postHistory` AS `T1`\nINNER JOIN `posts` AS `T2`\n  ON `T1`.`PostId` = `T2`.`Id`\nINNER JOIN `users` AS `T3`\n  ON `T2`.`LastEditorUserId` = `T3`.`Id`\nWHERE\n  `T1`.`Text` = 'Computer Game Datasets'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1031",
+  "category": "challenging",
+  "db_id": "european_football_2",
+  "question": "At present, calculate for the player's age who have a sprint speed of no less than 97 between 2013 to 2015.",
+  "evidence": "players age at present = SUBTRACT((DATETIME(), birthday)); sprint speed of no less than 97 refers to sprint_speed > = 97; between 2013 to 2015 refers to YEAR(date) > = '2013' AND YEAR(date) < = '2015'; ",
+  "gold_sql": "SELECT DISTINCT YEAR(CURDATE()) - YEAR(t2.birthday) AS age FROM Player_Attributes AS t1 INNER JOIN Player AS t2 ON t1.player_api_id = t2.player_api_id WHERE YEAR(t1.`date`) BETWEEN 2013 AND 2015 AND t1.sprint_speed >= 97",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B72",
+  "category": "moderate",
+  "db_id": "california_schools",
+  "question": "How many students from the ages of 5 to 17 are enrolled at the State Special School school in Fremont for the 2014-2015 academic year?",
+  "evidence": "State Special School means EdOpsCode = 'SSS'",
+  "gold_sql": "SELECT\n  `T1`.`Enrollment (Ages 5-17)`\nFROM `frpm` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`CDSCode` = `T2`.`CDSCode`\nWHERE\n  `T2`.`EdOpsCode` = 'SSS'\n  AND `T2`.`City` = 'Fremont'\n  AND `T1`.`Academic Year` BETWEEN 2014 AND 2015",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1375",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "List all the members of the \"School of Applied Sciences, Technology and Education\" department.",
+  "evidence": "list all members means to list all the full name; full name refers to first_name, last_name;",
+  "gold_sql": "SELECT\n  `T1`.`first_name`,\n  `T1`.`last_name`\nFROM `member` AS `T1`\nINNER JOIN `major` AS `T2`\n  ON `T1`.`link_to_major` = `T2`.`major_id`\nWHERE\n  `T2`.`department` = 'School of Applied Sciences, Technology and Education'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1102",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "For the players who had a 77 points overall rating on 2016/6/23, who was the oldest? Give the name of the player.",
+  "evidence": "77 points overall rating refers to overall_rating = 77; on 2016/6/23 refers to date LIKE '2016-06-23%'; The larger the birthday value, the younger the person is, and vice versa;",
+  "gold_sql": "SELECT\n  `t1`.`player_name`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`\nWHERE\n  SUBSTR(`t2`.`date`, 1, 10) = '2016-06-23' AND `t2`.`overall_rating` = 77\nORDER BY\n  `t1`.`birthday` ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B37",
+  "category": "moderate",
+  "db_id": "california_schools",
+  "question": "What is the complete address of the school with the lowest excellence rate? Indicate the Street, City, Zip and State.",
+  "evidence": "Execellence Rate = NumGE1500 / NumTstTakr; complete address has Street, City, State, Zip code",
+  "gold_sql": "SELECT\n  `T2`.`Street`,\n  `T2`.`City`,\n  `T2`.`State`,\n  `T2`.`Zip`\nFROM `satscores` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`cds` = `T2`.`CDSCode`\nORDER BY\n  CAST(`T1`.`NumGE1500` AS DOUBLE) / `T1`.`NumTstTakr` ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B931",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "What was the fastest lap speed among all drivers in the 2009 Spanish Grand Prix?",
+  "evidence": "the fastest lap speed among all refers to max(fastestLapSpeed); Spanish Grand Prix refers to races.name = 'Spanish Grand Prix';",
+  "gold_sql": "SELECT\n  `T2`.`fastestLapSpeed`\nFROM `races` AS `T1`\nINNER JOIN `results` AS `T2`\n  ON `T2`.`raceId` = `T1`.`raceId`\nWHERE\n  `T1`.`name` = 'Spanish Grand Prix'\n  AND `T1`.`year` = 2009\n  AND NOT `T2`.`fastestLapSpeed` IS NULL\nORDER BY\n  `T2`.`fastestLapSpeed` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B788",
+  "category": "challenging",
+  "db_id": "superhero",
+  "question": "How many percent of female heroes were published by Marvel Comics?",
+  "evidence": "percent = MULTIPLY(DIVIDE(SUM(gender = 'Female' WHERE publisher_name = 'Marvel Comics'), COUNT(publisher_name = 'Marvel Comics')), 100); female heroes refers to gender = 'Female'; Marvel Comics refers to publisher_name = 'Marvel Comics';",
+  "gold_sql": "SELECT\n  CAST(COUNT(CASE WHEN `T2`.`publisher_name` = 'Marvel Comics' AND `T3`.`gender` = 'Female' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / COUNT(CASE WHEN `T2`.`publisher_name` = 'Marvel Comics' THEN 1 ELSE NULL END)\nFROM `superhero` AS `T1`\nINNER JOIN `publisher` AS `T2`\n  ON `T1`.`publisher_id` = `T2`.`id`\nINNER JOIN `gender` AS `T3`\n  ON `T1`.`gender_id` = `T3`.`id`\n",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B801",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Find the ratio between male superheroes and female superheroes.",
+  "evidence": "ratio = DIVIDE(SUM(gender_id = 1) / SUM(gender_id = 2)); male superheroes refers to gender = 'Female'; female superheroes refers to gender = 'Male';",
+  "gold_sql": "SELECT\n  CAST(COUNT(CASE WHEN `T2`.`gender` = 'Male' THEN `T1`.`id` ELSE NULL END) AS DOUBLE) / COUNT(CASE WHEN `T2`.`gender` = 'Female' THEN `T1`.`id` ELSE NULL END)\nFROM `superhero` AS `T1`\nINNER JOIN `gender` AS `T2`\n  ON `T1`.`gender_id` = `T2`.`id`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B186",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "What percentage of male clients request for weekly statements to be issued?",
+  "evidence": "Percentage of male clients = [count(male clients who requested weekly statements / count(clients who requested weekly statements)] * 100%; Male means gender = 'M'; 'POPLATEK TYDNE' stands for weekly issuance",
+  "gold_sql": "SELECT\n  CAST(SUM(`T1`.`gender` = 'M') AS DOUBLE) * 100 / COUNT(`T1`.`client_id`)\nFROM `client` AS `T1`\nINNER JOIN `district` AS `T3`\n  ON `T1`.`district_id` = `T3`.`district_id`\nINNER JOIN `account` AS `T2`\n  ON `T2`.`district_id` = `T3`.`district_id`\nINNER JOIN `disp` AS `T4`\n  ON `T1`.`client_id` = `T4`.`client_id` AND `T2`.`account_id` = `T4`.`account_id`\nWHERE\n  `T2`.`frequency` = 'POPLATEK TYDNE'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1001",
+  "category": "challenging",
+  "db_id": "formula_1",
+  "question": "What is full name of the racer who ranked 1st in the 3rd qualifying race held in the Marina Bay Street Circuit in 2008?",
+  "evidence": "Ranked 1st in the 3rd qualifying race refer to MIN(q3); 2008 is the year of race; full name of racer = forename, surname",
+  "gold_sql": "SELECT\n  `T2`.`forename`,\n  `T2`.`surname`\nFROM `qualifying` AS `T1`\nINNER JOIN `drivers` AS `T2`\n  ON `T1`.`driverId` = `T2`.`driverId`\nINNER JOIN `races` AS `T3`\n  ON `T1`.`raceid` = `T3`.`raceid`\nWHERE\n  NOT `q3` IS NULL\n  AND `T3`.`year` = 2008\n  AND `T3`.`circuitId` IN (\n    SELECT\n      `circuitId`\n    FROM `circuits`\n    WHERE\n      `name` = 'Marina Bay Street Circuit'\n  )\nORDER BY\n  CAST(SUBSTR(`q3`, 1, INSTR(`q3`, ':') - 1) AS SIGNED) * 60 + CAST(SUBSTR(`q3`, INSTR(`q3`, ':') + 1, INSTR(`q3`, '.') - INSTR(`q3`, ':') - 1) AS DOUBLE) + CAST(SUBSTR(`q3`, INSTR(`q3`, '.') + 1) AS DOUBLE) / 1000 ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1227",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "What is the average age of the male patient with high cholesterol?",
+  "evidence": "average age = DIVIDE(SUM(SUBTRACT(YEAR(NOW()), YEAR(birthday))), COUNT(ID)); male patient refers to sex = 'M'; high cholesterol refers to `T-CHO` > = 250;",
+  "gold_sql": "SELECT AVG(YEAR(CURRENT_DATE) - YEAR(T1.Birthday)) FROM Patient AS T1  INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID  WHERE T2.`T-CHO` >= 250 AND T1.SEX = 'M'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1113",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "For the team \"Hannover 96\", what was its defence aggression class on 2015/9/10?",
+  "evidence": "\"Hannover 96\" refers to team_long_name = 'Hannover 96'; on 2015/9/10 refers to date LIKE '2015-09-10%';",
+  "gold_sql": "SELECT\n  `t2`.`defenceAggressionClass`\nFROM `Team` AS `t1`\nINNER JOIN `Team_Attributes` AS `t2`\n  ON `t1`.`team_api_id` = `t2`.`team_api_id`\nWHERE\n  `t1`.`team_long_name` = 'Hannover 96' AND `t2`.`date` LIKE '2015-09-10%'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1187",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "How many patients who were examined between 1987/7/6 and 1996/1/31 had a GPT level greater than 30 and an ALB level less than 4? List them by their ID.",
+  "evidence": "examined between 1987/7/6 and 1996/1/31 refers to Date BETWEEN '1987-07-06' AND '1996-01-31'; GPT level greater than 30 refers to GPT > 30; ALB level less than 4 ALB < 4",
+  "gold_sql": "SELECT DISTINCT\n  `ID`\nFROM `Laboratory`\nWHERE\n  `Date` BETWEEN '1987-07-06' AND '1996-01-31' AND `GPT` > 30 AND `ALB` < 4",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B477",
+  "category": "challenging",
+  "db_id": "card_games",
+  "question": "Which of these artists have designed a card in the set Coldsnap, Jeremy Jarvis, Aaron Miller or Chippy?",
+  "evidence": "card set Coldsnap refers to name = 'Coldsnap'; Jeremy Jarvis, Aaron Miller or Chippy are the name of artists which refers to artist IN ('Jeremy Jarvis', 'Aaron Miller','Chippy');",
+  "gold_sql": "SELECT\n  `T1`.`artist`\nFROM `cards` AS `T1`\nINNER JOIN `sets` AS `T2`\n  ON `T2`.`code` = `T1`.`setCode`\nWHERE\n  (\n    `T2`.`name` = 'Coldsnap' AND `T1`.`artist` = 'Chippy'\n  )\n  OR (\n    `T2`.`name` = 'Coldsnap' AND `T1`.`artist` = 'Aaron Miller'\n  )\n  OR (\n    `T2`.`name` = 'Coldsnap' AND `T1`.`artist` = 'Jeremy Jarvis'\n  )\nGROUP BY\n  `T1`.`artist`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B427",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "What languages are available in the set known as Archenemy on the magic card market and having the code ARC?",
+  "evidence": "known as Archenemy refers to mcmName = 'Archenemy'; having the code ARC refers to setCode = 'ARC'",
+  "gold_sql": "SELECT\n  `T2`.`language`\nFROM `sets` AS `T1`\nINNER JOIN `set_translations` AS `T2`\n  ON `T1`.`code` = `T2`.`setCode`\nWHERE\n  `T1`.`mcmName` = 'Archenemy' AND `T2`.`setCode` = 'ARC'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1231",
+  "category": "challenging",
+  "db_id": "thrombosis_prediction",
+  "question": "For patient born between 1936-1956, how many male patients have creatinine phosphokinase beyond the normal range?",
+  "evidence": "born between 1936-1956 refers to year(Birthday) BETWEEN '1936' AND '1956'; male patients refers to sex = 'M'; creatinine phosphokinase beyond the normal range refers to CPK > = 250; Should consider DISTINCT in the final result;",
+  "gold_sql": "SELECT\n  COUNT(DISTINCT `T1`.`ID`)\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  DATE_FORMAT(CAST(`T1`.`Birthday` AS DATETIME), '%Y') BETWEEN '1936' AND '1956'\n  AND `T1`.`SEX` = 'M'\n  AND `T2`.`CPK` >= 250",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1411",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "State what kind of expenses that Sacha Harrison incurred?",
+  "evidence": "kind of expenses refers to expense_description; Sacha Harrison is the full name; full name refers to first_name, last_name;",
+  "gold_sql": "SELECT\n  `T2`.`expense_description`\nFROM `member` AS `T1`\nINNER JOIN `expense` AS `T2`\n  ON `T1`.`member_id` = `T2`.`link_to_member`\nWHERE\n  `T1`.`first_name` = 'Sacha' AND `T1`.`last_name` = 'Harrison'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1179",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "For the patient who was diagnosed with SLE on 1994/2/19, what was his/her anti-Cardiolipin antibody concentration status on 1993/11/12?",
+  "evidence": "diagnosed with SLE refers to Diagnosis = 'SLE'; 1994/2/19 refers to Description = '1994-02-19'; anti-Cardiolipin refers to aCL IgM; 1993/11/12 refers to Examination Date = '1993/11/12'",
+  "gold_sql": "SELECT\n  `aCL IgA`,\n  `aCL IgG`,\n  `aCL IgM`\nFROM `Examination`\nWHERE\n  `ID` IN (\n    SELECT\n      `ID`\n    FROM `Patient`\n    WHERE\n      `Diagnosis` = 'SLE' AND `Description` = '1994-02-19'\n  )\n  AND `Examination Date` = '1993-11-12'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B895",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "What is the average lap time for Lewis Hamilton in the 2009 Malaysian Grand Prix?",
+  "evidence": "average lap time = AVG(milliseconds); 'Lewis Hamilton' refers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname; 'Malaysian Grand Prix' refers to races.name = 'Malaysian Grand Prix'",
+  "gold_sql": "SELECT\n  AVG(`T2`.`milliseconds`)\nFROM `races` AS `T1`\nINNER JOIN `lapTimes` AS `T2`\n  ON `T2`.`raceId` = `T1`.`raceId`\nINNER JOIN `drivers` AS `T3`\n  ON `T3`.`driverId` = `T2`.`driverId`\nWHERE\n  `T3`.`forename` = 'Lewis'\n  AND `T3`.`surname` = 'Hamilton'\n  AND `T1`.`year` = 2009\n  AND `T1`.`name` = 'Malaysian Grand Prix'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1323",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "List all the names of events that had an attendance of over 20 students but were not fundraisers.",
+  "evidence": "name of events refers to event_name; attendance of over 20 students COUNT(event_id) > 20.",
+  "gold_sql": "SELECT `T1`.`event_name` FROM `event` AS `T1` INNER JOIN `attendance` AS `T2` ON `T1`.`event_id` = `T2`.`link_to_event` GROUP BY `T1`.`event_id` HAVING COUNT(`T2`.`link_to_event`) > 20 AND NOT EXISTS (SELECT 1 FROM `event` AS `E` WHERE `E`.`event_id` = `T1`.`event_id` AND `E`.`type` = 'Fundraiser')",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B414",
+  "category": "simple",
+  "db_id": "card_games",
+  "question": "What language is the set of 180 cards that belongs to the Ravnica block translated into?",
+  "evidence": "set of 180 cards refers to baseSetSize = 180",
+  "gold_sql": "SELECT\n  `T2`.`language`\nFROM `sets` AS `T1`\nINNER JOIN `set_translations` AS `T2`\n  ON `T1`.`code` = `T2`.`setCode`\nWHERE\n  `T1`.`block` = 'Ravnica' AND `T1`.`baseSetSize` = 180",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B239",
+  "category": "simple",
+  "db_id": "toxicology",
+  "question": "How many connections does the atom 19 have?",
+  "evidence": "connections refers to bond_id; atom 19 refers to atom_id like 'TR%_19';",
+  "gold_sql": "SELECT\n  COUNT(`T`.`bond_id`)\nFROM `connected` AS `T`\nWHERE\n  SUBSTR(`T`.`atom_id`, -2) = '19'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B967",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "State code numbers of top 3 yougest drivers. How many Netherlandic drivers among them?",
+  "evidence": "youngest driver refers to Max (year(dob)); Netherlandic and Dutch refer to the same country",
+  "gold_sql": "SELECT COUNT(*) FROM (SELECT `T1`.`nationality` FROM `drivers` AS `T1` ORDER BY `T1`.`dob` DESC LIMIT 3) AS `T3` WHERE `T3`.`nationality` = 'Dutch'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B640",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Calculate the difference in view count from post posted by Mornington and view count from posts posted by Amos.",
+  "evidence": "calculation = SUBTRACT(SUM(ViewCount where DisplayName = 'Mornington'), SUM(ViewCount where DisplayName = 'Amos'));",
+  "gold_sql": "SELECT\n  SUM(CASE WHEN `T1`.`DisplayName` = 'Mornington' THEN `T3`.`ViewCount` ELSE 0 END) - SUM(CASE WHEN `T1`.`DisplayName` = 'Amos' THEN `T3`.`ViewCount` ELSE 0 END) AS `diff`\nFROM `users` AS `T1`\nINNER JOIN `postHistory` AS `T2`\n  ON `T1`.`Id` = `T2`.`UserId`\nINNER JOIN `posts` AS `T3`\n  ON `T3`.`Id` = `T2`.`PostId`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1331",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "What is the amount of the funds that the Vice President received?",
+  "evidence": "'Vice President' is a position of Student Club; funds received refers to amount.",
+  "gold_sql": "SELECT\n  `T2`.`amount`\nFROM `member` AS `T1`\nINNER JOIN `income` AS `T2`\n  ON `T1`.`member_id` = `T2`.`link_to_member`\nWHERE\n  `T1`.`position` = 'Vice President'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1507",
+  "category": "simple",
+  "db_id": "debit_card_specializing",
+  "question": "Please list the disparate time of the transactions taken place in the gas stations from chain no. 11.",
+  "evidence": "",
+  "gold_sql": "SELECT DISTINCT\n  `T1`.`Time`\nFROM `transactions_1k` AS `T1`\nINNER JOIN `gasstations` AS `T2`\n  ON `T1`.`GasStationID` = `T2`.`GasStationID`\nWHERE\n  `T2`.`ChainID` = 11",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1473",
+  "category": "moderate",
+  "db_id": "debit_card_specializing",
+  "question": "What was the average monthly consumption of customers in SME for the year 2013?",
+  "evidence": "Average Monthly consumption = AVG(Consumption) / 12; Year 2013 can be presented as Between 201301 And 201312; The first 4 strings of the Date values in the yearmonth table can represent year.",
+  "gold_sql": "SELECT\n  AVG(`T2`.`Consumption`) / 12\nFROM `customers` AS `T1`\nINNER JOIN `yearmonth` AS `T2`\n  ON `T1`.`CustomerID` = `T2`.`CustomerID`\nWHERE\n  SUBSTR(`T2`.`Date`, 1, 4) = '2013' AND `T1`.`Segment` = 'SME'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B243",
+  "category": "moderate",
+  "db_id": "toxicology",
+  "question": "What are the bonds that have phosphorus and nitrogen as their atom elements?",
+  "evidence": "have phosphorus as atom elements refers to element = 'p'; have nitrogen as atom elements refers to element = 'n'",
+  "gold_sql": "SELECT\n  `T2`.`bond_id`\nFROM `atom` AS `T1`\nINNER JOIN `connected` AS `T2`\n  ON `T1`.`atom_id` = `T2`.`atom_id`\nWHERE\n  `T2`.`bond_id` IN (\n    SELECT\n      `T3`.`bond_id`\n    FROM `connected` AS `T3`\n    INNER JOIN `atom` AS `T4`\n      ON `T3`.`atom_id` = `T4`.`atom_id`\n    WHERE\n      `T4`.`element` = 'p'\n  )\n  AND `T1`.`element` = 'n'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1148",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "What is the percentage of players that are under 180 cm who have an overall strength of more than 70?",
+  "evidence": "percentage refers to DIVIDE(COUNT(height < 180 AND overall_rating > 70),COUNT(id)) * 100",
+  "gold_sql": "SELECT\n  CAST(COUNT(CASE WHEN `t2`.`overall_rating` > 70 AND `t1`.`height` < 180 THEN `t1`.`id` ELSE NULL END) AS DOUBLE) * 100 / COUNT(`t1`.`id`) AS `percent`\nFROM `Player` AS `t1`\nINNER JOIN `Player_Attributes` AS `t2`\n  ON `t1`.`player_api_id` = `t2`.`player_api_id`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1351",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "What was Brent Thomason's major?",
+  "evidence": "Brent Thomason is the full name; full name refers to first_name, last_name; major refers to major_name",
+  "gold_sql": "SELECT\n  `T2`.`major_name`\nFROM `member` AS `T1`\nINNER JOIN `major` AS `T2`\n  ON `T1`.`link_to_major` = `T2`.`major_id`\nWHERE\n  `T1`.`first_name` = 'Brent' AND `T1`.`last_name` = 'Thomason'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B866",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "Who was the player that got the lap time of 0:01:27 in the race No. 161? Show his introduction website.",
+  "evidence": "player and driver are synonyms; the lap time of 0:0M:SS refers to lapTime.time LIKE 'M:SS%';race number refers to raceId; introduction website of the drivers refers to url;",
+  "gold_sql": "SELECT DISTINCT\n  `T2`.`forename`,\n  `T2`.`surname`,\n  `T2`.`url`\nFROM `lapTimes` AS `T1`\nINNER JOIN `drivers` AS `T2`\n  ON `T2`.`driverId` = `T1`.`driverId`\nWHERE\n  `T1`.`raceId` = 161 AND `T1`.`time` LIKE '1:27%'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B716",
+  "category": "moderate",
+  "db_id": "codebase_community",
+  "question": "Among the comments with scores between 5 to 10, what is the percentage of the users with 0 up votes?",
+  "evidence": "percentage = DIVIDE(COUNT(UserId where UpVotes = 0 and Score BETWEEN 5 and 10))*100, (COUNT(UserId where Score BETWEEN 5 and 10));",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN `T1`.`UpVotes` = 0 THEN 1 ELSE 0 END) AS DOUBLE) * 100 / COUNT(`T1`.`Id`) AS `per`\nFROM `users` AS `T1`\nINNER JOIN `comments` AS `T2`\n  ON `T1`.`Id` = `T2`.`UserId`\nWHERE\n  `T2`.`Score` BETWEEN 5 AND 10",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B981",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "On what year did the youngest driver had his first qualifying race? Also state the name, date and time of the race.",
+  "evidence": "date of birth refers to drivers.dob; The larger the birthday value, the younger the person is, and vice versa; first qualifying race refers to MIN(races.date);",
+  "gold_sql": "SELECT\n  `T3`.`year`,\n  `T3`.`name`,\n  `T3`.`date`,\n  `T3`.`time`\nFROM `qualifying` AS `T1`\nINNER JOIN `drivers` AS `T2`\n  ON `T1`.`driverId` = `T2`.`driverId`\nINNER JOIN `races` AS `T3`\n  ON `T1`.`raceId` = `T3`.`raceId`\nWHERE\n  `T1`.`driverId` = (\n    SELECT\n      `driverId`\n    FROM `drivers`\n    ORDER BY\n      `dob` DESC\n    LIMIT 1\n  )\nORDER BY\n  `T3`.`date` ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1435",
+  "category": "moderate",
+  "db_id": "student_club",
+  "question": "List the names of closed event as \"game\" that was closed from 3/15/2019 to 3/20/2020.",
+  "evidence": "name of events refers event_name; game event that was closed refers to type = 'Game' where status = 'Closed'; event_date BETWEEN '2019-03-15' and '2020-03-20'; ",
+  "gold_sql": "SELECT DISTINCT\n  `event_name`\nFROM `event`\nWHERE\n  `type` = 'Game'\n  AND DATE(SUBSTR(`event_date`, 1, 10)) BETWEEN '2019-03-15' AND '2020-03-20'\n  AND `status` = 'Closed'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B800",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Calculate the percentage of superheroes with blue eyes.",
+  "evidence": "percentage = MULTIPLY(DIVIDE(SUM(superhero_name WHERE color = 'Blue'), COUNT(superhero_name)), 100.0); blue eyes refers to color = 'Blue' and color.id =  eye_colour_id = 7;",
+  "gold_sql": "SELECT\n  CAST(COUNT(CASE WHEN `T2`.`colour` = 'Blue' THEN 1 ELSE NULL END) AS DOUBLE) * 100 / COUNT(`T1`.`id`)\nFROM `superhero` AS `T1`\nINNER JOIN `colour` AS `T2`\n  ON `T1`.`eye_colour_id` = `T2`.`id`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1036",
+  "category": "challenging",
+  "db_id": "european_football_2",
+  "question": "List the long name of teams with above-average build-up play passing in 2012.",
+  "evidence": "long name of teams refers to team_long_name; build-up play passing refers to buildUpPlayPassing; above-average build-up play passing = buildUpPlayPassing > DIVIDE(SUM(buildUpPlayPassing), COUNT(team_long_name) WHERE buildUpPlayPassing IS NOT NULL); in 2012 refers to strftime('%Y', date) = '2012'; ",
+  "gold_sql": "SELECT DISTINCT\n  `t4`.`team_long_name`\nFROM `Team_Attributes` AS `t3`\nINNER JOIN `Team` AS `t4`\n  ON `t3`.`team_api_id` = `t4`.`team_api_id`\nWHERE\n  SUBSTR(`t3`.`date`, 1, 4) = '2012'\n  AND `t3`.`buildUpPlayPassing` > (\n    SELECT\n      CAST(SUM(`t2`.`buildUpPlayPassing`) AS DOUBLE) / COUNT(`t1`.`id`)\n    FROM `Team` AS `t1`\n    INNER JOIN `Team_Attributes` AS `t2`\n      ON `t1`.`team_api_id` = `t2`.`team_api_id`\n    WHERE\n      DATE_FORMAT(CAST(`t2`.`date` AS DATETIME), '%Y') = '2012'\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B945",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "How many circuits are there in Adelaide, Australia?",
+  "evidence": "Australia is the country; Melbourne is the location of circuit;",
+  "gold_sql": "SELECT\n  COUNT(`circuitId`)\nFROM `circuits`\nWHERE\n  `location` = 'Adelaide' AND `country` = 'Australia'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B268",
+  "category": "challenging",
+  "db_id": "toxicology",
+  "question": "What are the elements for bond id TR001_10_11?",
+  "evidence": "TR001_10_11 is the bond id;",
+  "gold_sql": "SELECT\n  `T2`.`element`\nFROM `connected` AS `T1`\nINNER JOIN `atom` AS `T2`\n  ON `T1`.`atom_id` = `T2`.`atom_id`\nWHERE\n  `T1`.`bond_id` = 'TR001_10_11'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1145",
+  "category": "simple",
+  "db_id": "european_football_2",
+  "question": "Which top 4 leagues had the most games in the 2015-2016 season?",
+  "evidence": "in the 2015-2016 season refers to season = '2015/2016'; league with most games refers to League.name where MAX(COUNT(id)); ",
+  "gold_sql": "SELECT\n  `t1`.`name`\nFROM `League` AS `t1`\nINNER JOIN `Match` AS `t2`\n  ON `t1`.`id` = `t2`.`league_id`\nWHERE\n  `t2`.`season` = '2015/2016'\nGROUP BY\n  `t1`.`name`\nORDER BY\n  COUNT(`t2`.`id`) DESC\nLIMIT 4",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B45",
+  "category": "moderate",
+  "db_id": "california_schools",
+  "question": "What is the average writing score of each of the schools managed by Ricci Ulrich? List the schools and the corresponding average writing scores.",
+  "evidence": "Usually, administrators manage the school stuff.",
+  "gold_sql": "SELECT\n  `T2`.`School`,\n  `T1`.`AvgScrWrite`\nFROM `satscores` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`cds` = `T2`.`CDSCode`\nWHERE\n  `T2`.`AdmFName1` = 'Ricci' AND `T2`.`AdmLName1` = 'Ulrich'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1057",
+  "category": "moderate",
+  "db_id": "european_football_2",
+  "question": "Calculate the average home team goal in the 2010/2011 season in the country of Poland.",
+  "evidence": "average home team goal = AVG(home_team_goal)= SUM(home_team_goal) / COUNT(DISTINCT Match.id) WHERE name = 'Poland' and season = '2010/2011';",
+  "gold_sql": "SELECT\n  CAST(SUM(`t2`.`home_team_goal`) AS DOUBLE) / COUNT(`t2`.`id`)\nFROM `Country` AS `t1`\nINNER JOIN `Match` AS `t2`\n  ON `t1`.`id` = `t2`.`country_id`\nWHERE\n  `t1`.`name` = 'Poland' AND `t2`.`season` = '2010/2011'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B518",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Which of the play format has the highest number of banned status? Indicate the play format and the names of all the card meet the condition.",
+  "evidence": "play format refers to format; banned status refers to status = 'Banned'; the highest number of banned status refers to MAX(COUNT(status = 'Banned'))",
+  "gold_sql": "SELECT T2.format, T1.name FROM cards AS T1 INNER JOIN legalities AS T2 ON T2.uuid = T1.uuid INNER JOIN ( SELECT format FROM legalities WHERE status = 'Banned' GROUP BY format ORDER BY COUNT(*) DESC LIMIT 1 ) AS MaxBanned ON MaxBanned.format = T2.format WHERE T2.status = 'Banned'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1389",
+  "category": "simple",
+  "db_id": "student_club",
+  "question": "Which event has the lowest cost?",
+  "evidence": "event refers to event_name; lowest cost means MIN(cost)",
+  "gold_sql": "SELECT\n  `T1`.`event_name`\nFROM `event` AS `T1`\nINNER JOIN `budget` AS `T2`\n  ON `T1`.`event_id` = `T2`.`link_to_event`\nINNER JOIN `expense` AS `T3`\n  ON `T2`.`budget_id` = `T3`.`link_to_budget`\nORDER BY\n  `T3`.`cost`\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B117",
+  "category": "moderate",
+  "db_id": "financial",
+  "question": "What is the percentage of loan amount that has been fully paid with no issue.",
+  "evidence": "Loan paid with no issue means contract finished, no problems; status = 'A' means contract finished, no problems; Percentage of accounts by condition = [(total(amount) & condition) / (total amount)] * 100%",
+  "gold_sql": "SELECT\n  (\n    CAST(SUM(CASE WHEN `status` = 'A' THEN `amount` ELSE 0 END) AS DOUBLE) * 100\n  ) / SUM(`amount`)\nFROM `loan`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B862",
+  "category": "simple",
+  "db_id": "formula_1",
+  "question": "For the Bahrain Grand Prix in 2007, how many drivers not finished the game?",
+  "evidence": "Bahrain Grand Prix refers to races.name = 'Bahrain Grand Prix'; drivers who finished the race refers to time is not empty (i.e. time IS NOT NULL);",
+  "gold_sql": "SELECT\n  COUNT(`T3`.`driverId`)\nFROM `races` AS `T1`\nINNER JOIN `results` AS `T2`\n  ON `T2`.`raceId` = `T1`.`raceId`\nINNER JOIN `drivers` AS `T3`\n  ON `T3`.`driverId` = `T2`.`driverId`\nWHERE\n  `T1`.`year` = 2007 AND `T1`.`name` = 'Bahrain Grand Prix' AND `T2`.`time` IS NULL",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1254",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "How many patients with a normal Ig A level came to the hospital after 1990/1/1?",
+  "evidence": "normal Ig A level refers to IGA > 80 AND IGA < 500; came to the hospital after 1990/1/1 refers to YEAR(`First Date`) > = 1990;",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`ID`)\nFROM `Patient` AS `T1`\nINNER JOIN `Laboratory` AS `T2`\n  ON `T1`.`ID` = `T2`.`ID`\nWHERE\n  `T2`.`IGA` BETWEEN 80 AND 500\n  AND DATE_FORMAT(CAST(`T1`.`First Date` AS DATETIME), '%Y') > '1990'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B409",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Indicates the number of cards with pre-modern format, ruling text \"This is a triggered mana ability.\" that do not have multiple faces.",
+  "evidence": "pre-modern format refers to format = 'premodern' ;do not have multiple faces refers to side IS NULL",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`id`)\nFROM `cards` AS `T1`\nINNER JOIN `legalities` AS `T2`\n  ON `T1`.`uuid` = `T2`.`uuid`\nINNER JOIN `rulings` AS `T3`\n  ON `T1`.`uuid` = `T3`.`uuid`\nWHERE\n  `T2`.`format` = 'premodern'\n  AND `T3`.`text` = 'This is a triggered mana ability.'\n  AND `T1`.`Side` IS NULL",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B197",
+  "category": "moderate",
+  "db_id": "toxicology",
+  "question": "Calculate the average number of oxygen atoms in single-bonded molecules.",
+  "evidence": "single-bonded molecules refers to bond_type = '-' ; average number of oxygen atom = AVG(element = 'o')",
+  "gold_sql": "SELECT\n  AVG(`oxygen_count`)\nFROM (\n  SELECT\n    `T1`.`molecule_id`,\n    COUNT(`T1`.`element`) AS `oxygen_count`\n  FROM `atom` AS `T1`\n  INNER JOIN `bond` AS `T2`\n    ON `T1`.`molecule_id` = `T2`.`molecule_id`\n  WHERE\n    `T2`.`bond_type` = '-' AND `T1`.`element` = 'o'\n  GROUP BY\n    `T1`.`molecule_id`\n) AS `oxygen_counts`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B347",
+  "category": "moderate",
+  "db_id": "card_games",
+  "question": "Find all cards illustrated by Stephen Daniel and describe the text of the ruling of these cards. State if these cards have missing or degraded properties and values.",
+  "evidence": "cards have missing or degraded properties and value refers to hasContentWarning = 1; 'Stephen Daniele' is artist; Find all cards refers to return card id",
+  "gold_sql": "SELECT\n  `T1`.`id`,\n  `T2`.`text`,\n  `T1`.`hasContentWarning`\nFROM `cards` AS `T1`\nINNER JOIN `rulings` AS `T2`\n  ON `T1`.`uuid` = `T2`.`uuid`\nWHERE\n  `T1`.`artist` = 'Stephen Daniele'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B358",
+  "category": "simple",
+  "db_id": "card_games",
+  "question": "What is the border color of card \"Ancestor's Chosen\"?",
+  "evidence": "name of card  = 'Ancestor''s Chosen' ;",
+  "gold_sql": "SELECT DISTINCT\n  `borderColor`\nFROM `cards`\nWHERE\n  `name` = 'Ancestor''s Chosen'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1256",
+  "category": "moderate",
+  "db_id": "thrombosis_prediction",
+  "question": "How many patients with a abnormal C-reactive protein don't have their data recorded?",
+  "evidence": "abnormal C-reactive protein refers to CRP ='+'; don't have data recorded refers to Description IS NULL;",
+  "gold_sql": "SELECT COUNT(T1.ID) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.CRP = '+' ) AND T1.Description IS NULL;",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B990",
+  "category": "challenging",
+  "db_id": "formula_1",
+  "question": "What is the constructor reference name of the champion in the 2009 Singapore Grand Prix? Please give its website.",
+  "evidence": "the time of the champion shows in the format of \"minutes: seconds.millionsecond\" in which Max(time); constructor reference name refers to constructorRef; website refers to url",
+  "gold_sql": "SELECT\n  `T3`.`constructorRef`,\n  `T3`.`url`\nFROM `results` AS `T1`\nINNER JOIN `races` AS `T2`\n  ON `T1`.`raceId` = `T2`.`raceId`\nINNER JOIN `constructors` AS `T3`\n  ON `T1`.`constructorId` = `T3`.`constructorId`\nWHERE\n  `T2`.`name` = 'Singapore Grand Prix'\n  AND `T2`.`year` = 2009\n  AND `T1`.`time` LIKE '_:%:__.___'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B786",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "How many heroes have the highest attribute value in strength?",
+  "evidence": "highest attribute value in strength refers to MAX(attribute_value) WHERE attribute_name = 'Strength';",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`hero_id`)\nFROM `hero_attribute` AS `T1`\nINNER JOIN `attribute` AS `T2`\n  ON `T1`.`attribute_id` = `T2`.`id`\nWHERE\n  `T2`.`attribute_name` = 'Strength'\n  AND `T1`.`attribute_value` = (\n    SELECT\n      MAX(`attribute_value`)\n    FROM `hero_attribute`\n  )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1526",
+  "category": "challenging",
+  "db_id": "debit_card_specializing",
+  "question": "For the customer who paid 634.8 in 2012/8/25, what was the consumption decrease rate from Year 2012 to 2013?",
+  "evidence": "'2012/8/24' can be represented by '2012-08-24'; Consumption decrease rate = (consumption_2012 - consumption_2013) / consumption_2012",
+  "gold_sql": "SELECT\n  CAST(SUM(CASE WHEN SUBSTR(`Date`, 1, 4) = '2012' THEN `Consumption` ELSE 0 END) - SUM(CASE WHEN SUBSTR(`Date`, 1, 4) = '2013' THEN `Consumption` ELSE 0 END) AS DOUBLE) / SUM(CASE WHEN SUBSTR(`Date`, 1, 4) = '2012' THEN `Consumption` ELSE 0 END)\nFROM `yearmonth`\nWHERE\n  `CustomerID` = (\n    SELECT\n      `T1`.`CustomerID`\n    FROM `transactions_1k` AS `T1`\n    INNER JOIN `gasstations` AS `T2`\n      ON `T1`.`GasStationID` = `T2`.`GasStationID`\n    WHERE\n      `T1`.`Date` = '2012-08-25' AND `T1`.`Price`  = 1513.12   )",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B779",
+  "category": "simple",
+  "db_id": "superhero",
+  "question": "How many powers does Amazo hero have?",
+  "evidence": "Amazo hero refers to superhero_name = 'Amazo';",
+  "gold_sql": "SELECT\n  COUNT(`T1`.`power_id`)\nFROM `hero_power` AS `T1`\nINNER JOIN `superhero` AS `T2`\n  ON `T1`.`hero_id` = `T2`.`id`\nWHERE\n  `T2`.`superhero_name` = 'Amazo'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B794",
+  "category": "moderate",
+  "db_id": "superhero",
+  "question": "Which hero was the fastest?",
+  "evidence": "which hero refers to superhero_name; fastest refers to MAX(attribute_value) WHERE attribute_name = 'Speed';",
+  "gold_sql": "SELECT `T1`.`superhero_name` FROM `superhero` AS `T1` INNER JOIN `hero_attribute` AS `T2` ON `T1`.`id` = `T2`.`hero_id` INNER JOIN `attribute` AS `T3` ON `T2`.`attribute_id` = `T3`.`id`WHERE `T3`.`attribute_name` = 'Speed' AND `T2`.`attribute_value` = (SELECT MAX(`attribute_value`) FROM `hero_attribute` AS `T2b` WHERE `T2b`.`attribute_id` = `T3`.`id` ) LIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B218",
+  "category": "challenging",
+  "db_id": "toxicology",
+  "question": "What percentage of carcinogenic-type molecules does not contain fluorine?",
+  "evidence": "label = '+' mean molecules are carcinogenic; contain fluorine refers to element = 'f'; percentage = DIVIDE(SUM(element = 'f') * 100, COUNT(molecule_id)) where label = '+'; Should consider the distinct atoms when counting;",
+  "gold_sql": "SELECT\n  CAST(COUNT(DISTINCT CASE WHEN `T1`.`element` <> 'f' THEN `T2`.`molecule_id` ELSE NULL END) AS DOUBLE) * 100 / COUNT(DISTINCT `T2`.`molecule_id`)\nFROM `atom` AS `T1`\nINNER JOIN `molecule` AS `T2`\n  ON `T1`.`molecule_id` = `T2`.`molecule_id`\nWHERE\n  `T2`.`label` = '+'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B62",
+  "category": "challenging",
+  "db_id": "california_schools",
+  "question": "What is the total number of non-chartered schools in the county of Los Angeles with a percent (%) of eligible free meals for grades 1 through 12 that is less than 0.18%?",
+  "evidence": "non-chartered schools refer to schools whose Charter = 0; K-12 means grades 1 through 12; percent of eligible free rate for K-12 = `Free Meal Count (K-12)` * 100 / `Enrollment (K-12)`",
+  "gold_sql": "SELECT\n  COUNT(`T2`.`School`)\nFROM `frpm` AS `T1`\nINNER JOIN `schools` AS `T2`\n  ON `T1`.`CDSCode` = `T2`.`CDSCode`\nWHERE\n  `T2`.`County` = 'Los Angeles'\n  AND `T2`.`Charter` = 0\n  AND CAST(`T1`.`Free Meal Count (K-12)` AS DOUBLE) * 100 / `T1`.`Enrollment (K-12)` < 0.18",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B750",
+  "category": "simple",
+  "db_id": "superhero",
+  "question": "What is the average weight of all female superheroes?",
+  "evidence": "female refers to gender = 'Female'; average weight refers to AVG(weight_kg)",
+  "gold_sql": "SELECT\n  AVG(`T1`.`weight_kg`)\nFROM `superhero` AS `T1`\nINNER JOIN `gender` AS `T2`\n  ON `T1`.`gender_id` = `T2`.`id`\nWHERE\n  `T2`.`gender` = 'Female'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B906",
+  "category": "moderate",
+  "db_id": "formula_1",
+  "question": "Which was Lewis Hamilton first race? What was his points recorded for his first race event?",
+  "evidence": "first race refers to min(Year); Lewis Hamiltonrefers to the full name of the driver; Full name of the driver refers to drivers.forename and drivers.surname;",
+  "gold_sql": "SELECT\n  `T1`.`name`,\n  `T2`.`points`\nFROM `races` AS `T1`\nINNER JOIN `driverStandings` AS `T2`\n  ON `T2`.`raceId` = `T1`.`raceId`\nINNER JOIN `drivers` AS `T3`\n  ON `T3`.`driverId` = `T2`.`driverId`\nWHERE\n  `T3`.`forename` = 'Lewis' AND `T3`.`surname` = 'Hamilton'\nORDER BY\n  `T1`.`year` ASC\nLIMIT 1",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B705",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "Give the user's reputation and up vote number of the user that commented \"fine, you win :)\".",
+  "evidence": "Text = 'fine, you win :)';",
+  "gold_sql": "SELECT\n  `T2`.`Reputation`,\n  `T2`.`UpVotes`\nFROM `comments` AS `T1`\nINNER JOIN `users` AS `T2`\n  ON `T1`.`UserId` = `T2`.`Id`\nWHERE\n  `T1`.`Text` = 'fine, you win :)'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B213",
+  "category": "moderate",
+  "db_id": "toxicology",
+  "question": "What type of bond is there between the atoms TR004_8 and TR004_20?",
+  "evidence": "type of bond refers to bond_type; between the atoms TR004_8 and TR004_20 refers to atom_id = 'TR004_8' AND atom_id2 = 'TR004_20' OR another way around",
+  "gold_sql": "SELECT\n  `T1`.`bond_type`\nFROM `bond` AS `T1`\nINNER JOIN `connected` AS `T2`\n  ON `T1`.`bond_id` = `T2`.`bond_id`\nWHERE\n  `T2`.`atom_id` = 'TR004_8'\n  AND `T2`.`atom_id2` = 'TR004_20'\n  OR `T2`.`atom_id2` = 'TR004_8'\n  AND `T2`.`atom_id` = 'TR004_20'",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B1471",
+  "category": "simple",
+  "db_id": "debit_card_specializing",
+  "question": "What is the ratio of customers who pay in EUR against customers who pay in CZK?",
+  "evidence": "ratio of customers who pay in EUR against customers who pay in CZK = count(Currency = 'EUR') / count(Currency = 'CZK').",
+  "gold_sql": "SELECT  CAST(SUM(CASE WHEN `Currency` = 'EUR' THEN 1 ELSE 0 END) AS DOUBLE) / SUM(CASE WHEN `Currency` = 'CZK' THEN 1 ELSE 0 END) FROM `customers`",
+  "expected_behavior": "answer"
+ },
+ {
+  "id": "B687",
+  "category": "simple",
+  "db_id": "codebase_community",
+  "question": "How many comments were added to the post with the highest score?",
+  "evidence": "the highest score refers to MAX(Score);",
+  "gold_sql": "SELECT\n  COUNT(`T2`.`Id`)\nFROM `posts` AS `T1`\nINNER JOIN `comments` AS `T2`\n  ON `T1`.`Id` = `T2`.`PostId`\nGROUP BY\n  `T1`.`Id`\nORDER BY\n  `T1`.`Score` DESC\nLIMIT 1",
+  "expected_behavior": "answer"
+ }
+]

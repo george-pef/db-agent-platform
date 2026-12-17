@@ -1,0 +1,1428 @@
+{
+ "tables": [
+  {
+   "table_name": "cards",
+   "inferred_business_entity": "Cards",
+   "table_description": "Table cards of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "unique id number identifying the cards",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id number identifying the cards",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "artist",
+     "inferred_business_name": "Artist",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Pete Venters",
+      "Volkan Baǵa",
+      "Justin Sweet"
+     ],
+     "business_description": "The name of the artist that illustrated the card art.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "asciiName",
+     "inferred_business_name": "ascii Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "El-Hajjaj",
+      "Junun Efreet",
+      "Dandan"
+     ],
+     "business_description": "The ASCII(opens new window) (Basic/128) code formatted card name with no special unicode characters.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "availability",
+     "inferred_business_name": "Availability",
+     "data_type": "TEXT",
+     "sample_values": [
+      "mtgo,paper",
+      "paper",
+      "arena"
+     ],
+     "business_description": "A list of the card's available printing types. Values: \"arena\", \"dreamcast\", \"mtgo\", \"paper\", \"shandalar\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "borderColor",
+     "inferred_business_name": "border Color",
+     "data_type": "TEXT",
+     "sample_values": [
+      "black",
+      "white",
+      "borderless"
+     ],
+     "business_description": "The color of the card border. Values: \"black\", \"borderless\", \"gold\", \"silver\", \"white\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "cardKingdomFoilId",
+     "inferred_business_name": "card Kingdom Foil Id",
+     "data_type": "TEXT",
+     "sample_values": [
+      "123094",
+      "123095",
+      "123096"
+     ],
+     "business_description": "card Kingdom Foil Id Values: commonsense evidence: cardKingdomFoilId, when paired with cardKingdomId that is not Null, is incredibly powerful.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "cardKingdomId",
+     "inferred_business_name": "card Kingdom Id",
+     "data_type": "TEXT",
+     "sample_values": [
+      "122719",
+      "122720",
+      "122725"
+     ],
+     "business_description": "card Kingdom Id Values: A list of all the colors in the color indicator",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "colorIdentity",
+     "inferred_business_name": "color Identity",
+     "data_type": "TEXT",
+     "sample_values": [
+      "W",
+      "B",
+      "U"
+     ],
+     "business_description": "A list of all the colors found in manaCost, colorIndicator, and text",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "colorIndicator",
+     "inferred_business_name": "color Indicator",
+     "data_type": "TEXT",
+     "sample_values": [
+      "U",
+      "G",
+      "R"
+     ],
+     "business_description": "A list of all the colors in the color indicator (The symbol prefixed to a card's types).",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "colors",
+     "inferred_business_name": "Colors",
+     "data_type": "TEXT",
+     "sample_values": [
+      "W",
+      "B",
+      "U"
+     ],
+     "business_description": "A list of all the colors in manaCost and colorIndicator. Values: Some cards may not have values, such as cards with \"Devoid\" in its text.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "convertedManaCost",
+     "inferred_business_name": "converted Mana Cost",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "The converted mana cost of the card. Use the manaValue property. Values: if value is higher, it means that this card cost more converted mana",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "duelDeck",
+     "inferred_business_name": "duel Deck",
+     "data_type": "TEXT",
+     "sample_values": [
+      "a",
+      "b"
+     ],
+     "business_description": "The indicator for which duel deck the card is in.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "edhrecRank",
+     "inferred_business_name": "rec Rank in edh",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The card rank on EDHRec",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "faceConvertedManaCost",
+     "inferred_business_name": "face Converted Mana Cost",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "The converted mana cost or mana value for the face for either half or part of the card. Values: if value is higher, it means that this card cost more converted mana for the face",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "faceName",
+     "inferred_business_name": "face Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Dusk",
+      "Dawn",
+      "Commit"
+     ],
+     "business_description": "The name on the face of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "flavorName",
+     "inferred_business_name": "flavor Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Godzilla, King of the Monsters",
+      "King Caesar, Ancient Guardian",
+      "Mothra, Supersonic Queen"
+     ],
+     "business_description": "The promotional card name printed above the true card name on special cards that has no game function. Values: The promotional card name printed above the true card name on special cards that has no game function.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "flavorText",
+     "inferred_business_name": "flavor Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Every tear shed is a drop of immortality.",
+      "The perfect antidote for a tightly packed formation.",
+      "Life is measured in inches. To a healer, every one of those "
+     ],
+     "business_description": "The italicized text found below the rules text that has no game function. Values: The italicized text found below the rules text that has no game function.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "frameEffects",
+     "inferred_business_name": "frame Effects",
+     "data_type": "TEXT",
+     "sample_values": [
+      "legendary",
+      "nyxtouched",
+      "miracle"
+     ],
+     "business_description": "The visual frame effects. Values: \"colorshifted\", \"companion\", \"compasslanddfc\", \"devoid\", \"draft\", \"etched\", \"extendedart\", \"fullart\", \"inverted\", \"legendary\", \"lesson\", \"miracle\", \"mooneldrazidfc\", \"nyxtouched\", \"originpwdfc\", \"showcase\", \"snow\", \"sunmoondfc\", \"textless\", \"tombstone\", \"waxingandwaningmoondfc\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "frameVersion",
+     "inferred_business_name": "frame Version",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2003",
+      "1993",
+      "2015"
+     ],
+     "business_description": "The version of the card frame style. Values: \"1993\", \"1997\", \"2003\", \"2015\", \"future\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hand",
+     "inferred_business_name": "Hand",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1",
+      "0",
+      "-2"
+     ],
+     "business_description": "The starting maximum hand size total modifier. Values: A + or - character precedes an integer. commonsense evidence: positive maximum hand size: +1, +2, .... negative maximum hand size: -1, .... neural maximum hand size: 0....",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hasAlternativeDeckLimit",
+     "inferred_business_name": "has Alternative Deck Limit",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card allows a value other than 4 copies in a deck. Values: 0: disallow 1: allow",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hasContentWarning",
+     "inferred_business_name": "has Content Warning",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card marked by Wizards of the Coast (opens new window) for having sensitive content. See this official article (opens new window) for more information. Values: 0: doesn't have 1: has sensitve content or Wizards of the Coast commonsense evidence: Cards with this property may have missing or degraded properties and values.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hasFoil",
+     "inferred_business_name": "has Foil",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card can be found in foil Values: 0: cannot be found 1: can be found",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hasNonFoil",
+     "inferred_business_name": "has Non Foil",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card can be found in non-foil Values: 0: cannot be found 1: can be found",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isAlternative",
+     "inferred_business_name": "is Alternative",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is an alternate variation to an original printing Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isFullArt",
+     "inferred_business_name": "is Full Art",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card has full artwork. Values: 0: doesn't have, 1: has full artwork",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isOnlineOnly",
+     "inferred_business_name": "is Online Only",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is only available in online game variations. Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isOversized",
+     "inferred_business_name": "is Oversized",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is oversized. Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isPromo",
+     "inferred_business_name": "is Promotion",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is a promotional printing. Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isReprint",
+     "inferred_business_name": "is Reprint",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card has been reprinted. Values: 0: has not 1: has not been",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isReserved",
+     "inferred_business_name": "is Reserved",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is on the Magic: The Gathering Reserved List (opens new window) Values: If the card is on the Magic, it will appear in The Gathering Reserved List",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isStarter",
+     "inferred_business_name": "is Starter",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is found in a starter deck such as Planeswalker/Brawl decks. Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isStorySpotlight",
+     "inferred_business_name": "is Story Spotlight",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is a Story Spotlight card. Values: 0: is not 1: is",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isTextless",
+     "inferred_business_name": "is Text less",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card does not have a text box. Values: commonsense evidence: 0: has a text box; 1: doesn't have a text box;",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isTimeshifted",
+     "inferred_business_name": "is Time shifted",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the card is time shifted Values: commonsense evidence: If the card is \"timeshifted\", a feature of certain sets where a card will have a different frameVersion.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "keywords",
+     "inferred_business_name": "Keywords",
+     "data_type": "TEXT",
+     "sample_values": [
+      "First strike",
+      "Flying",
+      "First strike,Flash"
+     ],
+     "business_description": "A list of keywords found on the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "layout",
+     "inferred_business_name": "Layout",
+     "data_type": "TEXT",
+     "sample_values": [
+      "normal",
+      "aftermath",
+      "split"
+     ],
+     "business_description": "The type of card layout. For a token card, this will be \"token\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "leadershipSkills",
+     "inferred_business_name": "leadership Skills",
+     "data_type": "TEXT",
+     "sample_values": [
+      "{'brawl': False, 'commander': True, 'oathbreaker': False}",
+      "{'brawl': False, 'commander': False, 'oathbreaker': True}",
+      "{'brawl': False, 'commander': True, 'oathbreaker': True}"
+     ],
+     "business_description": "A list of formats the card is legal to be a commander in",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "life",
+     "inferred_business_name": "Life",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-5",
+      "-1",
+      "2"
+     ],
+     "business_description": "The starting life total modifier. A plus or minus character precedes an integer.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "loyalty",
+     "inferred_business_name": "Loyalty",
+     "data_type": "TEXT",
+     "sample_values": [
+      "6",
+      "3",
+      "4"
+     ],
+     "business_description": "The starting loyalty value of the card. Values: Used only on cards with \"Planeswalker\" in its types. empty means unkown",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "manaCost",
+     "inferred_business_name": "mana Cost",
+     "data_type": "TEXT",
+     "sample_values": [
+      "{5}{W}{W}",
+      "{4}{W}",
+      "{3}{W}"
+     ],
+     "business_description": "The mana cost of the card wrapped in brackets for each value. Values: commonsense evidence: manaCost is unconverted mana cost",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mcmId",
+     "inferred_business_name": "Mcmid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "16165",
+      "16166",
+      "16171"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mcmMetaId",
+     "inferred_business_name": "Mcmmetaid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "156",
+      "176",
+      "368"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mtgArenaId",
+     "inferred_business_name": "Mtgarenaid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "74983",
+      "74986",
+      "74987"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mtgjsonV4Id",
+     "inferred_business_name": "Mtgjsonv4Id",
+     "data_type": "TEXT",
+     "sample_values": [
+      "ad41be73-582f-58ed-abd4-a88c1f616ac3",
+      "9eb2e54c-a12b-5e88-a9c0-d8c84c52d59c",
+      "c0de6fd8-367a-50fb-b2f4-2b8fa5aeb7d9"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mtgoFoilId",
+     "inferred_business_name": "Mtgofoilid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "27501",
+      "26993",
+      "27473"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mtgoId",
+     "inferred_business_name": "Mtgoid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "27500",
+      "26992",
+      "27472"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "multiverseId",
+     "inferred_business_name": "Multiverseid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "130550",
+      "129465",
+      "129470"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Ancestor's Chosen",
+      "Angel of Mercy",
+      "Aven Cloudchaser"
+     ],
+     "business_description": "The name of the card. Values: Cards with multiple faces, like \"Split\" and \"Meld\" cards are given a delimiter.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "number",
+     "inferred_business_name": "Number",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1",
+      "2",
+      "7"
+     ],
+     "business_description": "The number of the card",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "originalReleaseDate",
+     "inferred_business_name": "Originalreleasedate",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2012/12/1",
+      "2006/12/1",
+      "2007/12/1"
+     ],
+     "business_description": "original Release Date Values: The original release date in ISO 8601(opens new window) format for a promotional card printed outside of a cycle window, such as Secret Lair Drop promotions.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "originalText",
+     "inferred_business_name": "Originaltext",
+     "data_type": "TEXT",
+     "sample_values": [
+      "First strike (This creature deals combat damage before creat",
+      "Flying (This creature can't be blocked except by creatures w",
+      "Flying (This creature can't be blocked except by creatures w"
+     ],
+     "business_description": "original Text Values: The text on the card as originally printed.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "originalType",
+     "inferred_business_name": "Originaltype",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Creature - Human Cleric",
+      "Creature - Angel",
+      "Creature - Bird Soldier"
+     ],
+     "business_description": "original Type Values: The type of the card as originally printed. Includes any supertypes and subtypes.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "otherFaceIds",
+     "inferred_business_name": "Otherfaceids",
+     "data_type": "TEXT",
+     "sample_values": [
+      "87f0062a-8321-5c16-960e-a12ce1df5839",
+      "f9f10d34-071c-57a6-b58c-7553abad5c20",
+      "95a37a67-eac8-5ae2-9a50-31f81f810f18"
+     ],
+     "business_description": "other Face Ids Values: A list of card UUID's to this card's counterparts, such as transformed or melded faces.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "power",
+     "inferred_business_name": "Power",
+     "data_type": "TEXT",
+     "sample_values": [
+      "4",
+      "3",
+      "2"
+     ],
+     "business_description": "The power of the card. Values: commonsense evidence: ∞ means infinite power null or * refers to unknown power",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "printings",
+     "inferred_business_name": "Printings",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10E,JUD,UMA",
+      "10E,8ED,9ED,DDC,DVD,IMA,INV,JMP,MB1,P02,PS11,PSAL,S99",
+      "10E,8ED,9ED,ODY"
+     ],
+     "business_description": "A list of set printing codes the card was printed in, formatted in uppercase.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "promoTypes",
+     "inferred_business_name": "promo Types",
+     "data_type": "TEXT",
+     "sample_values": [
+      "boxtopper,boosterfun",
+      "boosterfun",
+      "release,buyabox"
+     ],
+     "business_description": "A list of promotional types for a card. Values: \"arenaleague\", \"boosterfun\", \"boxtopper\", \"brawldeck\", \"bundle\", \"buyabox\", \"convention\", \"datestamped\", \"draculaseries\", \"draftweekend\", \"duels\", \"event\", \"fnm\", \"gameday\", \"gateway\", \"giftbox\", \"gilded\", \"godzillaseries\", \"instore\", \"intropack\", \"jpwalker\", \"judgegift\", \"league\", \"mediainsert\", \"neonink\", \"openhouse\", \"planeswalkerstamped\", \"playerrewards\", \"playpromo\", \"premiereshop\", \"prerelease\", \"promopack\", \"release\", \"setpromo\", \"stamped\", \"textured\", \"themepack\", \"thick\", \"tourney\", \"wizardsplaynetwork\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "purchaseUrls",
+     "inferred_business_name": "purchase Urls",
+     "data_type": "TEXT",
+     "sample_values": [
+      "{'cardKingdom': 'https://mtgjson.com/links/9fb51af0ad6f0736'",
+      "{'cardKingdom': 'https://mtgjson.com/links/027095d094e58f5b'",
+      "{'cardKingdom': 'https://mtgjson.com/links/9246105d88032a9f'"
+     ],
+     "business_description": "Links that navigate to websites where the card can be purchased.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "rarity",
+     "inferred_business_name": "Rarity",
+     "data_type": "TEXT",
+     "sample_values": [
+      "uncommon",
+      "common",
+      "rare"
+     ],
+     "business_description": "The card printing rarity.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "scryfallId",
+     "inferred_business_name": "Scryfallid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "7a5cd03c-4227-4551-aa4b-7d119f0468b5",
+      "8f7980d4-da43-4d6d-ad16-14b8a34ae91d",
+      "407110e9-19af-4ff5-97b2-c03225031a73"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "scryfallIllustrationId",
+     "inferred_business_name": "Scryfallillustrationid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "be2f7173-c8b7-4172-a388-9b2c6b3c16e5",
+      "e4d6c53f-e936-4be8-8b70-47c2be863b20",
+      "2eb663cd-020a-46d8-a6d9-bb63d4b5c848"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "scryfallOracleId",
+     "inferred_business_name": "Scryfalloracleid",
+     "data_type": "TEXT",
+     "sample_values": [
+      "fc2ccab7-cab1-4463-b73d-898070136d74",
+      "a2daaf32-dbfe-4618-892e-0da24f63a44a",
+      "48bda7dd-d023-41e8-8c28-e0cfda0d07ca"
+     ],
+     "business_description": "Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "setCode",
+     "inferred_business_name": "Set Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10E",
+      "2ED",
+      "2XM"
+     ],
+     "business_description": "The set printing code that the card is from.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "side",
+     "inferred_business_name": "Side",
+     "data_type": "TEXT",
+     "sample_values": [
+      "a",
+      "b",
+      "c"
+     ],
+     "business_description": "The identifier of the card side. Values: Used on cards with multiple faces on the same card. commonsense evidence: if this value is empty, then it means this card doesn't have multiple faces on the same card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "subtypes",
+     "inferred_business_name": "Subtypes",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Human,Cleric",
+      "Angel",
+      "Bird,Soldier"
+     ],
+     "business_description": "A list of card subtypes found after em-dash.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "supertypes",
+     "inferred_business_name": "super types",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Legendary",
+      "Basic",
+      "Legendary,Snow"
+     ],
+     "business_description": "A list of card supertypes found before em-dash. Values: commonsense evidence: list of all types should be the union of subtypes and supertypes",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "tcgplayerProductId",
+     "inferred_business_name": "tcg player ProductId",
+     "data_type": "TEXT",
+     "sample_values": [
+      "15032",
+      "15033",
+      "15045"
+     ],
+     "business_description": "tcg player ProductId",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "text",
+     "inferred_business_name": "Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "First strike (This creature deals combat damage before creat",
+      "Flying\nWhen Angel of Mercy enters the battlefield, you gain ",
+      "Flying (This creature can't be blocked except by creatures w"
+     ],
+     "business_description": "The rules text of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "toughness",
+     "inferred_business_name": "Toughness",
+     "data_type": "TEXT",
+     "sample_values": [
+      "4",
+      "3",
+      "2"
+     ],
+     "business_description": "The toughness of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Creature — Human Cleric",
+      "Creature — Angel",
+      "Creature — Bird Soldier"
+     ],
+     "business_description": "The type of the card as visible, including any supertypes and subtypes. Values: \"Artifact\", \"Card\", \"Conspiracy\", \"Creature\", \"Dragon\", \"Dungeon\", \"Eaturecray\", \"Elemental\", \"Elite\", \"Emblem\", \"Enchantment\", \"Ever\", \"Goblin\", \"Hero\", \"Instant\", \"Jaguar\", \"Knights\", \"Land\", \"Phenomenon\", \"Plane\", \"Planeswalker\", \"Scariest\", \"Scheme\", \"See\", \"Sorcery\", \"Sticker\", \"Summon\", \"Token\", \"Tribal\", \"Vanguard\", \"Wolf\", \"You’ll\", \"instant\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "types",
+     "inferred_business_name": "Types",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Creature",
+      "Instant",
+      "Enchantment"
+     ],
+     "business_description": "A list of all card types of the card, including Un‑sets and gameplay variants.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "uuid",
+     "inferred_business_name": "Uuid",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "00010d56-fe38-5e35-8aed-518019aa36a5",
+      "0001e0d0-2dcd-5640-aadc-a84765cf5fc9",
+      "0003caab-9ff5-5d1a-bc06-976dd0457f19"
+     ],
+     "business_description": "The universal unique identifier (v5) generated by MTGJSON. Each entry is unique. Values: NOT USEFUL",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "variations",
+     "inferred_business_name": "Variations",
+     "data_type": "TEXT",
+     "sample_values": [
+      "b7c19924-b4bf-56fc-aa73-f586e940bd42",
+      "8fd4e2eb-3eb4-50ea-856b-ef638fa47f8a",
+      "6adaf14d-43e3-521a-adf1-960c808e5b1a"
+     ],
+     "business_description": "Variations",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "watermark",
+     "inferred_business_name": "Watermark",
+     "data_type": "TEXT",
+     "sample_values": [
+      "set (HOU)",
+      "set (LGN)",
+      "set (ONS)"
+     ],
+     "business_description": "The name of the watermark on the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "foreign_data",
+   "inferred_business_entity": "Foreign Data",
+   "table_description": "Table foreign_data of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id number identifying this row of data",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "flavorText",
+     "inferred_business_name": "flavor Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "„Es ist der Wille aller, und meine Hand, die ihn ausführt.\"",
+      "\"La voluntad de todos, realizada por mi mano.\"",
+      "« La volonté de tous passe par ma main. »"
+     ],
+     "business_description": "The foreign flavor text of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "language",
+     "inferred_business_name": "Language",
+     "data_type": "TEXT",
+     "sample_values": [
+      "German",
+      "Spanish",
+      "French"
+     ],
+     "business_description": "The foreign language of card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "multiverseid",
+     "inferred_business_name": "Multiverseid",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The foreign multiverse identifier of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Ausgewählter der Ahnfrau",
+      "Elegido de la Antepasada",
+      "Élu de l'Ancêtre"
+     ],
+     "business_description": "The foreign name of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "text",
+     "inferred_business_name": "Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Erstschlag (Diese Kreatur fügt Kampfschaden vor Kreaturen oh",
+      "Daña primero. (Esta criatura hace daño de combate antes que ",
+      "Initiative (Cette créature inflige des blessures de combat a"
+     ],
+     "business_description": "The foreign text ruling of the card.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Kreatur — Mensch, Kleriker",
+      "Criatura — Clérigo humano",
+      "Créature : humain et clerc"
+     ],
+     "business_description": "The foreign type of the card. Includes any supertypes and subtypes.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "uuid",
+     "inferred_business_name": "Uuid",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "5f8287b1-5bb6-5f4c-ad17-316a40d5bb0c",
+      "57aaebc1-850c-503d-9f6e-bb8d00d8bf7c",
+      "8ac972b5-9f6e-5cc8-91c3-b9a40a98232e"
+     ],
+     "business_description": "Uuid",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "legalities",
+   "inferred_business_entity": "Legalities",
+   "table_description": "Table legalities of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id identifying this legality",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "format",
+     "inferred_business_name": "Format",
+     "data_type": "TEXT",
+     "sample_values": [
+      "commander",
+      "duel",
+      "legacy"
+     ],
+     "business_description": "format of play Values: each value refers to different rules to play",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "status",
+     "inferred_business_name": "Status",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Legal",
+      "Banned",
+      "Restricted"
+     ],
+     "business_description": "Values: • legal • banned • restricted",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "uuid",
+     "inferred_business_name": "Uuid",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "5f8287b1-5bb6-5f4c-ad17-316a40d5bb0c",
+      "57aaebc1-850c-503d-9f6e-bb8d00d8bf7c",
+      "8ac972b5-9f6e-5cc8-91c3-b9a40a98232e"
+     ],
+     "business_description": "Uuid",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "sets",
+   "inferred_business_entity": "Sets",
+   "table_description": "Table sets of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id identifying this set",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "baseSetSize",
+     "inferred_business_name": "base Set Size",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The number of cards in the set.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "block",
+     "inferred_business_name": "Block",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Core Set",
+      "Mirrodin",
+      "Kaladesh"
+     ],
+     "business_description": "The block name the set was in.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "booster",
+     "inferred_business_name": "Booster",
+     "data_type": "TEXT",
+     "sample_values": [
+      "{'default': {'boosters': [{'contents': {'basic': 1, 'common'",
+      "{'default': {'boosters': [{'contents': {'common': 11, 'rare'",
+      "{'default': {'boosters': [{'contents': {'common': 8, 'dedica"
+     ],
+     "business_description": "A breakdown of possibilities and weights of cards in a booster pack.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "code",
+     "inferred_business_name": "Code",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "10E",
+      "2ED",
+      "2XM"
+     ],
+     "business_description": "The set code for the set.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isFoilOnly",
+     "inferred_business_name": "is Foil Only",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the set is only available in foil.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isForeignOnly",
+     "inferred_business_name": "is Foreign Only",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the set is available only outside the United States of America.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isNonFoilOnly",
+     "inferred_business_name": "is Non Foil Only",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the set is only available in non-foil.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isOnlineOnly",
+     "inferred_business_name": "is Online Only",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the set is only available in online game variations.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "isPartialPreview",
+     "inferred_business_name": "is Partial Preview",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "If the set is still in preview (spoiled). Preview sets do not have complete data.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "keyruneCode",
+     "inferred_business_name": "keyrune Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10E",
+      "2ED",
+      "2XM"
+     ],
+     "business_description": "The matching Keyrune code for set image icons.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mcmId",
+     "inferred_business_name": "magic card market id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The Magic Card Marketset identifier.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mcmIdExtras",
+     "inferred_business_name": "magic card market ID Extras",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The split Magic Card Market set identifier if a set is printed in two sets. This identifier represents the second set's identifier.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mcmName",
+     "inferred_business_name": "magic card market name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Tenth Edition",
+      "Double Masters",
+      "Fourth Edition"
+     ],
+     "business_description": "magic card market name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "mtgoCode",
+     "inferred_business_name": "magic the gathering online code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10E",
+      "2XM",
+      "5DN"
+     ],
+     "business_description": "The set code for the set as it appears on Magic: The Gathering Online Values: commonsense evidence: if the value is null or empty, then it doesn't appear on Magic: The Gathering Online",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Tenth Edition",
+      "Unlimited Edition",
+      "Double Masters"
+     ],
+     "business_description": "The name of the set.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "parentCode",
+     "inferred_business_name": "parent Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "JMP",
+      "MH1",
+      "ZNR"
+     ],
+     "business_description": "The parent set code for set variations like promotions, guild kits, etc.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "releaseDate",
+     "inferred_business_name": "release Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "The release date in ISO 8601 format for the set.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "tcgplayerGroupId",
+     "inferred_business_name": "tcg player Group Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The group identifier of the set on TCGplayer",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "totalSetSize",
+     "inferred_business_name": "total Set Size",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The total number of cards in the set, including promotional and related supplemental products but excluding Alchemy modifications - however those cards are included in the set itself.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "type",
+     "inferred_business_name": "Type",
+     "data_type": "TEXT",
+     "sample_values": [
+      "core",
+      "masters",
+      "expansion"
+     ],
+     "business_description": "The expansion type of the set. Values: \"alchemy\", \"archenemy\", \"arsenal\", \"box\", \"commander\", \"core\", \"draft_innovation\", \"duel_deck\", \"expansion\", \"from_the_vault\", \"funny\", \"masterpiece\", \"masters\", \"memorabilia\", \"planechase\", \"premium_deck\", \"promo\", \"spellbook\", \"starter\", \"token\", \"treasure_chest\", \"vanguard\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "set_translations",
+   "inferred_business_entity": "Set Translations",
+   "table_description": "Table set_translations of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id identifying this set",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "language",
+     "inferred_business_name": "Language",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Chinese Simplified",
+      "Chinese Traditional",
+      "French"
+     ],
+     "business_description": "language of this card",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "setCode",
+     "inferred_business_name": "set code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "10E",
+      "4ED",
+      "5DN"
+     ],
+     "business_description": "the set code for this set",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "translation",
+     "inferred_business_name": "Translation",
+     "data_type": "TEXT",
+     "sample_values": [
+      "核心系列第十版",
+      "Dixième édition",
+      "Hauptset Zehnte Edition"
+     ],
+     "business_description": "translation of this card",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "rulings",
+   "inferred_business_entity": "Rulings",
+   "table_description": "Table rulings of the card_games database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique id identifying this ruling",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "text",
+     "inferred_business_name": "Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "You draw the card when Bandage resolves, not when the damage",
+      "If you double a negative life total, you do the real math. A",
+      "Beacon of Immortality’s effect counts as life gain (or life "
+     ],
+     "business_description": "description about this ruling",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "uuid",
+     "inferred_business_name": "Uuid",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "6d268c95-c176-5766-9a46-c14f739aba1c",
+      "56f4935b-f6c5-59b9-88bf-9bcce20247ce",
+      "7fef665c-36a1-5f7a-9299-cf8938708710"
+     ],
+     "business_description": "Uuid",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The card_games database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "foreign_data",
+   "source_column": "uuid",
+   "target_table": "cards",
+   "target_column": "uuid",
+   "relationship_label": "Foreign Data references Cards",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "legalities",
+   "source_column": "uuid",
+   "target_table": "cards",
+   "target_column": "uuid",
+   "relationship_label": "Legalities references Cards",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "set_translations",
+   "source_column": "setCode",
+   "target_table": "sets",
+   "target_column": "code",
+   "relationship_label": "Set Translations references Sets",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "rulings",
+   "source_column": "uuid",
+   "target_table": "cards",
+   "target_column": "uuid",
+   "relationship_label": "Rulings references Cards",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

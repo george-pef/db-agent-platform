@@ -1,0 +1,730 @@
+{
+  "tables": [
+    {
+      "table_name": "dim_customer",
+      "inferred_business_entity": "Customer",
+      "table_description": "This table stores customer information, supporting Slowly Changing Dimension (SCD) Type 2, which allows for tracking historical changes in customer data.",
+      "columns": [
+        {
+          "column_name": "company_name",
+          "inferred_business_name": "Company Name",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Παπατρέχας-Νικολάου",
+            "Ξηροδήμα, Μπαλλή και Μακαριάδης",
+            "Κουτσουλής-Φωτογλίδης"
+          ],
+          "business_description": "Name of the company for corporate customers.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "customer_id",
+          "inferred_business_name": "Customer ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "CUST000001",
+            "CUST000002",
+            "CUST000003"
+          ],
+          "business_description": "Business key for each customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "customer_key",
+          "inferred_business_name": "Customer Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "customer_type",
+          "inferred_business_name": "Customer Type",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Individual",
+            "Corporate"
+          ],
+          "business_description": "Indicates whether the customer is an individual or a corporate entity.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date_of_birth",
+          "inferred_business_name": "Date of Birth",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Customer's date of birth.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'date_of_birth' column represent?"
+        },
+        {
+          "column_name": "education_level",
+          "inferred_business_name": "Education Level",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Διδακτορικό",
+            "Πτυχίο ΑΕΙ/ΤΕΙ",
+            "Δημοτικό"
+          ],
+          "business_description": "Customer's highest level of education attained.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "email",
+          "inferred_business_name": "Email",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "agathi.charisiadis@example.com",
+            "zfountzoulas@example.com",
+            "platon94@example.org"
+          ],
+          "business_description": "Email address of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "first_name",
+          "inferred_business_name": "First Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Ευαγγελία",
+            "Βάγια",
+            "Τριαντάφυλλος"
+          ],
+          "business_description": "Customer's first name.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "full_name",
+          "inferred_business_name": "Full Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Ευαγγελία Ευταξιάς",
+            "Βάγια Ντότης",
+            "Τριαντάφυλλος Πετσιά"
+          ],
+          "business_description": "Customer's full name combining first and last names.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "gender",
+          "inferred_business_name": "Gender",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "F",
+            "M"
+          ],
+          "business_description": "Customer's gender.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "geography_key",
+          "inferred_business_name": "Geography Key",
+          "data_type": "INT",
+          "sample_values": [
+            "134",
+            "4149",
+            "573"
+          ],
+          "business_description": "Foreign key to geographical information.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "income_bracket",
+          "inferred_business_name": "Income Bracket",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "<15K",
+            "30K-50K",
+            "50K-100K"
+          ],
+          "business_description": "Income bracket of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_active",
+          "inferred_business_name": "Is Active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if the customer record is active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "kyc_status",
+          "inferred_business_name": "KYC Status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Verified",
+            "Expired",
+            "Pending"
+          ],
+          "business_description": "Status of Know Your Customer (KYC) compliance.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "last_name",
+          "inferred_business_name": "Last Name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Ευταξιάς",
+            "Ντότης",
+            "Πετσιά"
+          ],
+          "business_description": "Customer's last name.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "marital_status",
+          "inferred_business_name": "Marital Status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Married",
+            "Single",
+            "Widowed"
+          ],
+          "business_description": "Customer's marital status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "marketing_consent",
+          "inferred_business_name": "Marketing Consent",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "business_description": "Indicates whether the customer has given consent for marketing communications.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "mobile",
+          "inferred_business_name": "Mobile",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "(+30) 6988 619045",
+            "2660 357209",
+            "6937 692 390"
+          ],
+          "business_description": "Mobile phone number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "national_id",
+          "inferred_business_name": "National ID",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "801543651",
+            "731689620",
+            "635496173"
+          ],
+          "business_description": "National identification number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "nationality",
+          "inferred_business_name": "Nationality",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ελληνική"
+          ],
+          "business_description": "Customer's nationality.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "occupation",
+          "inferred_business_name": "Occupation",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Δικηγόρος",
+            "Ιατρός",
+            "Συνταξιούχος"
+          ],
+          "business_description": "Customer's occupation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "onboarding_date",
+          "inferred_business_name": "Onboarding Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Date the customer was onboarded.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'onboarding_date' column represent?"
+        },
+        {
+          "column_name": "phone",
+          "inferred_business_name": "Phone",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "2040352731",
+            "(+30) 2819 474473",
+            "2922061611"
+          ],
+          "business_description": "Phone number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "preferred_channel",
+          "inferred_business_name": "Preferred Channel",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "WEB",
+            "CALL",
+            "RM"
+          ],
+          "business_description": "Customer's preferred communication channel.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "preferred_language",
+          "inferred_business_name": "Preferred Language",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "el"
+          ],
+          "business_description": "Customer's preferred language for communication.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "risk_profile",
+          "inferred_business_name": "Risk Profile",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Low",
+            "High",
+            "Medium"
+          ],
+          "business_description": "Customer's risk profile classification.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_effective_date",
+          "inferred_business_name": "SCD Effective Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Effective date for Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_end_date",
+          "inferred_business_name": "SCD End Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "End date for Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_is_current",
+          "inferred_business_name": "SCD Is Current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if this record is the current version in Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_version",
+          "inferred_business_name": "SCD Version",
+          "data_type": "INT",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Version number for the Slowly Changing Dimension record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "segment_key",
+          "inferred_business_name": "Customer Segment Key",
+          "data_type": "INT",
+          "sample_values": [
+            "4",
+            "3",
+            "2"
+          ],
+          "business_description": "Foreign key referencing the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "tax_id",
+          "inferred_business_name": "Tax ID",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "537296784",
+            "234228320",
+            "126729712"
+          ],
+          "business_description": "Tax identification number of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_account",
+      "inferred_business_entity": "Account",
+      "table_description": "This table stores account information, also supporting SCD Type 2.",
+      "columns": [
+        {
+          "column_name": "account_close_date",
+          "inferred_business_name": "Account Close Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Date when the account was closed if applicable.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'account_close_date' column represent?"
+        },
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "ACC0000001",
+            "ACC0000002",
+            "ACC0000003"
+          ],
+          "business_description": "Business key for each account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_key",
+          "inferred_business_name": "Account Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_name",
+          "inferred_business_name": "Account Name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [],
+          "business_description": "Name of the account if applicable.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'account_name' column represent?"
+        },
+        {
+          "column_name": "account_number",
+          "inferred_business_name": "Account Number",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "GR894044264842936751",
+            "GR482878447161081219",
+            "GR677335295693789711"
+          ],
+          "business_description": "Unique account number associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_open_date",
+          "inferred_business_name": "Account Open Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Date when the account was opened.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'account_open_date' column represent?"
+        },
+        {
+          "column_name": "branch_key",
+          "inferred_business_name": "Branch Key",
+          "data_type": "INT",
+          "sample_values": [
+            "55",
+            "57",
+            "21"
+          ],
+          "business_description": "Foreign key to branch information associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "credit_limit",
+          "inferred_business_name": "Credit Limit",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [],
+          "business_description": "Maximum credit limit for the account.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'credit_limit' column represent?"
+        },
+        {
+          "column_name": "currency_key",
+          "inferred_business_name": "Currency Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "3",
+            "2"
+          ],
+          "business_description": "Foreign key to currency information associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "iban",
+          "inferred_business_name": "IBAN",
+          "data_type": "VARCHAR(34)",
+          "sample_values": [
+            "GR2636173050973545565",
+            "GR3497466814309063552",
+            "GR1836133584464021701"
+          ],
+          "business_description": "International Bank Account Number for the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "interest_rate",
+          "inferred_business_name": "Interest Rate",
+          "data_type": "DECIMAL(7,4)",
+          "sample_values": [],
+          "business_description": "Interest rate applicable to the account.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'interest_rate' column represent?"
+        },
+        {
+          "column_name": "is_joint_account",
+          "inferred_business_name": "Is Joint Account",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "business_description": "Indicates if the account is a joint account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "overdraft_limit",
+          "inferred_business_name": "Overdraft Limit",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [],
+          "business_description": "Maximum overdraft limit for the account.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'overdraft_limit' column represent?"
+        },
+        {
+          "column_name": "product_key",
+          "inferred_business_name": "Product Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "5",
+            "13"
+          ],
+          "business_description": "Foreign key to product information associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_effective_date",
+          "inferred_business_name": "SCD Effective Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "Effective date for Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_end_date",
+          "inferred_business_name": "SCD End Date",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "End date for Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_is_current",
+          "inferred_business_name": "SCD Is Current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if this record is the current version in Slowly Changing Dimension tracking.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "scd_version",
+          "inferred_business_name": "SCD Version",
+          "data_type": "INT",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Version number for the Slowly Changing Dimension record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "status_key",
+          "inferred_business_name": "Status Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "4",
+            "2"
+          ],
+          "business_description": "Foreign key to account status information.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "fact_customer_account_relationship",
+      "inferred_business_entity": "Customer Account Relationship",
+      "table_description": "This table serves as a bridge (factless) to represent relationships between customers and accounts.",
+      "columns": [
+        {
+          "column_name": "account_key",
+          "inferred_business_name": "Account Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Foreign key to the account involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "customer_key",
+          "inferred_business_name": "Customer Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "5717",
+            "2"
+          ],
+          "business_description": "Foreign key to the customer involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "end_date_key",
+          "inferred_business_name": "End Date Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "End date of the relationship if applicable.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_active",
+          "inferred_business_name": "Is Active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if the relationship is active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_primary",
+          "inferred_business_name": "Is Primary",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Indicates if this relationship is the primary one for the customer and account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "ownership_percentage",
+          "inferred_business_name": "Ownership Percentage",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [],
+          "business_description": "Percentage of ownership in the relationship.",
+          "needs_human_feedback": true,
+          "feedback_question": "What does the 'ownership_percentage' column represent?"
+        },
+        {
+          "column_name": "relationship_key",
+          "inferred_business_name": "Relationship Key",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each relationship between customer and account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "relationship_type_key",
+          "inferred_business_name": "Relationship Type Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2"
+          ],
+          "business_description": "Type of relationship between customer and account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "start_date_key",
+          "inferred_business_name": "Start Date Key",
+          "data_type": "INT",
+          "sample_values": [
+            "20210913",
+            "20210502",
+            "20180825"
+          ],
+          "business_description": "Start date of the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    }
+  ],
+  "overall_summary": "The schema is designed for managing customer and account data with support for historical changes, utilizing Slowly Changing Dimensions (SCD) Type 2. It allows for detailed tracking of customer attributes and account relationships, facilitating comprehensive analytics and reporting.",
+  "requires_human_feedback": true,
+  "relationships": []
+}

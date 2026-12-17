@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Intelligence</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sidebar:240px;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --border:#e2e6ea;
+  --border-light:#eef0f3;
+  --text:#1a1d23;
+  --text2:#4a5568;
+  --text3:#9aa3b0;
+  --accent:#2563eb;
+  --accent-bg:#eff6ff;
+  --accent-light:#dbeafe;
+  --danger:#dc2626;
+  --danger-bg:#fef2f2;
+  --success:#16a34a;
+  --success-bg:#f0fdf4;
+  --warn:#d97706;
+  --purple:#7c3aed;
+  --teal:#0d9488;
+  --radius:8px;
+  --radius-lg:12px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter",Roboto,sans-serif;
+  --mono:"SF Mono",Monaco,Consolas,monospace;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
+}
+
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow:hidden;height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;height:100vh}
+
+.sidebar-logo{padding:18px 16px 14px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo-text{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:1px}
+
+.sidebar-new{margin:12px 12px 8px;padding:9px 14px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);width:calc(100% - 24px);text-align:left;display:flex;align-items:center;gap:8px;transition:background .15s}
+.sidebar-new:hover{background:#1d4ed8}
+.sidebar-new svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5}
+
+.sidebar-section{padding:8px 12px 4px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+
+.sidebar-sessions{flex:1;overflow-y:auto;padding:0 8px}
+.session-item{padding:9px 10px;border-radius:var(--radius);cursor:pointer;margin-bottom:2px;border:1px solid transparent;transition:all .12s}
+.session-item:hover{background:var(--bg);border-color:var(--border-light)}
+.session-item.active{background:var(--accent-bg);border-color:var(--accent-light)}
+.session-item-title{font-size:12px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.session-item.active .session-item-title{color:var(--accent)}
+.session-item-meta{font-size:10px;color:var(--text3);margin-top:2px;display:flex;align-items:center;gap:6px}
+.session-dot{width:5px;height:5px;border-radius:50%;background:var(--text3);flex-shrink:0}
+.session-dot.active{background:var(--accent)}
+
+.sidebar-schema{padding:12px;border-top:1px solid var(--border-light)}
+.schema-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.schema-select{width:100%;padding:8px 10px;font-size:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font-family:var(--font);outline:none;cursor:pointer}
+.schema-select:focus{border-color:var(--accent)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;min-width:0;overflow:hidden}
+
+/* Header */
+.main-header{padding:14px 24px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.header-title{font-size:14px;font-weight:600;color:var(--text)}
+.header-session{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* Messages */
+.messages{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:20px;scroll-behavior:smooth}
+
+/* Empty state */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;max-width:620px;margin:0 auto}
+.empty-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;letter-spacing:-.02em}
+.empty-sub{font-size:14px;color:var(--text3);line-height:1.6;margin-bottom:32px;max-width:420px}
+.empty-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:480px}
+.empty-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;cursor:pointer;text-align:left;transition:all .15s}
+.empty-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.empty-card-type{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.empty-card:hover .empty-card-type{color:var(--accent)}
+.empty-card-text{font-size:13px;color:var(--text);line-height:1.45;font-weight:500}
+
+/* User message */
+.turn-user{display:flex;justify-content:flex-end}
+.bubble-user{background:var(--accent);color:#fff;padding:11px 16px;border-radius:18px 18px 4px 18px;max-width:68%;font-size:14px;line-height:1.5;font-weight:400;box-shadow:var(--shadow)}
+
+/* Assistant message */
+.turn-assistant{display:flex;flex-direction:column;gap:8px;max-width:100%}
+.turn-inner{display:flex;gap:10px;align-items:flex-start}
+.ai-avatar{width:28px;height:28px;background:var(--text);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ai-avatar svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.turn-body{flex:1;min-width:0}
+
+/* Intent badge */
+.intent-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.badge-question{background:var(--teal);color:#fff}
+.badge-chart{background:var(--purple);color:#fff}
+.badge-dashboard{background:var(--accent);color:#fff}
+
+/* Text answer */
+.answer-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px;font-size:14px;line-height:1.7;color:var(--text);border-left:3px solid var(--teal)}
+
+/* Reasoning */
+.reasoning-text{font-size:12px;color:var(--text3);margin-top:4px;margin-bottom:6px;line-height:1.5}
+
+/* User note */
+.user-note{font-size:11px;color:var(--accent);padding:2px 0 8px 38px;font-weight:500}
+
+/* Error */
+.err-box{background:var(--danger-bg);border:1px solid #fecaca;color:var(--danger);padding:12px 16px;border-radius:var(--radius);font-size:13px}
+
+/* Loading */
+.loading-bubble{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);font-size:13px;color:var(--text3)}
+.spin{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Chart cards grid */
+.charts-dashboard{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-left:38px;margin-top:4px}
+.chart-wrap-single{padding-left:38px;margin-top:4px}
+.chart-wrap-single{padding-left:38px;margin-top:4px}
+
+/* Chart card */
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.chart-header{padding:12px 16px;border-bottom:1px solid var(--border-light);display:flex;align-items:flex-start;gap:8px;background:var(--surface)}
+.chart-q{font-size:12px;color:var(--text2);flex:1;line-height:1.4;font-weight:500}
+.chart-type-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--bg);color:var(--text3);border:1px solid var(--border);flex-shrink:0}
+.chart-canvas{padding:14px}
+.chart-insight-box{font-size:11px;color:var(--text3);padding:8px 16px;border-top:1px solid var(--border-light);background:var(--bg);line-height:1.5}
+
+/* HITL */
+.hitl-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--border-light);background:var(--surface)}
+.hitl-label{font-size:11px;color:var(--text3);font-weight:500}
+.hitl-actions{display:flex;gap:6px;margin-left:auto}
+.hbtn{padding:5px 12px;font-size:11px;font-weight:600;border-radius:var(--radius);cursor:pointer;font-family:var(--font);border:1px solid transparent;transition:all .12s}
+.hbtn-approve{background:var(--success-bg);color:var(--success);border-color:#bbf7d0}
+.hbtn-approve:hover{background:#dcfce7}
+.hbtn-edit{background:var(--bg);color:var(--text2);border-color:var(--border)}
+.hbtn-edit:hover{border-color:var(--text3)}
+.hbtn-regen{background:var(--danger-bg);color:var(--danger);border-color:#fecaca}
+.hbtn-regen:hover{background:#fee2e2}
+.approved-bar{padding:8px 16px;background:var(--success-bg);border-top:1px solid #bbf7d0;font-size:11px;color:var(--success);font-weight:600}
+.rejected-bar{padding:8px 16px;background:var(--danger-bg);border-top:1px solid #fecaca;font-size:11px;color:var(--danger);font-weight:600}
+
+/* Edit panel */
+.edit-panel{padding:12px 16px;border-top:1px solid var(--border-light);background:#fffbeb;display:none}
+.edit-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--text2)}
+.edit-row label{width:90px;font-weight:500;flex-shrink:0}
+.edit-row select{font-size:12px;padding:4px 8px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);font-family:var(--font);color:var(--text)}
+.edit-actions{display:flex;gap:6px;margin-top:8px}
+
+/* Dashboard v2 */
+.dash-title{font-size:17px;font-weight:700;color:var(--text);letter-spacing:-.01em;margin:2px 0 8px}
+.answer-box.refused{border-left-color:var(--warn);background:#fffbeb}
+.answer-box.clarify{border-left-color:var(--accent);background:var(--accent-bg)}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding-left:38px}
+.kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
+.kpi-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.04em;line-height:1.3}
+.kpi-value{font-size:26px;font-weight:700;color:var(--text);margin-top:6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi-context{font-size:12px;color:var(--text2);margin-top:2px}
+.kpi-insight{font-size:11px;color:var(--text3);margin-top:8px;line-height:1.45}
+.chart-head-text{flex:1;min-width:0}
+.chart-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.35}
+.chart-header .chart-q{font-size:11px;color:var(--text3);font-weight:400;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-note{font-size:11px;color:var(--text3);padding:0 16px 8px}
+.chart-insight-box{font-size:12px;color:var(--text2)}
+.chart-insight-box.ungrounded{color:var(--warn);background:#fffbeb}
+.hitl-bar{flex-wrap:nowrap}
+.hitl-actions{flex-wrap:nowrap;white-space:nowrap}
+.sql-link{font-size:11px;color:var(--accent);cursor:pointer;font-weight:600}
+.sql-toggle{font-size:11px;color:var(--accent);cursor:pointer;font-weight:600;margin-top:6px}
+.sql-box{display:none;margin:0;padding:10px 16px;background:#0f172a;color:#e2e8f0;font-family:var(--mono);font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.answer-box + .sql-toggle + .sql-box{border-radius:var(--radius);margin-top:6px}
+.na-box{margin-left:38px;padding:10px 14px;border:1px dashed var(--border);border-radius:var(--radius);background:var(--surface)}
+.na-title{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.na-item{font-size:12px;color:var(--text2);line-height:1.5}
+.table-wrap{overflow:auto;height:100%}
+.data-table{border-collapse:collapse;font-size:11px;width:100%}
+.data-table th,.data-table td{padding:4px 8px;border-bottom:1px solid var(--border-light);text-align:left}
+.data-table th{color:var(--text3);font-weight:600}
+
+/* Skip note */
+.skip-note{font-size:11px;color:var(--text3);padding:2px 0 4px 38px}
+
+/* ── INPUT BAR ── */
+.input-area{padding:16px 24px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0}
+.hint-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hint-chip{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid var(--border);color:var(--text3);cursor:pointer;background:var(--surface);font-family:var(--font);transition:all .12s}
+.hint-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+.input-row{display:flex;gap:10px;align-items:flex-end}
+.input-box{flex:1;padding:11px 16px;font-size:14px;border:1px solid var(--border);border-radius:var(--radius-lg);font-family:var(--font);outline:none;background:var(--surface);resize:none;min-height:44px;max-height:120px;line-height:1.5;color:var(--text);transition:border .15s;box-shadow:var(--shadow)}
+.input-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.send-btn{padding:11px 20px;font-size:13px;font-weight:600;border:none;border-radius:var(--radius-lg);cursor:pointer;background:var(--accent);color:#fff;font-family:var(--font);white-space:nowrap;box-shadow:var(--shadow);transition:all .15s;flex-shrink:0}
+.send-btn:hover{background:#1d4ed8;box-shadow:var(--shadow-md)}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+
+@media(max-width:900px){
+  .sidebar{display:none}
+  .charts-dashboard{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Data Intelligence</div>
+      <div class="logo-sub">Analytics Platform</div>
+    </div>
+  </div>
+
+  <button class="sidebar-new" onclick="newSession()">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    New conversation
+  </button>
+
+  <div class="sidebar-section">Recent sessions</div>
+  <div class="sidebar-sessions" id="sidebar-sessions">
+    <!-- populated by JS -->
+  </div>
+
+  <div class="sidebar-schema">
+    <div class="schema-label">Database schema</div>
+    <select class="schema-select" id="chat-schema" onchange="onSchemaChange()">
+      <option value="social_db">social_db — Brand Sentiment</option>
+      <option value="crm_dw">crm_dw — Banking CRM</option>
+    </select>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="main-header">
+    <div class="header-title" id="header-title">New conversation</div>
+    <div class="header-session" id="header-session"></div>
+  </div>
+
+  <div class="messages" id="msgs">
+    <div class="empty" id="empty">
+      <div class="empty-title">DATA INTELLIGENCE</div>
+      <div class="empty-sub">Enterprise-grade business intelligence. Explore data, request analytical charts, or generate comprehensive dashboards. Select the appropriate schema on the left.</div>
+      <div class="empty-grid" id="empty-grid"></div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="hint-chips">
+      <span class="hint-chip" onclick="addHint('as a bar chart')">Bar chart</span>
+      <span class="hint-chip" onclick="addHint('as a pie chart')">Pie chart</span>
+      <span class="hint-chip" onclick="addHint('as a line chart')">Line chart</span>
+      <span class="hint-chip" onclick="addHint('give me a full dashboard')">Dashboard</span>
+      <span class="hint-chip" onclick="addHint('compare all brands')">Compare</span>
+      <span class="hint-chip" onclick="addHint('show me that as a chart')">Visualize this</span>
+    </div>
+    <div class="input-row">
+      <textarea class="input-box" id="inp"
+        placeholder="Ask a question, request a chart, or type 'give me a dashboard'..."
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"
+        oninput="autoR(this)"></textarea>
+      <button class="send-btn" id="btn-send" onclick="send()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var API='';
+var COLORS=['#2563eb','#0d9488','#d97706','#dc2626','#7c3aed','#16a34a','#db2777','#ea580c','#0284c7','#65a30d'];
+var POS='#16a34a',NEG='#dc2626',NEU='#6b7280';
+var EC={};
+
+// ── SESSION MANAGEMENT ────────────────────────────────────
+var sessions = JSON.parse(localStorage.getItem('di_sessions')||'[]');
+var S = {id:uid(), schema:'social_db', history:[], title:'New conversation', created: Date.now()};
+
+function uid(){return 'sess-'+Math.random().toString(36).substr(2,8)+'-'+Date.now().toString(36);}
+
+function saveSessions(){
+  // Update current session in list
+  var idx = sessions.findIndex(function(s){return s.id===S.id;});
+  var stored = {id:S.id, schema:S.schema, title:S.title, created:S.created, turns:S.history.length};
+  if(idx>=0) sessions[idx]=stored;
+  else sessions.unshift(stored);
+  // Keep max 20
+  if(sessions.length>20) sessions=sessions.slice(0,20);
+  try{ localStorage.setItem('di_sessions', JSON.stringify(sessions)); }catch(e){}
+  renderSidebar();
+}
+
+function renderSidebar(){
+  var el=document.getElementById('sidebar-sessions');
+  if(!el)return;
+  if(!sessions.length){el.innerHTML='<div style="padding:12px 10px;font-size:12px;color:var(--text3)">No recent sessions</div>';return;}
+  el.innerHTML=sessions.map(function(s){
+    var active=s.id===S.id;
+    var ago=timeAgo(s.created);
+    return '<div class="session-item'+(active?' active':'')+'" onclick="loadSession(\''+s.id+'\')">'
+      +'<div class="session-item-title">'+esc(s.title)+'</div>'
+      +'<div class="session-item-meta"><div class="session-dot'+(active?' active':'')+'"></div>'+esc(s.schema)+' · '+ago+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+function timeAgo(ts){
+  var diff=Math.floor((Date.now()-ts)/1000);
+  if(diff<60)return 'just now';
+  if(diff<3600)return Math.floor(diff/60)+'m ago';
+  if(diff<86400)return Math.floor(diff/3600)+'h ago';
+  return Math.floor(diff/86400)+'d ago';
+}
+
+function loadSession(id){
+  var s=sessions.find(function(x){return x.id===id;});
+  if(!s)return;
+  // Just switch visual — full persistence would need backend storage
+  S.id=s.id;
+  S.schema=s.schema;
+  S.title=s.title;
+  S.created=s.created;
+  S.history=[];
+  document.getElementById('chat-schema').value=s.schema;
+  document.getElementById('header-title').textContent=s.title;
+  document.getElementById('header-session').textContent=s.id;
+  clearMessages();
+  renderSidebar();
+  updateExamples();
+}
+
+function newSession(){
+  saveSessions();
+  S={id:uid(),schema:document.getElementById('chat-schema').value,history:[],title:'New conversation',created:Date.now()};
+  Object.keys(EC).forEach(function(k){disposeEC(k);});EC={};
+  clearMessages();
+  document.getElementById('header-title').textContent='New conversation';
+  document.getElementById('header-session').textContent=S.id;
+  renderSidebar();
+  updateExamples();
+}
+
+function clearMessages(){
+  var msgs=document.getElementById('msgs');
+  msgs.innerHTML='';
+  var em=document.createElement('div');em.className='empty';em.id='empty';
+  em.innerHTML='<div class="empty-title">DATA INTELLIGENCE</div><div class="empty-sub">Enterprise-grade business intelligence. Explore data, request analytical charts, or generate comprehensive dashboards.</div><div class="empty-grid" id="empty-grid"></div>';
+  msgs.appendChild(em);
+  updateExamples();
+}
+
+function onSchemaChange(){
+  S.schema=document.getElementById('chat-schema').value;
+  updateExamples();
+}
+
+var EXAMPLES={
+  social_db:[
+    {type:'ANALYSIS',text:'How many posts do we have per brand?'},
+    {type:'BAR CHART',text:'Show me a bar chart of average sentiment score per brand'},
+    {type:'DASHBOARD',text:'Give me a dashboard about brand sentiment comparison'},
+    {type:'PIE CHART',text:'Show me a pie chart of positive vs negative sentiment'},
+  ],
+  crm_dw:[
+    {type:'ANALYSIS',text:'How many customers per segment?'},
+    {type:'BAR CHART',text:'Show me a bar chart of average account balance per segment'},
+    {type:'DASHBOARD',text:'Give me a dashboard about customer risk analysis'},
+    {type:'ANALYSIS',text:'Which branch has the most active accounts?'},
+  ]
+};
+
+function updateExamples(){
+  var el=document.getElementById('empty-grid');
+  if(!el)return;
+  var list=EXAMPLES[S.schema]||EXAMPLES['social_db'];
+  el.innerHTML=list.map(function(e){
+    return '<div class="empty-card" onclick="sendEx(\''+e.text.replace(/'/g,"\\'")+'\')">'
+      +'<div class="empty-card-type">'+e.type+'</div>'
+      +'<div class="empty-card-text">'+e.text+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+// Init
+document.getElementById('header-session').textContent=S.id;
+renderSidebar();
+updateExamples();
+
+// ── UTILS ─────────────────────────────────────────────────
+function esc(s){var d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML;}
+function autoR(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,120)+'px';}
+function addHint(t){var i=document.getElementById('inp');i.value=i.value.trim()?i.value.trim()+' '+t:t;i.focus();autoR(i);}
+function scrollBot(){var a=document.getElementById('msgs');setTimeout(function(){a.scrollTop=a.scrollHeight;},60);}
+function disposeEC(id){if(EC[id]){EC[id].dispose();delete EC[id];}}
+function sendEx(q){hideEmpty();document.getElementById('inp').value=q;send();}
+function hideEmpty(){var em=document.getElementById('empty');if(em)em.style.display='none';}
+
+// ── SEND ──────────────────────────────────────────────────
+function send(){
+  var inp=document.getElementById('inp');
+  var text=inp.value.trim();
+  if(!text)return;
+  inp.value='';autoR(inp);
+  hideEmpty();
+
+  // Update session title from first message
+  if(S.history.length===0){
+    S.title=text.length>40?text.substr(0,40)+'...':text;
+    document.getElementById('header-title').textContent=S.title;
+  }
+
+  addUserBubble(text);
+  S.history.push({role:'user',content:text});
+
+  var lid='ld-'+Date.now();
+  addLoadingBubble(lid);
+  document.getElementById('btn-send').disabled=true;
+
+  var apiH=S.history.slice(0,-1).slice(-6).map(function(t){
+    return{role:t.role,content:String(t.content).substr(0,t.role==='user'?200:1500)};
+  });
+
+  fetch(API+'/api/intelligence',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({input:text,schema:S.schema,session_id:S.id,conversation_history:apiH})
+  })
+  .then(function(r){return r.json();})
+  .then(function(data){
+    removeEl(lid);
+    document.getElementById('btn-send').disabled=false;
+    if(data.error){addErrBubble(data.error);S.history.pop();return;}
+    buildResponse(data);
+    S.history.push({role:'assistant',content:turnSummary(data)});
+    saveSessions();
+    scrollBot();
+  })
+  .catch(function(e){
+    removeEl(lid);addErrBubble(e.message);
+    document.getElementById('btn-send').disabled=false;
+  });
+}
+
+// ── BUBBLE BUILDERS ───────────────────────────────────────
+function addUserBubble(text){
+  var a=document.getElementById('msgs');
+  var d=document.createElement('div');d.className='turn-user';
+  d.innerHTML='<div class="bubble-user">'+esc(text)+'</div>';
+  a.appendChild(d);scrollBot();
+}
+
+function addLoadingBubble(id){
+  var a=document.getElementById('msgs');
+  var d=document.createElement('div');d.className='turn-assistant';d.id=id;
+  d.innerHTML='<div class="turn-inner"><div class="ai-avatar"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="loading-bubble"><div class="spin"></div>Running intelligence pipeline...</div></div>';
+  a.appendChild(d);scrollBot();
+}
+
+function addErrBubble(msg){
+  var a=document.getElementById('msgs');
+  var d=document.createElement('div');d.className='turn-assistant';
+  d.innerHTML='<div class="turn-inner"><div class="ai-avatar"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="err-box">'+esc(msg)+'</div></div>';
+  a.appendChild(d);scrollBot();
+}
+
+function removeEl(id){var el=document.getElementById(id);if(el)el.remove();}
+
+// ── RESPONSE (v2: dashboard plan + chart specs from the server) ──────────
+function buildResponse(data){
+  var a=document.getElementById('msgs');
+  var intentLabels={question:'Analysis',chart:'Chart',dashboard:'Dashboard'};
+  var intentClasses={question:'badge-question',chart:'badge-chart',dashboard:'badge-dashboard'};
+  var label=intentLabels[data.intent]||data.intent;
+  var cls=intentClasses[data.intent]||'badge-chart';
+
+  var turn=document.createElement('div');
+  turn.className='turn-assistant';
+  var inner='<div class="turn-inner"><div class="ai-avatar"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="turn-body">';
+  inner+='<span class="intent-badge '+cls+'">'+esc(label)+'</span>';
+  if(data.dashboard&&data.dashboard.title) inner+='<div class="dash-title">'+esc(data.dashboard.title)+'</div>';
+  if(data.text_answer){
+    var boxCls=data.status==='refused'?'answer-box refused':(data.status==='clarify'?'answer-box clarify':'answer-box');
+    inner+='<div class="'+boxCls+'">'+esc(data.text_answer)+'</div>';
+    if(data.sql) inner+=sqlToggle(data.sql);
+  }
+  if(data.explicit_chart_type&&(data.charts||[]).some(function(c){return c.has_chart;})) inner+='<div class="reasoning-text">Requested chart type: '+esc(data.explicit_chart_type)+' — respected.</div>';
+  inner+='</div></div>';
+  turn.innerHTML=inner;
+  a.appendChild(turn);
+
+  // KPI row
+  var kpis=(data.kpis||[]).filter(function(k){return k.status==='answered'&&k.spec&&k.spec.type==='kpi';});
+  if(kpis.length){
+    var row=document.createElement('div');row.className='kpi-row';
+    kpis.forEach(function(k){row.appendChild(buildKpiCard(k));});
+    a.appendChild(row);
+  }
+
+  // charts
+  var valid=(data.charts||[]).filter(function(c){return c.has_chart&&c.spec;});
+  if(valid.length){
+    var grid=document.createElement('div');
+    grid.className=(data.intent==='dashboard'&&valid.length>1)?'charts-dashboard':'chart-wrap-single';
+    valid.forEach(function(c,ri){
+      var cid='ec-'+S.id.replace(/[^a-z0-9]/gi,'')+'-'+Date.now()+'-'+ri;
+      grid.appendChild(buildChartCard(c,cid));
+      setTimeout((function(id,spec){return function(){renderSpec(id,spec);};})(cid,c.spec),80+ri*30);
+    });
+    a.appendChild(grid);
+  }
+
+  // what could not be shown, and why (honest refusals instead of invented metrics)
+  var notes=[];
+  (data.dashboard&&data.dashboard.not_available||[]).forEach(function(n){notes.push(n);});
+  (data.kpis||[]).concat(data.charts||[]).forEach(function(c){
+    if(c.status&&c.status!=='answered') notes.push(shortQ(c.question)+' — '+statusText(c));
+  });
+  if(notes.length&&data.intent!=='question'){
+    var box=document.createElement('div');box.className='na-box';
+    box.innerHTML='<div class="na-title">Not shown</div>'+notes.map(function(n){return '<div class="na-item">'+esc(n)+'</div>';}).join('');
+    a.appendChild(box);
+  }
+}
+
+function statusText(c){
+  if(c.status==='refused')return 'not answerable from this database'+(c.message?': '+c.message.replace(/^I can't answer that from this database\.\s*/,''):'');
+  if(c.status==='clarify')return 'needs clarification: '+(c.message||'');
+  if(c.status==='empty')return 'no data for this question';
+  return 'could not be computed'+(c.message?' ('+c.message.substr(0,120)+')':'');
+}
+function shortQ(q){q=String(q||'');return q.length>90?q.substr(0,90)+'…':q;}
+
+// Summary of a turn for the conversation history (multi-turn follow-ups).
+function turnSummary(data){
+  if(data.text_answer&&data.intent==='question')return data.text_answer;
+  var parts=[];
+  if(data.dashboard&&data.dashboard.title)parts.push('Dashboard: '+data.dashboard.title+'.');
+  var ks=(data.kpis||[]).filter(function(c){return c.status==='answered';});
+  var cs=(data.charts||[]).filter(function(c){return c.has_chart;});
+  ks.forEach(function(c,i){parts.push('KPI '+(i+1)+': '+(c.title||'')+' — question: "'+c.question+'".');});
+  cs.forEach(function(c,i){parts.push('Chart '+(i+1)+' ('+((c.spec||{}).type||'')+'): '+(c.title||'')
+    +' — question: "'+c.question+'".');});
+  return (parts.join(' ')||data.text_answer||'[no result]').substr(0,1500);
+}
+
+function sqlToggle(sql){
+  var id='sql-'+Math.random().toString(36).substr(2,8);
+  return '<div class="sql-toggle" onclick="var e=document.getElementById(\''+id+'\');e.style.display=e.style.display===\'block\'?\'none\':\'block\';">Show SQL</div>'
+    +'<pre class="sql-box" id="'+id+'">'+esc(sql)+'</pre>';
+}
+
+// ── NUMBER FORMATTING ─────────────────────────────────────
+function fmtNum(v,f,compact){
+  if(v===null||v===undefined||isNaN(v))return '–';
+  v=Number(v);
+  if(f==='percent')return (Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+'%';
+  if(f==='score')return v.toFixed(2);
+  if(compact&&Math.abs(v)>=1e6)return (v/1e6).toFixed(1)+'M';
+  if(compact&&Math.abs(v)>=1e4)return (v/1e3).toFixed(0)+'K';
+  if(f==='integer')return Math.round(v).toLocaleString('en-US');
+  if(f==='money')return v.toLocaleString('en-US',{maximumFractionDigits:0});
+  return Math.abs(v)>=100?v.toLocaleString('en-US',{maximumFractionDigits:1}):v.toFixed(2);
+}
+// percent columns that hold ratios (0..1) are shown ×100
+function prepSpec(spec){
+  var s=JSON.parse(JSON.stringify(spec));
+  if(s.value_format==='percent'&&s.type!=='heatmap'){
+    var vals=[];(s.series||[]).forEach(function(x){(x.values||[]).forEach(function(v){if(typeof v==='number')vals.push(v);});});
+    if(vals.length&&Math.max.apply(null,vals.map(Math.abs))<=1){
+      s.series.forEach(function(x){x.values=x.values.map(function(v){return typeof v==='number'?v*100:v;});});
+    }
+  }
+  return s;
+}
+function trunc(s,n){s=String(s);return s.length>n?s.substr(0,n-1)+'…':s;}
+
+// ── KPI CARD ──────────────────────────────────────────────
+function buildKpiCard(k){
+  var sp=k.spec,v=sp.value;
+  if(sp.value_format==='percent'&&Math.abs(v)<=1)v=v*100;
+  var d=document.createElement('div');d.className='kpi-card';
+  d.innerHTML='<div class="kpi-label">'+esc(k.title||sp.label)+'</div>'
+    +'<div class="kpi-value">'+esc(fmtNum(v,sp.value_format,false))+'</div>'
+    +(sp.context?'<div class="kpi-context">'+esc(sp.context)+'</div>':'')
+    +(k.insight?'<div class="kpi-insight">'+esc(k.insight)+'</div>':'');
+  return d;
+}
+
+// ── CHART CARD ────────────────────────────────────────────
+var EDITABLE=['line','bar','bar_vertical','grouped_bar','stacked_bar','stacked_bar_100','doughnut'];
+var TYPE_LABEL={line:'Line',bar:'Bar',bar_vertical:'Column',grouped_bar:'Grouped bar',stacked_bar:'Stacked bar',
+  stacked_bar_100:'100% stacked',doughnut:'Doughnut',heatmap:'Heatmap',scatter:'Scatter',table:'Table'};
+var PURPOSE_LABEL={comparison:'Comparison',ranking:'Ranking',trend:'Trend',composition:'Composition',
+  distribution:'Distribution',relationship:'Relationship',kpi:'KPI'};
+
+function buildChartCard(c,cid){
+  var sp=c.spec;
+  var wrap=document.createElement('div');
+  wrap.id='wrap-'+cid;
+  wrap._spec=sp;
+  var h='<div class="chart-card">';
+  h+='<div class="chart-header"><div class="chart-head-text"><div class="chart-title">'+esc(c.title||c.question)+'</div>'
+    +'<div class="chart-q" title="'+esc(c.question)+'">'+esc(c.question)+'</div></div>';
+  h+='<span class="chart-type-tag">'+esc(PURPOSE_LABEL[c.purpose]||TYPE_LABEL[sp.type]||sp.type)+'</span></div>';
+  var height=sp.type==='bar'?Math.max(220,Math.min(420,40+26*(sp.categories||[]).length)):280;
+  h+='<div class="chart-canvas" id="'+cid+'" style="height:'+height+'px"></div>';
+  if(sp.note) h+='<div class="chart-note">'+esc(sp.note)+'</div>';
+  var mismatch=(c.issues||[]).some(function(i){return String(i).indexOf('consistency')===0;});
+  var warn=c.grounding_passed===false?(mismatch?'⚠ The result may not fully match the question — check the SQL. '
+    :'⚠ Insight could not be verified against the data. '):'';
+  if(c.insight) h+='<div class="chart-insight-box'+(warn?' ungrounded':'')+'">'+warn+esc(c.insight)+'</div>';
+  h+='<div class="hitl-bar" id="hb-'+cid+'">';
+  h+=c.sql?'<span class="sql-link" onclick="toggleSql(\''+cid+'\')">SQL</span>':'';
+  h+='<div class="hitl-actions"><button class="hbtn hbtn-approve" onclick="appr(\''+cid+'\')">Approve</button>';
+  if(EDITABLE.indexOf(sp.type)>=0) h+='<button class="hbtn hbtn-edit" onclick="editCh(\''+cid+'\')">Edit</button>';
+  h+='<button class="hbtn hbtn-regen" onclick="regen(\''+cid+'\')">Reject</button></div></div>';
+  if(c.sql) h+='<pre class="sql-box" id="sql-'+cid+'">'+esc(c.sql)+'</pre>';
+  if(EDITABLE.indexOf(sp.type)>=0){
+    h+='<div class="edit-panel" id="ep-'+cid+'"><div class="edit-row"><label>Chart type</label><select id="et-'+cid+'" onchange="prevCh(\''+cid+'\')">';
+    EDITABLE.forEach(function(t){
+      if(t==='doughnut'&&(sp.series||[]).length>1)return;     // a pie cannot show several series
+      h+='<option value="'+t+'"'+(t===sp.type?' selected':'')+'>'+TYPE_LABEL[t]+'</option>';
+    });
+    h+='</select></div><div class="edit-actions"><button class="hbtn hbtn-approve" onclick="applyCh(\''+cid+'\')">Apply &amp; approve</button>'
+      +'<button class="hbtn hbtn-edit" onclick="cancelEd(\''+cid+'\')">Cancel</button></div></div>';
+  }
+  h+='<div id="app-'+cid+'" style="display:none" class="approved-bar">Approved</div>';
+  h+='<div id="rej-'+cid+'" style="display:none" class="rejected-bar">Rejected — excluded from the dashboard</div>';
+  h+='</div>';
+  wrap.innerHTML=h;return wrap;
+}
+
+function toggleSql(cid){var e=document.getElementById('sql-'+cid);if(e)e.style.display=e.style.display==='block'?'none':'block';}
+function appr(cid){document.getElementById('hb-'+cid).style.display='none';var ep=document.getElementById('ep-'+cid);if(ep)ep.style.display='none';document.getElementById('app-'+cid).style.display='block';document.getElementById('rej-'+cid).style.display='none';}
+function regen(cid){document.getElementById('hb-'+cid).style.display='none';document.getElementById('rej-'+cid).style.display='block';document.getElementById('app-'+cid).style.display='none';var ep=document.getElementById('ep-'+cid);if(ep)ep.style.display='none';}
+function editCh(cid){var ep=document.getElementById('ep-'+cid);ep.style.display=ep.style.display==='block'?'none':'block';}
+function cancelEd(cid){var w=document.getElementById('wrap-'+cid);document.getElementById('ep-'+cid).style.display='none';renderSpec(cid,w._spec);}
+function prevCh(cid){var w=document.getElementById('wrap-'+cid);if(!w)return;var s=Object.assign({},w._spec,{type:document.getElementById('et-'+cid).value});renderSpec(cid,s);}
+function applyCh(cid){var w=document.getElementById('wrap-'+cid);if(!w)return;w._spec=Object.assign({},w._spec,{type:document.getElementById('et-'+cid).value});renderSpec(cid,w._spec);document.getElementById('ep-'+cid).style.display='none';appr(cid);}
+
+// ── ECHARTS RENDERER (one function per spec type) ────────
+function seriesColor(name,i){
+  var n=String(name).toLowerCase();
+  if(/\bpos|positive/.test(n))return POS;
+  if(/\bneg|negative/.test(n))return NEG;
+  if(/\bneu|neutral/.test(n))return NEU;
+  return COLORS[i%COLORS.length];
+}
+function renderSpec(id,rawSpec){
+  disposeEC(id);
+  var el=document.getElementById(id);
+  if(!el||!rawSpec)return;
+  var sp=prepSpec(rawSpec),t=sp.type,f=sp.value_format;
+  var chart=echarts.init(el,null,{renderer:'canvas'});
+  EC[id]=chart;
+  var axisStyle={axisLine:{lineStyle:{color:'#e2e6ea'}},axisTick:{show:false},axisLabel:{color:'#6b7280',fontSize:11},splitLine:{lineStyle:{color:'#f1f3f6'}}};
+  var valAxis=Object.assign({type:'value',axisLabel:{color:'#6b7280',fontSize:11,formatter:function(v){return fmtNum(v,f,true);}}},
+    {axisLine:{show:false},axisTick:{show:false},splitLine:{lineStyle:{color:'#f1f3f6'}}});
+  var multi=(sp.series||[]).length>1;
+  var base={backgroundColor:'transparent',animationDuration:400,
+    textStyle:{fontFamily:'-apple-system,"Segoe UI",Roboto,sans-serif',color:'#4a5568',fontSize:11},
+    grid:{left:12,right:24,top:multi?36:16,bottom:12,containLabel:true},
+    tooltip:{trigger:'axis',valueFormatter:function(v){return fmtNum(v,f,false);}},
+    legend:multi?{top:0,type:'scroll',textStyle:{fontSize:11,color:'#4a5568'},icon:'roundRect',itemWidth:10,itemHeight:6}:undefined};
+  var cats=sp.categories||[],opt;
+
+  if(t==='line'){
+    opt=Object.assign({},base,{
+      xAxis:Object.assign({type:'category',data:cats,boundaryGap:false},axisStyle),
+      yAxis:Object.assign({},valAxis,{scale:f==='score'}),
+      series:sp.series.map(function(s,i){return{name:s.name,type:'line',data:s.values,connectNulls:true,
+        symbolSize:cats.length>40?0:5,lineStyle:{width:2},itemStyle:{color:seriesColor(s.name,i)},
+        areaStyle:multi?undefined:{opacity:.08}};})});
+  } else if(t==='bar'){
+    var bs=sp.series[0];
+    var signed=bs.values.some(function(v){return v<0;});
+    opt=Object.assign({},base,{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return fmtNum(v,f,false);}},
+      grid:{left:12,right:56,top:8,bottom:8,containLabel:true},
+      xAxis:valAxis,
+      yAxis:Object.assign({type:'category',data:cats,inverse:true},axisStyle,{axisLabel:{color:'#4a5568',fontSize:11,formatter:function(v){return trunc(v,28);}}}),
+      series:[{type:'bar',name:bs.name,barMaxWidth:22,
+        data:bs.values.map(function(v){return{value:v,itemStyle:{color:signed?(v>=0?POS:NEG):COLORS[0],borderRadius:v>=0?[0,3,3,0]:[3,0,0,3]}};}),
+        label:{show:true,position:'right',fontSize:11,color:'#4a5568',formatter:function(p){return fmtNum(p.value,f,false);}}}]});
+  } else if(t==='bar_vertical'||t==='grouped_bar'){
+    opt=Object.assign({},base,{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return fmtNum(v,f,false);}},
+      xAxis:Object.assign({type:'category',data:cats},axisStyle,{axisLabel:{color:'#4a5568',fontSize:11,interval:0,rotate:cats.length>6?30:0,formatter:function(v){return trunc(v,16);}}}),
+      yAxis:valAxis,
+      series:sp.series.map(function(s,i){return{name:s.name,type:'bar',data:s.values,barMaxWidth:28,
+        itemStyle:{color:seriesColor(s.name,i),borderRadius:[3,3,0,0]},
+        label:{show:!multi&&cats.length<=12,position:'top',fontSize:10,color:'#4a5568',formatter:function(p){return fmtNum(p.value,f,true);}}};})});
+  } else if(t==='stacked_bar'||t==='stacked_bar_100'){
+    var series=sp.series,pf=f;
+    if(t==='stacked_bar_100'){
+      var tot=cats.map(function(_,j){return series.reduce(function(a,s){return a+(Math.abs(s.values[j])||0);},0);});
+      series=series.map(function(s){return{name:s.name,values:s.values.map(function(v,j){return tot[j]?100*(v||0)/tot[j]:0;})};});
+      pf='percent';
+    }
+    opt=Object.assign({},base,{tooltip:{trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:function(v){return fmtNum(v,pf,false);}},
+      grid:{left:12,right:24,top:36,bottom:8,containLabel:true},
+      xAxis:Object.assign({},valAxis,{max:t==='stacked_bar_100'?100:null,axisLabel:{color:'#6b7280',fontSize:11,formatter:function(v){return fmtNum(v,pf,true);}}}),
+      yAxis:Object.assign({type:'category',data:cats,inverse:true},axisStyle,{axisLabel:{color:'#4a5568',fontSize:11,formatter:function(v){return trunc(v,24);}}}),
+      series:series.map(function(s,i){return{name:s.name,type:'bar',stack:'total',barMaxWidth:24,data:s.values,
+        itemStyle:{color:seriesColor(s.name,i)},
+        label:{show:true,fontSize:10,color:'#fff',formatter:function(p){return (t==='stacked_bar_100'?p.value>=8:p.value>0&&cats.length<=8)?fmtNum(p.value,pf,true):'';}}};})});
+  } else if(t==='doughnut'){
+    var ds=sp.series[0];
+    opt=Object.assign({},base,{legend:{bottom:0,type:'scroll',textStyle:{fontSize:11,color:'#4a5568'},icon:'circle',itemWidth:8},
+      tooltip:{trigger:'item',formatter:function(p){return esc(p.name)+': '+fmtNum(p.value,f,false)+' ('+p.percent.toFixed(1)+'%)';}},
+      series:[{type:'pie',radius:['45%','70%'],center:['50%','45%'],avoidLabelOverlap:true,
+        itemStyle:{borderColor:'#fff',borderWidth:2},
+        label:{fontSize:11,color:'#4a5568',formatter:function(p){return trunc(p.name,18)+'\n'+p.percent.toFixed(1)+'%';}},
+        labelLine:{length:8,length2:8},
+        data:cats.map(function(c,i){return{name:c,value:Math.abs(ds.values[i]||0),itemStyle:{color:seriesColor(c,i)}};})}]});
+  } else if(t==='heatmap'){
+    var pts=sp.series[0].values,vals=pts.map(function(p){return p[2];}).filter(function(v){return v!==null;});
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),div=mn<0&&mx>0;
+    if(div){var m=Math.max(Math.abs(mn),Math.abs(mx));mn=-m;mx=m;}
+    if(mn===mx){mn=mn-Math.max(1,Math.abs(mn));mx=mx+Math.max(1,Math.abs(mx));}
+    opt=Object.assign({},base,{legend:undefined,
+      tooltip:{trigger:'item',formatter:function(p){return esc(cats[p.value[0]])+' · '+esc(sp.y_categories[p.value[1]])+': <b>'+fmtNum(p.value[2],f,false)+'</b>';}},
+      grid:{left:12,right:70,top:8,bottom:8,containLabel:true},
+      xAxis:{type:'category',data:cats,splitArea:{show:true},axisTick:{show:false},axisLine:{show:false},axisLabel:{color:'#4a5568',fontSize:11,interval:0,rotate:cats.length>5?30:0,formatter:function(v){return trunc(v,14);}}},
+      yAxis:{type:'category',data:sp.y_categories,splitArea:{show:true},axisTick:{show:false},axisLine:{show:false},axisLabel:{color:'#4a5568',fontSize:11,formatter:function(v){return trunc(v,18);}}},
+      visualMap:{min:mn,max:mx,calculable:false,orient:'vertical',right:0,top:'middle',itemHeight:120,itemWidth:10,
+        textStyle:{color:'#6b7280',fontSize:10},formatter:function(v){return fmtNum(v,f,true);},
+        inRange:{color:div?[NEG,'#f8fafc',POS]:['#eff6ff','#93c5fd','#1d4ed8']}},
+      series:[{type:'heatmap',data:pts,itemStyle:{borderColor:'#fff',borderWidth:1},
+        label:{show:cats.length*sp.y_categories.length<=60,fontSize:10,color:'#1f2937',formatter:function(p){return fmtNum(p.value[2],f,true);}}}]});
+  } else if(t==='scatter'){
+    opt=Object.assign({},base,{legend:undefined,tooltip:{trigger:'item'},
+      xAxis:Object.assign({type:'value',name:sp.x_label||'',nameLocation:'middle',nameGap:24},axisStyle),
+      yAxis:Object.assign({type:'value',name:sp.y_label||''},axisStyle),
+      series:[{type:'scatter',data:sp.series[0].values,symbolSize:7,itemStyle:{color:COLORS[0],opacity:.7}}]});
+  } else {
+    el.innerHTML='<div class="table-wrap">'+tableHtml(sp)+'</div>';
+    chart.dispose();delete EC[id];return;
+  }
+  chart.setOption(opt);
+  window.addEventListener('resize',function(){chart.resize();});
+}
+
+function tableHtml(sp){
+  var cols=sp.columns||[],rows=sp.rows||[];
+  if(!cols.length)return '<div class="chart-note">'+esc(sp.note||'No data')+'</div>';
+  return '<table class="data-table"><tr>'+cols.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+'</tr>'
+    +rows.slice(0,50).map(function(r){return '<tr>'+r.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+}
+</script>
+</body>
+</html>

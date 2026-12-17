@@ -1,0 +1,554 @@
+{
+ "input": "Dashboard of legal processes by law firm: number of processes, overdue share, cost and how long they take to complete",
+ "session_id": "sess-t2d6ryym-mxdq3fjy",
+ "intent": "dashboard",
+ "focus": "Dashboard of legal processes by law firm including number of processes, overdue share, cost, and completion time.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Legal Processes by Law Firm",
+  "not_available": [],
+  "summary": [
+   "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία handles the most legal processes with 419, while Αντωνίου Νομικές Υπηρεσίες manages the fewest at 171.",
+   "The highest average legal cost per process is 554.98 EUR for Αντωνίου Νομικές Υπηρεσίες, contrasting with the lowest at 403.41 EUR for Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία.",
+   "Δημητρίου & Συνεργάτες has the highest share of overdue legal processes at 5.41%, indicating a significant variation in timely completion across firms."
+  ],
+  "summary_grounded": true,
+  "period": null,
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      },
+      {
+       "chart": 1,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 8
+      }
+     ]
+    },
+    {
+     "name": "Performance Metrics",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 2,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 3,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 6
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: key findings were not placed: added to the first page",
+    "page 'Overview': charts set to their minimum size to fit together"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total number of legal processes?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(process_key) AS total_legal_processes FROM fact_process",
+   "columns": [
+    "total_legal_processes"
+   ],
+   "rows": [
+    [
+     2221
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 2221.0,
+    "label": "Total legal processes",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Number of Legal Processes",
+   "insight": "The total number of legal processes handled is 2,221.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Legal Cost (EUR) per legal process?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(cost_amount) AS average_legal_cost_eur FROM fact_process",
+   "columns": [
+    "average_legal_cost_eur"
+   ],
+   "rows": [
+    [
+     440.298514
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 440.298514,
+    "label": "Average legal cost eur",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Legal Cost per Process",
+   "insight": "The average legal cost per legal process is 440.3 EUR.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of closed legal processes whose Completed Date is after their Deadline Date?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(*) AS total_closed_processes, SUM(CASE WHEN fact_process.completed_date_key > fact_process.deadline_date_key THEN 1 ELSE 0 END) AS overdue_closed_processes, SUM(CASE WHEN fact_process.completed_date_key > fact_process.deadline_date_key THEN 1 ELSE 0 END) / COUNT(*) AS share_overdue_closed_processes FROM fact_process WHERE fact_process.process_status = 'Closed'",
+   "columns": [
+    "total_closed_processes",
+    "overdue_closed_processes",
+    "share_overdue_closed_processes"
+   ],
+   "rows": [
+    [
+     1966,
+     428.0,
+     0.2177
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 0.2177,
+    "label": "Share overdue closed processes",
+    "context": "Total closed processes 1966 · Overdue closed processes 428",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Share of Overdue Closed Legal Processes",
+   "insight": "The share of closed legal processes completed after their deadline is 21.8%. This indicates that a significant portion of processes are not completed on time.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average duration from Initiated Date to Completed Date for legal processes?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(DATEDIFF(completed_date_key, initiated_date_key)) AS average_duration_days FROM fact_process WHERE process_status = 'Closed'",
+   "columns": [
+    "average_duration_days"
+   ],
+   "rows": [
+    [
+     34.091
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 34.091,
+    "label": "Average duration days",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Duration of Legal Processes",
+   "insight": "The average duration from Initiated Date to Completed Date for legal processes is 34.09 days.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the number of legal processes per Law Firm Name?",
+   "purpose": "ranking",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_law_firm.firm_name AS law_firm_name, COUNT(fact_process.process_key) AS number_of_legal_processes FROM fact_process JOIN dim_law_firm ON dim_law_firm.law_firm_key = fact_process.law_firm_key GROUP BY dim_law_firm.firm_name",
+   "columns": [
+    "law_firm_name",
+    "number_of_legal_processes"
+   ],
+   "rows": [
+    [
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     419
+    ],
+    [
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     345
+    ],
+    [
+     "Κωνσταντίνου Legal",
+     318
+    ],
+    [
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     315
+    ],
+    [
+     "Μακρή Δικηγορικό Γραφείο",
+     243
+    ],
+    [
+     "Δημητρίου & Συνεργάτες",
+     210
+    ],
+    [
+     "Βασιλείου Δικηγορική Εταιρεία",
+     200
+    ],
+    [
+     "Αντωνίου Νομικές Υπηρεσίες",
+     171
+    ]
+   ],
+   "row_count": 8,
+   "spec": {
+    "categories": [
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     "Κωνσταντίνου Legal",
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     "Μακρή Δικηγορικό Γραφείο",
+     "Δημητρίου & Συνεργάτες",
+     "Βασιλείου Δικηγορική Εταιρεία",
+     "Αντωνίου Νομικές Υπηρεσίες"
+    ],
+    "series": [
+     {
+      "name": "Number of legal processes",
+      "values": [
+       419.0,
+       345.0,
+       318.0,
+       315.0,
+       243.0,
+       210.0,
+       200.0,
+       171.0
+      ]
+     }
+    ],
+    "type": "bar",
+    "y_label": "Number of legal processes",
+    "x_label": "Law firm name",
+    "value_format": "integer"
+   },
+   "title": "Number of Legal Processes by Law Firm",
+   "insight": "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία handles the most legal processes with 419, while Αντωνίου Νομικές Υπηρεσίες manages the fewest at 171.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Legal Cost (EUR) per Law Firm Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_law_firm.firm_name AS law_firm_name, AVG(fact_process.cost_amount) AS average_legal_cost, COUNT(*) AS n_rows FROM fact_process JOIN dim_law_firm ON dim_law_firm.law_firm_key = fact_process.law_firm_key GROUP BY dim_law_firm.firm_name",
+   "columns": [
+    "law_firm_name",
+    "average_legal_cost",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     403.41179,
+     419
+    ],
+    [
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     428.530377,
+     345
+    ],
+    [
+     "Κωνσταντίνου Legal",
+     435.504245,
+     318
+    ],
+    [
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     436.296254,
+     315
+    ],
+    [
+     "Μακρή Δικηγορικό Γραφείο",
+     465.690947,
+     243
+    ],
+    [
+     "Δημητρίου & Συνεργάτες",
+     410.184,
+     210
+    ],
+    [
+     "Βασιλείου Δικηγορική Εταιρεία",
+     454.516,
+     200
+    ],
+    [
+     "Αντωνίου Νομικές Υπηρεσίες",
+     554.982865,
+     171
+    ]
+   ],
+   "row_count": 8,
+   "spec": {
+    "categories": [
+     "Αντωνίου Νομικές Υπηρεσίες",
+     "Μακρή Δικηγορικό Γραφείο",
+     "Βασιλείου Δικηγορική Εταιρεία",
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     "Κωνσταντίνου Legal",
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     "Δημητρίου & Συνεργάτες",
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία"
+    ],
+    "series": [
+     {
+      "name": "Average legal cost",
+      "values": [
+       554.982865,
+       465.690947,
+       454.516,
+       436.296254,
+       435.504245,
+       428.530377,
+       410.184,
+       403.41179
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average legal cost",
+    "x_label": "Law firm name",
+    "value_format": "decimal"
+   },
+   "title": "Average Legal Cost by Law Firm",
+   "insight": "The highest average legal cost is for Αντωνίου Νομικές Υπηρεσίες at 554.98 EUR, while the lowest is for Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία at 403.41 EUR. This indicates a significant cost variation among the law firms.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of closed legal processes whose Completed Date is after their Deadline Date per Law Firm Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_law_firm.firm_name AS law_firm_name, COUNT(*) * 1.0 / SUM(CASE WHEN fact_process.completed_date_key > fact_process.deadline_date_key THEN 1 ELSE 0 END) AS share FROM fact_process JOIN dim_law_firm ON fact_process.law_firm_key = dim_law_firm.law_firm_key WHERE fact_process.process_status = 'Closed' GROUP BY dim_law_firm.firm_name",
+   "columns": [
+    "law_firm_name",
+    "share"
+   ],
+   "rows": [
+    [
+     "Κωνσταντίνου Legal",
+     5.01818
+    ],
+    [
+     "Μακρή Δικηγορικό Γραφείο",
+     3.80357
+    ],
+    [
+     "Βασιλείου Δικηγορική Εταιρεία",
+     4.67568
+    ],
+    [
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     4.60494
+    ],
+    [
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     4.50746
+    ],
+    [
+     "Δημητρίου & Συνεργάτες",
+     5.41176
+    ],
+    [
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     4.39394
+    ],
+    [
+     "Αντωνίου Νομικές Υπηρεσίες",
+     4.84375
+    ]
+   ],
+   "row_count": 8,
+   "spec": {
+    "categories": [
+     "Δημητρίου & Συνεργάτες",
+     "Κωνσταντίνου Legal",
+     "Αντωνίου Νομικές Υπηρεσίες",
+     "Βασιλείου Δικηγορική Εταιρεία",
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     "Μακρή Δικηγορικό Γραφείο"
+    ],
+    "series": [
+     {
+      "name": "Share",
+      "values": [
+       5.41176,
+       5.01818,
+       4.84375,
+       4.67568,
+       4.60494,
+       4.50746,
+       4.39394,
+       3.80357
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Share",
+    "x_label": "Law firm name",
+    "value_format": "percent"
+   },
+   "title": "Overdue Legal Processes by Law Firm",
+   "insight": "Δημητρίου & Συνεργάτες has the highest share of overdue legal processes at 5.41%, while Μακρή Δικηγορικό Γραφείο has the lowest at 3.8%. This indicates a significant variation in timely completion across firms.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average duration from Initiated Date to Completed Date per Law Firm Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_law_firm.firm_name AS law_firm_name, AVG(DATEDIFF(completed_date_key, initiated_date_key)) AS average_duration, COUNT(*) AS n_rows FROM fact_process JOIN dim_law_firm ON fact_process.law_firm_key = dim_law_firm.law_firm_key WHERE fact_process.process_status = 'Closed' GROUP BY dim_law_firm.firm_name",
+   "columns": [
+    "law_firm_name",
+    "average_duration",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Κωνσταντίνου Legal",
+     32.6051,
+     276
+    ],
+    [
+     "Μακρή Δικηγορικό Γραφείο",
+     35.9108,
+     213
+    ],
+    [
+     "Βασιλείου Δικηγορική Εταιρεία",
+     35.4798,
+     173
+    ],
+    [
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία",
+     31.8928,
+     373
+    ],
+    [
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     34.2318,
+     302
+    ],
+    [
+     "Δημητρίου & Συνεργάτες",
+     33.6359,
+     184
+    ],
+    [
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     36.0517,
+     290
+    ],
+    [
+     "Αντωνίου Νομικές Υπηρεσίες",
+     34.5742,
+     155
+    ]
+   ],
+   "row_count": 8,
+   "spec": {
+    "categories": [
+     "Ιωάννου & Αλεξίου Δικηγόροι",
+     "Μακρή Δικηγορικό Γραφείο",
+     "Βασιλείου Δικηγορική Εταιρεία",
+     "Αντωνίου Νομικές Υπηρεσίες",
+     "Γεωργίου - Νικολάου Δικηγορική Εταιρεία",
+     "Δημητρίου & Συνεργάτες",
+     "Κωνσταντίνου Legal",
+     "Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία"
+    ],
+    "series": [
+     {
+      "name": "Average duration",
+      "values": [
+       36.0517,
+       35.9108,
+       35.4798,
+       34.5742,
+       34.2318,
+       33.6359,
+       32.6051,
+       31.8928
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average duration",
+    "x_label": "Law firm name",
+    "value_format": "decimal"
+   },
+   "title": "Average Duration by Law Firm",
+   "insight": "The average duration for completing legal processes varies among law firms, with Ιωάννου & Αλεξίου Δικηγόροι having the longest average duration at 36.05 days, while Παπαδόπουλος & Συνεργάτες Δικηγορική Εταιρεία has the shortest at 31.89 days.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

@@ -1,0 +1,266 @@
+{
+ "tables": [
+  {
+   "table_name": "customers",
+   "inferred_business_entity": "Customers",
+   "table_description": "Table customers of the debit_card_specializing database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "CustomerID",
+     "inferred_business_name": "Customerid",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "identification of the customer",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Segment",
+     "inferred_business_name": "client segment",
+     "data_type": "TEXT",
+     "sample_values": [
+      "SME",
+      "LAM",
+      "KAM"
+     ],
+     "business_description": "client segment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Currency",
+     "inferred_business_name": "Currency",
+     "data_type": "TEXT",
+     "sample_values": [
+      "EUR",
+      "CZK"
+     ],
+     "business_description": "Currency",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "gasstations",
+   "inferred_business_entity": "Gasstations",
+   "table_description": "Table gasstations of the debit_card_specializing database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "GasStationID",
+     "inferred_business_name": "Gas Station ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Gas Station ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ChainID",
+     "inferred_business_name": "Chain ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Chain ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Country",
+     "inferred_business_name": "Country",
+     "data_type": "TEXT",
+     "sample_values": [
+      "CZE",
+      "SVK"
+     ],
+     "business_description": "Country",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Segment",
+     "inferred_business_name": "chain segment",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Value for money",
+      "Premium",
+      "Other"
+     ],
+     "business_description": "chain segment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "products",
+   "inferred_business_entity": "Products",
+   "table_description": "Table products of the debit_card_specializing database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "ProductID",
+     "inferred_business_name": "Product ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Product ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Description",
+     "inferred_business_name": "Description",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Rucní zadání",
+      "Nafta",
+      "Special"
+     ],
+     "business_description": "Description",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "transactions_1k",
+   "inferred_business_entity": "Transactions 1K",
+   "table_description": "Table transactions_1k of the debit_card_specializing database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "TransactionID",
+     "inferred_business_name": "Transaction ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Transaction ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Date",
+     "inferred_business_name": "Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "Date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Time",
+     "inferred_business_name": "Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "09:41:00",
+      "10:03:00",
+      "13:53:00"
+     ],
+     "business_description": "Time",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CustomerID",
+     "inferred_business_name": "Customer ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Customer ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CardID",
+     "inferred_business_name": "Card ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Card ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GasStationID",
+     "inferred_business_name": "Gas Station ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Gas Station ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ProductID",
+     "inferred_business_name": "Product ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Product ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Amount",
+     "inferred_business_name": "Amount",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Amount",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Price",
+     "inferred_business_name": "Price",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Price Values: commonsense evidence: total price = Amount x Price",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "yearmonth",
+   "inferred_business_entity": "Yearmonth",
+   "table_description": "Table yearmonth of the debit_card_specializing database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "CustomerID",
+     "inferred_business_name": "Customer ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Customer ID",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Date",
+     "inferred_business_name": "Date",
+     "data_type": "VARCHAR(255)",
+     "sample_values": [
+      "201112",
+      "201201",
+      "201202"
+     ],
+     "business_description": "Date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Consumption",
+     "inferred_business_name": "Consumption",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "consumption",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The debit_card_specializing database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "yearmonth",
+   "source_column": "CustomerID",
+   "target_table": "customers",
+   "target_column": "CustomerID",
+   "relationship_label": "Yearmonth references Customers",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

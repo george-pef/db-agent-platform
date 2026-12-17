@@ -1,0 +1,1227 @@
+{
+ "tables": [
+  {
+   "table_name": "circuits",
+   "inferred_business_entity": "Circuits",
+   "table_description": "Table circuits of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "circuitId",
+     "inferred_business_name": "circuit Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique identification number of the circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "circuitRef",
+     "inferred_business_name": "circuit reference name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "sepang",
+      "bahrain",
+      "catalunya"
+     ],
+     "business_description": "circuit reference name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Sepang International Circuit",
+      "Bahrain International Circuit",
+      "Circuit de Barcelona-Catalunya"
+     ],
+     "business_description": "full name of circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "location",
+     "inferred_business_name": "Location",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Kuala Lumpur",
+      "Sakhir",
+      "Montmeló"
+     ],
+     "business_description": "location of circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "country",
+     "inferred_business_name": "Country",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Malaysia",
+      "Bahrain",
+      "Spain"
+     ],
+     "business_description": "country of circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "lat",
+     "inferred_business_name": "latitude",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "latitude of location of circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "lng",
+     "inferred_business_name": "longitude",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "longitude of location of circuit Values: commonsense evidence: Location coordinates: (lat, lng)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "alt",
+     "inferred_business_name": "Alt",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Values: not useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "url",
+     "inferred_business_name": "Url",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "http://en.wikipedia.org/wiki/A1-Ring",
+      "http://en.wikipedia.org/wiki/AVUS",
+      "http://en.wikipedia.org/wiki/Adelaide_Street_Circuit"
+     ],
+     "business_description": "url",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "constructors",
+   "inferred_business_entity": "Constructors",
+   "table_description": "Table constructors of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "constructorId",
+     "inferred_business_name": "constructor Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying constructors",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "constructorRef",
+     "inferred_business_name": "Constructor Reference name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "mclaren",
+      "bmw_sauber",
+      "williams"
+     ],
+     "business_description": "Constructor Reference name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "AFM",
+      "AGS",
+      "ATS"
+     ],
+     "business_description": "full name of the constructor",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "nationality",
+     "inferred_business_name": "Nationality",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "British",
+      "German",
+      "French"
+     ],
+     "business_description": "nationality of the constructor",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "url",
+     "inferred_business_name": "Url",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "http://en.wikipedia.org/wiki/McLaren",
+      "http://en.wikipedia.org/wiki/BMW_Sauber",
+      "http://en.wikipedia.org/wiki/Williams_Grand_Prix_Engineering"
+     ],
+     "business_description": "the introduction website of the constructor Values: commonsense evidence: How to find out the detailed introduction of the constructor: through its url",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "drivers",
+   "inferred_business_entity": "Drivers",
+   "table_description": "Table drivers of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "driver ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying each driver",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverRef",
+     "inferred_business_name": "driver reference name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "hamilton",
+      "heidfeld",
+      "rosberg"
+     ],
+     "business_description": "driver reference name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "number",
+     "inferred_business_name": "Number",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "code",
+     "inferred_business_name": "Code",
+     "data_type": "TEXT",
+     "sample_values": [
+      "HAM",
+      "HEI",
+      "ROS"
+     ],
+     "business_description": "abbreviated code for drivers Values: if \"null\" or empty, it means it doesn't have code",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "forename",
+     "inferred_business_name": "Forename",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Lewis",
+      "Nick",
+      "Nico"
+     ],
+     "business_description": "forename",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "surname",
+     "inferred_business_name": "Surname",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Hamilton",
+      "Heidfeld",
+      "Rosberg"
+     ],
+     "business_description": "surname",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "dob",
+     "inferred_business_name": "date of birth",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "date of birth",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "nationality",
+     "inferred_business_name": "Nationality",
+     "data_type": "TEXT",
+     "sample_values": [
+      "British",
+      "German",
+      "Spanish"
+     ],
+     "business_description": "nationality of drivers",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "url",
+     "inferred_business_name": "Url",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "",
+      "http://en.wikipedia.org/wiki/%C3%89lie_Bayol",
+      "http://en.wikipedia.org/wiki/%C3%89ric_Bernard"
+     ],
+     "business_description": "the introduction website of the drivers",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "seasons",
+   "inferred_business_entity": "Seasons",
+   "table_description": "Table seasons of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "year",
+     "inferred_business_name": "race ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying the race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "url",
+     "inferred_business_name": "Url",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "http://en.wikipedia.org/wiki/1950_Formula_One_season",
+      "http://en.wikipedia.org/wiki/1951_Formula_One_season",
+      "http://en.wikipedia.org/wiki/1952_Formula_One_season"
+     ],
+     "business_description": "website link of season race introduction",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "races",
+   "inferred_business_entity": "Races",
+   "table_description": "Table races of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying the race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "year",
+     "inferred_business_name": "Year",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "year",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "round",
+     "inferred_business_name": "Round",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "round",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "circuitId",
+     "inferred_business_name": "Circuit Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "circuit Id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Malaysian Grand Prix",
+      "Chinese Grand Prix",
+      "Bahrain Grand Prix"
+     ],
+     "business_description": "name of the race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "duration time",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "time",
+     "inferred_business_name": "Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "09:00:00",
+      "07:00:00",
+      "12:00:00"
+     ],
+     "business_description": "time of the location",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "url",
+     "inferred_business_name": "Url",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "http://en.wikipedia.org/wiki/1950_Belgian_Grand_Prix",
+      "http://en.wikipedia.org/wiki/1950_British_Grand_Prix",
+      "http://en.wikipedia.org/wiki/1950_French_Grand_Prix"
+     ],
+     "business_description": "introduction of races",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "constructorResults",
+   "inferred_business_entity": "Constructorresults",
+   "table_description": "Table constructorResults of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "constructorResultsId",
+     "inferred_business_name": "constructor Results Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "constructor Results Id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "race id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "constructorId",
+     "inferred_business_name": "constructor Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "constructor id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "points",
+     "inferred_business_name": "Points",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "points",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "status",
+     "inferred_business_name": "Status",
+     "data_type": "TEXT",
+     "sample_values": [
+      "D"
+     ],
+     "business_description": "status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "constructorStandings",
+   "inferred_business_entity": "Constructorstandings",
+   "table_description": "Table constructorStandings of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "constructorStandingsId",
+     "inferred_business_name": "constructor Standings Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "unique identification of the constructor standing records",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number identifying which races",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "constructorId",
+     "inferred_business_name": "constructor id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number identifying which id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "points",
+     "inferred_business_name": "Points",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "how many points acquired in each race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "position",
+     "inferred_business_name": "Position",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "position or track of circuits",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "positionText",
+     "inferred_business_name": "position text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1",
+      "3",
+      "2"
+     ],
+     "business_description": "Values: same with position, not quite useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "wins",
+     "inferred_business_name": "Wins",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "wins",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "driverStandings",
+   "inferred_business_entity": "Driverstandings",
+   "table_description": "Table driverStandings of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "driverStandingsId",
+     "inferred_business_name": "driver Standings Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying driver standing records",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "constructor Reference name",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number identifying which races",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "Driverid",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "id number identifying which drivers",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "points",
+     "inferred_business_name": "Points",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "how many points acquired in each race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "position",
+     "inferred_business_name": "Position",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "position or track of circuits",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "positionText",
+     "inferred_business_name": "position text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1",
+      "2",
+      "3"
+     ],
+     "business_description": "Values: same with position, not quite useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "wins",
+     "inferred_business_name": "Wins",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "wins",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "lapTimes",
+   "inferred_business_entity": "Laptimes",
+   "table_description": "Table lapTimes of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "driver ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying each driver",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "lap",
+     "inferred_business_name": "Lap",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "lap number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "position",
+     "inferred_business_name": "Position",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "position or track of circuits",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "time",
+     "inferred_business_name": "Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:52.965",
+      "1:41.865",
+      "1:40.869"
+     ],
+     "business_description": "lap time Values: in minutes / seconds / ...",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "milliseconds",
+     "inferred_business_name": "Milliseconds",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "milliseconds",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "pitStops",
+   "inferred_business_entity": "Pitstops",
+   "table_description": "Table pitStops of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "driver ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying each driver",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "stop",
+     "inferred_business_name": "Stop",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "stop number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "lap",
+     "inferred_business_name": "Lap",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "lap number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "time",
+     "inferred_business_name": "Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "16:24:40",
+      "16:45:48",
+      "17:08:28"
+     ],
+     "business_description": "time Values: exact time",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "duration",
+     "inferred_business_name": "Duration",
+     "data_type": "TEXT",
+     "sample_values": [
+      "22.552",
+      "22.611",
+      "25.382"
+     ],
+     "business_description": "duration time Values: seconds/",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "milliseconds",
+     "inferred_business_name": "Milliseconds",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "milliseconds",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "qualifying",
+   "inferred_business_entity": "Qualifying",
+   "table_description": "Table qualifying of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "qualifyId",
+     "inferred_business_name": "qualify Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying qualifying Values: How does F1 Sprint qualifying work? Sprint qualifying is essentially a short-form Grand Prix – a race that is one-third the number of laps of the main event on Sunday. However, the drivers are battling for positions on the grid for the start of Sunday's race.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying each race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "driver Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying each driver",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "constructorId",
+     "inferred_business_name": "constructor id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "constructor Id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "number",
+     "inferred_business_name": "Number",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "position",
+     "inferred_business_name": "Position",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "position or track of circuit",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "q1",
+     "inferred_business_name": "qualifying 1",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:35.347",
+      "1:35.645",
+      "1:35.227"
+     ],
+     "business_description": "time in qualifying 1 Values: in minutes / seconds / ... commonsense evidence: Q1 lap times determine pole position and the order of the front 10 positions on the grid. The slowest driver in Q1 starts 10th, the next starts ninth and so on. All 20 F1 drivers participate in the first period, called Q1, with each trying to set the fastest time possible. Those in the top 15 move on to the next period of qualifying, called Q2. The five slowest drivers are eliminated and will start the race in the last five positions on the grid.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "q2",
+     "inferred_business_name": "qualifying 2",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:34.412",
+      "1:34.188",
+      "1:34.759"
+     ],
+     "business_description": "time in qualifying 2 Values: in minutes / seconds / ... commonsense evidence: only top 15 in the q1 has the record of q2 Q2 is slightly shorter but follows the same format. Drivers try to put down their best times to move on to Q1 as one of the 10 fastest cars. The five outside of the top 10 are eliminated and start the race from 11th to 15th based on their best lap time.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "q3",
+     "inferred_business_name": "qualifying 3",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:35.748",
+      "1:36.230",
+      "1:36.613"
+     ],
+     "business_description": "time in qualifying 3 Values: in minutes / seconds / ... commonsense evidence: only top 10 in the q2 has the record of q3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "status",
+   "inferred_business_entity": "Status",
+   "table_description": "Table status of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "statusId",
+     "inferred_business_name": "status ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "status",
+     "inferred_business_name": "Status",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Finished",
+      "Disqualified",
+      "Accident"
+     ],
+     "business_description": "full name of status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "results",
+   "inferred_business_entity": "Results",
+   "table_description": "Table results of the formula_1 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "resultId",
+     "inferred_business_name": "Result ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identification number identifying race result",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "raceId",
+     "inferred_business_name": "race ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying the race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "driverId",
+     "inferred_business_name": "driver ID",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying the driver",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "constructorId",
+     "inferred_business_name": "constructor Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the identification number identifying which constructors",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "number",
+     "inferred_business_name": "Number",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "grid",
+     "inferred_business_name": "Grid",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the number identifying the area where cars are set into a grid formation in order to start the race.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "position",
+     "inferred_business_name": "Position",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The finishing position or track of circuits",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "positionText",
+     "inferred_business_name": "position text",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "1",
+      "2",
+      "3"
+     ],
+     "business_description": "Values: not quite useful",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "positionOrder",
+     "inferred_business_name": "position order",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the finishing order of positions",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "points",
+     "inferred_business_name": "Points",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "points",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "laps",
+     "inferred_business_name": "Laps",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "lap number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "time",
+     "inferred_business_name": "Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:31:18.555",
+      "+19.570",
+      "+38.450"
+     ],
+     "business_description": "finish time Values: commonsense evidence: 1. if the value exists, it means the driver finished the race. 2. Only the time of the champion shows in the format of \"minutes: seconds.millionsecond\", the time of the other drivers shows as \"seconds.millionsecond\" , which means their actual time is the time of the champion adding the value in this cell.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "milliseconds",
+     "inferred_business_name": "Milliseconds",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the actual finishing time of drivers in milliseconds Values: the actual finishing time of drivers",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "fastestLap",
+     "inferred_business_name": "fastest lap",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "fastest lap number",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "rank",
+     "inferred_business_name": "Rank",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "starting rank positioned by fastest lap speed",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "fastestLapTime",
+     "inferred_business_name": "fastest Lap Time",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1:35.405",
+      "1:35.921",
+      "1:35.922"
+     ],
+     "business_description": "fastest Lap Time Values: faster (smaller in the value) \"fastestLapTime\" leads to higher rank (smaller is higher rank)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "fastestLapSpeed",
+     "inferred_business_name": "fastest Lap Speed",
+     "data_type": "TEXT",
+     "sample_values": [
+      "209.158",
+      "208.033",
+      "208.031"
+     ],
+     "business_description": "fastest Lap Speed Values: (km / h)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "statusId",
+     "inferred_business_name": "status Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "status ID Values: its category description appear in the table status",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The formula_1 database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "constructorResults",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Constructorresults references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "constructorResults",
+   "source_column": "constructorId",
+   "target_table": "constructors",
+   "target_column": "constructorId",
+   "relationship_label": "Constructorresults references Constructors",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "constructorStandings",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Constructorstandings references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "constructorStandings",
+   "source_column": "constructorId",
+   "target_table": "constructors",
+   "target_column": "constructorId",
+   "relationship_label": "Constructorstandings references Constructors",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "driverStandings",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Driverstandings references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "driverStandings",
+   "source_column": "driverId",
+   "target_table": "drivers",
+   "target_column": "driverId",
+   "relationship_label": "Driverstandings references Drivers",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "lapTimes",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Laptimes references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "lapTimes",
+   "source_column": "driverId",
+   "target_table": "drivers",
+   "target_column": "driverId",
+   "relationship_label": "Laptimes references Drivers",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "pitStops",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Pitstops references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "pitStops",
+   "source_column": "driverId",
+   "target_table": "drivers",
+   "target_column": "driverId",
+   "relationship_label": "Pitstops references Drivers",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "qualifying",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Qualifying references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "qualifying",
+   "source_column": "driverId",
+   "target_table": "drivers",
+   "target_column": "driverId",
+   "relationship_label": "Qualifying references Drivers",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "qualifying",
+   "source_column": "constructorId",
+   "target_table": "constructors",
+   "target_column": "constructorId",
+   "relationship_label": "Qualifying references Constructors",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "races",
+   "source_column": "year",
+   "target_table": "seasons",
+   "target_column": "year",
+   "relationship_label": "Races references Seasons",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "races",
+   "source_column": "circuitId",
+   "target_table": "circuits",
+   "target_column": "circuitId",
+   "relationship_label": "Races references Circuits",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "results",
+   "source_column": "raceId",
+   "target_table": "races",
+   "target_column": "raceId",
+   "relationship_label": "Results references Races",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "results",
+   "source_column": "driverId",
+   "target_table": "drivers",
+   "target_column": "driverId",
+   "relationship_label": "Results references Drivers",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "results",
+   "source_column": "constructorId",
+   "target_table": "constructors",
+   "target_column": "constructorId",
+   "relationship_label": "Results references Constructors",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "results",
+   "source_column": "statusId",
+   "target_table": "status",
+   "target_column": "statusId",
+   "relationship_label": "Results references Status",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

@@ -1,0 +1,481 @@
+{
+ "tables": [
+  {
+   "table_name": "alignment",
+   "inferred_business_entity": "Alignment",
+   "table_description": "Table alignment of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the alignment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "alignment",
+     "inferred_business_name": "Alignment",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Good",
+      "Bad",
+      "Neutral"
+     ],
+     "business_description": "the alignment of the superhero Values: commonsense evidence: Alignment refers to a character's moral and ethical stance and can be used to describe the overall attitude or behavior of a superhero. Some common alignments for superheroes include: Good: These superheroes are typically kind, selfless, and dedicated to protecting others and upholding justice. Examples of good alignments include Superman, Wonder Woman, and Spider-Man. Neutral: These superheroes may not always prioritize the greater good, but they are not necessarily evil either. They may act in their own self-interest or make decisions based on their own moral code. Examples of neutral alignments include the Hulk and Deadpool.  Bad: These superheroes are typically selfish, manipulative, and willing to harm others in pursuit of their own goals. Examples of evil alignments include Lex Luthor and the Joker.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "attribute",
+   "inferred_business_entity": "Attribute",
+   "table_description": "Table attribute of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the attribute",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "attribute_name",
+     "inferred_business_name": "attribute name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Intelligence",
+      "Strength",
+      "Speed"
+     ],
+     "business_description": "the attribute Values: commonsense evidence: A superhero's attribute is a characteristic or quality that defines who they are and what they are capable of. This could be a physical trait, such as superhuman strength or the ability to fly, or a personal trait, such as extraordinary intelligence or exceptional bravery.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "colour",
+   "inferred_business_entity": "Colour",
+   "table_description": "Table colour of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the color",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "colour",
+     "inferred_business_name": "Colour",
+     "data_type": "TEXT",
+     "sample_values": [
+      "No Colour",
+      "Amber",
+      "Auburn"
+     ],
+     "business_description": "the color of the superhero's skin/eye/hair/etc",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "gender",
+   "inferred_business_entity": "Gender",
+   "table_description": "Table gender of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the gender",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gender",
+     "inferred_business_name": "Gender",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Male",
+      "Female",
+      "N/A"
+     ],
+     "business_description": "the gender of the superhero",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "publisher",
+   "inferred_business_entity": "Publisher",
+   "table_description": "Table publisher of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the publisher",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "publisher_name",
+     "inferred_business_name": "Publisher Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "",
+      "ABC Studios",
+      "Dark Horse Comics"
+     ],
+     "business_description": "the name of the publisher",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "race",
+   "inferred_business_entity": "Race",
+   "table_description": "Table race of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "race",
+     "inferred_business_name": "Race",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "Alien",
+      "Alpha"
+     ],
+     "business_description": "the race of the superhero Values: commonsense evidence: In the context of superheroes, a superhero's race would refer to the particular group of people that the superhero belongs to base on these physical characteristics",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "superhero",
+   "inferred_business_entity": "Superhero",
+   "table_description": "Table superhero of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the superhero",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "superhero_name",
+     "inferred_business_name": "superhero name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "3-D Man",
+      "A-Bomb",
+      "Abe Sapien"
+     ],
+     "business_description": "the name of the superhero",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "full_name",
+     "inferred_business_name": "full name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Charles Chandler",
+      "Richard Milhouse Jones",
+      "Abraham Sapien"
+     ],
+     "business_description": "the full name of the superhero Values: commonsense evidence: The full name of a person typically consists of their given name, also known as their first name or personal name, and their surname, also known as their last name or family name. For example, if someone's given name is \"John\" and their surname is \"Smith,\" their full name would be \"John Smith.\"",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gender_id",
+     "inferred_business_name": "gender id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's gender",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "eye_colour_id",
+     "inferred_business_name": "eye colour id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's eye color",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "hair_colour_id",
+     "inferred_business_name": "hair colour id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's hair color",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "skin_colour_id",
+     "inferred_business_name": "skin colour id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's skin color",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "race_id",
+     "inferred_business_name": "race id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's race",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "publisher_id",
+     "inferred_business_name": "publisher id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the publisher",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "alignment_id",
+     "inferred_business_name": "alignment id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the superhero's alignment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "height_cm",
+     "inferred_business_name": "height cm",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the height of the superhero Values: commonsense evidence: The unit of height is centimeter. If the height_cm is NULL or 0, it means the height of the superhero is missing.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "weight_kg",
+     "inferred_business_name": "weight kg",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the weight of the superhero Values: commonsense evidence: The unit of weight is kilogram. If the weight_kg is NULL or 0, it means the weight of the superhero is missing.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "hero_attribute",
+   "inferred_business_entity": "Hero Attribute",
+   "table_description": "Table hero_attribute of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "hero_id",
+     "inferred_business_name": "hero id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the hero\nMaps to superhero(id)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "attribute_id",
+     "inferred_business_name": "attribute id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the attribute\nMaps to attribute(id)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "attribute_value",
+     "inferred_business_name": "attribute value",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the attribute value Values: commonsense evidence: If a superhero has a higher attribute value on a particular attribute, it means that they are more skilled or powerful in that area compared to other superheroes. For example, if a superhero has a higher attribute value for strength, they may be able to lift heavier objects or deliver more powerful punches than other superheroes.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "superpower",
+   "inferred_business_entity": "Superpower",
+   "table_description": "Table superpower of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique identifier of the superpower",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "power_name",
+     "inferred_business_name": "power name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Agility",
+      "Accelerated Healing",
+      "Lantern Power Ring"
+     ],
+     "business_description": "the superpower name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "hero_power",
+   "inferred_business_entity": "Hero Power",
+   "table_description": "Table hero_power of the superhero database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "hero_id",
+     "inferred_business_name": "hero id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the hero\nMaps to superhero(id)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "power_id",
+     "inferred_business_name": "power id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the power\nMaps to superpower(id) Values: commonsense evidence: In general, a superhero's attributes provide the foundation for their abilities and help to define who they are, while their powers are the specific abilities that they use to fight crime and protect others.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The superhero database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "hero_attribute",
+   "source_column": "attribute_id",
+   "target_table": "attribute",
+   "target_column": "id",
+   "relationship_label": "Hero Attribute references Attribute",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "hero_attribute",
+   "source_column": "hero_id",
+   "target_table": "superhero",
+   "target_column": "id",
+   "relationship_label": "Hero Attribute references Superhero",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "hero_power",
+   "source_column": "hero_id",
+   "target_table": "superhero",
+   "target_column": "id",
+   "relationship_label": "Hero Power references Superhero",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "hero_power",
+   "source_column": "power_id",
+   "target_table": "superpower",
+   "target_column": "id",
+   "relationship_label": "Hero Power references Superpower",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "alignment_id",
+   "target_table": "alignment",
+   "target_column": "id",
+   "relationship_label": "Superhero references Alignment",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "eye_colour_id",
+   "target_table": "colour",
+   "target_column": "id",
+   "relationship_label": "Superhero references Colour",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "gender_id",
+   "target_table": "gender",
+   "target_column": "id",
+   "relationship_label": "Superhero references Gender",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "hair_colour_id",
+   "target_table": "colour",
+   "target_column": "id",
+   "relationship_label": "Superhero references Colour",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "publisher_id",
+   "target_table": "publisher",
+   "target_column": "id",
+   "relationship_label": "Superhero references Publisher",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "race_id",
+   "target_table": "race",
+   "target_column": "id",
+   "relationship_label": "Superhero references Race",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "superhero",
+   "source_column": "skin_colour_id",
+   "target_table": "colour",
+   "target_column": "id",
+   "relationship_label": "Superhero references Colour",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "rule": "FISCAL",
+    "table": "dim_date",
+    "columns": [
+      "fiscal_quarter",
+      "fiscal_year"
+    ],
+    "question": "When does the fiscal year start, and should 'year' in a question mean the calendar or the fiscal year?"
+  },
+  {
+    "rule": "DATES",
+    "table": "fact_transaction",
+    "columns": [
+      "date_key",
+      "transaction_timestamp"
+    ],
+    "question": "Transaction Fact has several dates (Date Key, Transaction Timestamp). Which one should reports use by default?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_transaction",
+    "columns": [
+      "balance_after"
+    ],
+    "question": "Is 'Balance After Transaction' (fact_transaction.balance_after) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "fact_transaction",
+    "columns": [
+      "amount",
+      "amount_base_currency",
+      "balance_after",
+      "fee_amount"
+    ],
+    "question": "Are the amounts of Transaction Fact (Transaction Amount, Amount in Base Currency, Balance After Transaction, Fee Amount) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "average_balance"
+    ],
+    "question": "Is 'Average Balance' (fact_account_balance.average_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "closing_balance"
+    ],
+    "question": "Is 'Closing Balance' (fact_account_balance.closing_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "closing_balance_base"
+    ],
+    "question": "Is 'Closing Balance in Base Currency' (fact_account_balance.closing_balance_base) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "max_balance"
+    ],
+    "question": "Is 'Maximum Balance' (fact_account_balance.max_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "min_balance"
+    ],
+    "question": "Is 'Minimum Balance' (fact_account_balance.min_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_account_balance",
+    "columns": [
+      "opening_balance"
+    ],
+    "question": "Is 'Opening Balance' (fact_account_balance.opening_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "fact_account_balance",
+    "columns": [
+      "average_balance",
+      "closing_balance",
+      "closing_balance_base",
+      "max_balance",
+      "min_balance",
+      "opening_balance"
+    ],
+    "question": "Are the amounts of Account Balance Fact (Average Balance, Closing Balance, Closing Balance in Base Currency, Maximum Balance) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "DATES",
+    "table": "fact_customer_interaction",
+    "columns": [
+      "date_key",
+      "interaction_timestamp"
+    ],
+    "question": "Customer Interaction Fact has several dates (Date Key, Interaction Timestamp). Which one should reports use by default?"
+  },
+  {
+    "rule": "CONFLICT",
+    "table": "fact_customer_interaction",
+    "columns": [
+      "is_resolved",
+      "interaction_outcome"
+    ],
+    "question": "'Is Resolved' and 'Interaction Outcome' disagree in 66% of the rows of fact_customer_interaction (e.g. is_resolved = 1 while interaction_outcome = 'Pending'). Which one is authoritative for reporting?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "fact_loan_payment",
+    "columns": [
+      "outstanding_balance"
+    ],
+    "question": "Is 'Outstanding Balance' (fact_loan_payment.outstanding_balance) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "fact_loan_payment",
+    "columns": [
+      "interest_amount",
+      "outstanding_balance",
+      "payment_amount",
+      "principal_amount"
+    ],
+    "question": "Are the amounts of Loan Payment (Interest Amount, Outstanding Balance, Payment Amount, Principal Amount) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_customer",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Active Status' in Customer, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_channel",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Channel, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_branch",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Branch, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_product",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Product, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_employee",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Employee, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_campaign",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Campaign, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_account_status",
+    "columns": [
+      "is_active_status"
+    ],
+    "question": "What exactly counts as 'Is Active Status' in Account Status, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "fact_customer_account_relationship",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Customer Account Relationship, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_legal_action",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Legal Action Type, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "dim_law_firm",
+    "columns": [
+      "is_active"
+    ],
+    "question": "What exactly counts as 'Is Active' in Law Firm, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "DATES",
+    "table": "fact_process",
+    "columns": [
+      "completed_date_key",
+      "deadline_date_key",
+      "initiated_date_key"
+    ],
+    "question": "Legal Process has several dates (Completed Date, Deadline Date, Initiated Date). Which one should reports use by default?"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "rule": "CURRENCY",
+    "table": "dim_account_2",
+    "columns": [
+      "column_12",
+      "column_13",
+      "column_14"
+    ],
+    "question": "Are the amounts of Account (Minimum Balance, Maximum Balance, Current Balance) in the currency of each record or converted to a base currency? Which one should totals use?"
+  }
+]

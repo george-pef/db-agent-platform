@@ -1,0 +1,52 @@
+# ---- secrets: never commit (copy .env.example to .env and fill it in)
+.env
+.env.*
+!.env.example
+
+# ---- runtime state, caches, Python artefacts
+*.db
+*.db-shm
+*.db-wal
+qa_cache/
+qa_feedback/
+__pycache__/
+*.pyc
+.DS_Store
+~$*
+
+# ---- third-party data (BIRD is CC BY-SA and ~2.4 GB; see benchmarks/README_BIRD.md to download it)
+benchmarks/bird_download/
+
+# ---- internal working notes
+CLAUDE.md
+
+# ---- data that must stay private
+# mapping of Company 1-5 back to the real brands, and the documentation written before the anonymisation
+evaluation/social_db_brand_mapping.json
+generated_docs/archive/social_db_documentation_brands_*
+# real YouTube comments (third-party text) and the files that contain them
+evaluation/absa_real/
+evaluation/ABSA_YouTube_*.xlsx
+
+# ---- report drafts, templates and rendered documents (the source of the platform is the code, not these)
+docs/report2/
+docs/*.doc
+docs/*.docx
+docs/*.pdf
+archive/report_final_*/
+
+# ---- kept local for the public version: real brand names of the synthetic social_db data
+evaluation/anonymize_social_db.py
+evaluation/absa_youtube_brands.json
+evaluation/p4_runs/baseline_20261022_2254.json
+evaluation/p4_runs/baseline_b_20261024_1116.json
+evaluation/p4_runs/after_doc_20261024_1123.json
+evaluation/p4_runs/after_fantrap_20261024_1217.json
+evaluation/p4_runs/v2_20261024_1235.json
+evaluation/p4_runs/v2_smoke_20261024_1230.json
+evaluation/p4_runs/v2b_20261024_1243.json
+evaluation/qa_results_SOCIAL_run1_20261022_2217.xlsx
+docs/evaluation.xlsx
+archive/absa_youtube_set1_20261130.py
+archive/absa_youtube_pre_public_*.py
+archive/pre_public_*/

@@ -1,0 +1,205 @@
+from dataclasses import dataclass, field
+from typing import List, Optional
+from pydantic import BaseModel, Field
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+
+from qa.agents.sql_generator import SQLCandidate
+from qa.agents.schema_linker import LinkedSchema
+from qa.agents.sql_executor import execute_sql, ExecutionResult
+from qa.agents.sql_lint import lint_sql
+
+# Max fix attempts per candidate before giving up on it. TTL, same idea as
+# the verifier loop in project 1.
+MAX_FIX_ATTEMPTS = 2
+
+EMPTY_RESULT_FEEDBACK = (
+    "The query executed successfully but returned NO ROWS. Check, in this order: "
+    "(1) every literal in WHERE exists EXACTLY in the CATEGORICAL VALUES list "
+    "(same spelling and language, e.g. 'Κρήτη' not 'Crete', codes like 'WD'); "
+    "(2) date filters compare values of the column's own type (integer date keys "
+    "like 20260101 vs 'YYYY-MM-DD' strings) — prefer the date dimension's year/quarter/month; "
+    "(3) you did not add a filter the question did not ask for; "
+    "(4) the joins follow the listed join paths. Keep the meaning of the question unchanged."
+)
+
+
+def _schema_metadata(linked: LinkedSchema):
+    """
+    All documented columns + relationships for the linter. Prefers the full
+    documentation (index bundle); falls back to the linked columns. Imported
+    lazily because qa_workflow imports this module.
+    """
+    try:
+        from qa.graph.qa_workflow import get_index_bundle
+        doc = get_index_bundle().doc
+        return doc.columns, doc.relationships
+    except Exception:
+        return linked.relevant_columns, linked.all_relationships
+
+
+class FixedSQL(BaseModel):
+    """Structured output from the LLM query-fixer."""
+    reasoning: str = Field(description="What was wrong and how it was fixed")
+    sql: str = Field(description="The corrected SQL SELECT query, no fences, no trailing semicolon")
+
+
+@dataclass
+class RefinedCandidate:
+    """A candidate after execution + optional fixing."""
+    sql: str
+    strategy: str
+    result: ExecutionResult
+    fix_attempts: int = 0
+    fix_history: List[str] = field(default_factory=list)
+
+    @property
+    def is_executable(self) -> bool:
+        return self.result.success
+
+
+def _fix_sql(
+    question: str,
+    linked: LinkedSchema,
+    broken_sql: str,
+    error_message: str,
+) -> FixedSQL:
+    """
+    Asks an LLM to fix a failing query, given the DB's error message. This
+    is grounded correction (external, checkable signal = the execution
+    error), NOT naive self-review — the same principle as the documentation
+    verifier. CHASE-SQL shows removing this query-fixer drops accuracy.
+    """
+    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+    structured_llm = llm.with_structured_output(FixedSQL)
+
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", """You fix broken MySQL SELECT queries. You are given the original
+        question, the focused schema context (valid tables/columns/joins), the failing SQL,
+        and the exact database error message. Produce a corrected read-only SELECT query.
+
+        RULES:
+        - Fix the specific problem indicated by the error (unknown column, bad join, syntax,
+          wrong function usage, wrong data type or wrong measure, etc.).
+        - If the CATEGORICAL VALUES section lists the values of a column, use those exact values.
+        - Use ONLY tables/columns from the provided context. If the error is an unknown
+          column, find the correct column in the context.
+        - Keep it a single read-only SELECT. No semicolon, no markdown fences."""),
+        ("human", """Question: {question}
+
+Focused schema context:
+{context}
+
+Failing SQL:
+{broken_sql}
+
+Database error:
+{error}
+
+Provide the corrected SQL.""")
+    ])
+
+    chain = prompt | structured_llm
+    return chain.invoke({
+        "question": question,
+        "context": linked.to_prompt_context(),
+        "broken_sql": broken_sql,
+        "error": error_message,
+    })
+
+
+def refine_candidate(
+    question: str,
+    linked: LinkedSchema,
+    candidate: SQLCandidate,
+) -> RefinedCandidate:
+    """
+    Executes one candidate; if it fails OR returns empty results,
+    iteratively fixes it using the DB error message or empty result
+    feedback, up to MAX_FIX_ATTEMPTS.
+    """
+    current_sql = candidate.sql
+    fix_history = []
+
+    columns, relationships = _schema_metadata(linked)
+
+    for attempt in range(MAX_FIX_ATTEMPTS + 1):
+        # Deterministic semantic checks before running the query (sql_lint.py).
+        # On the last attempt the query runs as it is.
+        if attempt < MAX_FIX_ATTEMPTS:
+            issues = lint_sql(current_sql, question, columns, relationships)
+            if issues:
+                for i in issues:
+                    print(f"    [refiner] Candidate ({candidate.strategy}) lint: {i[:90]}")
+                fix_history.append("lint: " + " | ".join(issues))
+                fixed = _fix_sql(question, linked, current_sql,
+                                 "The query is valid SQL but semantically wrong:\n- " + "\n- ".join(issues))
+                current_sql = fixed.sql.strip()
+                continue
+
+        result = execute_sql(current_sql)
+
+        if result.success and not result.is_empty():
+            return RefinedCandidate(
+                sql=current_sql,
+                strategy=candidate.strategy,
+                result=result,
+                fix_attempts=attempt,
+                fix_history=fix_history,
+            )
+
+        # Empty result — ask the fixer to re-check filters
+        if result.success and result.is_empty() and attempt < MAX_FIX_ATTEMPTS:
+            print(f"    [refiner] Candidate ({candidate.strategy}) returned "
+                  f"empty result (attempt {attempt + 1}), trying alternative...")
+            fix_history.append("empty result")
+            fixed = _fix_sql(question, linked, current_sql, EMPTY_RESULT_FEEDBACK)
+            current_sql = fixed.sql.strip()
+            continue
+
+        # SQL error — try to fix
+        if not result.success and attempt < MAX_FIX_ATTEMPTS:
+            print(f"    [refiner] Candidate ({candidate.strategy}) failed "
+                  f"(attempt {attempt + 1}): {result.error[:70]}")
+            fix_history.append(result.error or "unknown error")
+            fixed = _fix_sql(question, linked, current_sql, result.error or "")
+            current_sql = fixed.sql.strip()
+            continue
+
+        # Out of attempts
+        if result.is_empty():
+            print(f"    [refiner] Candidate ({candidate.strategy}) still empty "
+                  f"after {MAX_FIX_ATTEMPTS} attempts.")
+        else:
+            print(f"    [refiner] Candidate ({candidate.strategy}) unfixable after "
+                  f"{MAX_FIX_ATTEMPTS} attempts.")
+
+        return RefinedCandidate(
+            sql=current_sql,
+            strategy=candidate.strategy,
+            result=result,
+            fix_attempts=attempt,
+            fix_history=fix_history,
+        )
+
+    return RefinedCandidate(sql=current_sql, strategy=candidate.strategy, result=result)
+
+
+def refine_all_candidates(
+    question: str,
+    linked: LinkedSchema,
+    candidates: List[SQLCandidate],
+) -> List[RefinedCandidate]:
+    """
+    Runs execution-guided refinement on every candidate. Returns all refined
+    candidates (both executable and not) — the selection stage will pick the
+    best executable one.
+    """
+    refined = []
+    for candidate in candidates:
+        refined.append(refine_candidate(question, linked, candidate))
+
+    executable = [r for r in refined if r.is_executable]
+    print(f"  [refiner] {len(executable)}/{len(refined)} candidate(s) executable "
+          f"after refinement.")
+    return refined

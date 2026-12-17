@@ -1,0 +1,338 @@
+<title>Data Intelligence Agent Ring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one ring of agents (documentation -> questions -> dashboards -> people -> back), a detail panel beside it; stacked on phones. */
+:root {
+  --bg: #f3f5f4;
+  --panel: #ffffff;
+  --ink: #15211e;
+  --muted: #5b6965;
+  --line: #d5dcd9;
+  --doc: #1f7a68;      /* Project 1 · documentation */
+  --qa: #2d5fae;       /* Project 2 · questions */
+  --dash: #b3700d;     /* Project 3 · dashboards */
+  --human: #b2365c;    /* people in the loop */
+  --social: #6c7a1d;   /* Project 4 · social data */
+  --focus: #2d5fae;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101715; --panel: #18211e; --ink: #e4ece9; --muted: #9aaba6; --line: #2c3935;
+    --doc: #4fb79f; --qa: #7aa3ec; --dash: #e3a23f; --human: #ec7a9b; --social: #b4c25a; --focus: #7aa3ec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101715; --panel: #18211e; --ink: #e4ece9; --muted: #9aaba6; --line: #2c3935;
+  --doc: #4fb79f; --qa: #7aa3ec; --dash: #e3a23f; --human: #ec7a9b; --social: #b4c25a; --focus: #7aa3ec;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--ink); }
+body {
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 68ch; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 20px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } }
+.ring-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; min-width: 0; }
+svg.ring { width: 100%; height: auto; display: block; max-width: 760px; margin: 0 auto; }
+.node { cursor: pointer; }
+.node .shape { stroke: var(--panel); stroke-width: 3; transition: transform .15s ease; transform-box: fill-box; transform-origin: center; }
+.node:hover .shape, .node.sel .shape { transform: scale(1.18); }
+.node:focus { outline: none; }
+.node:focus-visible .halo { stroke: var(--focus); stroke-width: 3; }
+.node .halo { fill: none; stroke: transparent; }
+.node.sel .halo { stroke: var(--ink); stroke-width: 2; }
+.node.dim { opacity: .28; }
+.num { font-family: var(--font-mono); font-size: 12px; font-weight: 500; fill: #fff; pointer-events: none; }
+.lbl { font-family: var(--font-body); font-size: 13px; fill: var(--ink); pointer-events: none; }
+.lbl.dim { opacity: .35; }
+.arc-label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; }
+.center-t { font-family: var(--font-display); font-weight: 600; font-size: 22px; fill: var(--ink); }
+.center-s { font-family: var(--font-body); font-size: 13px; fill: var(--muted); }
+.edge-hi { stroke: var(--ink); stroke-width: 3; fill: none; stroke-linecap: round; }
+aside.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; display: grid; gap: 12px; min-width: 0; }
+.chipline { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.panel h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.15; margin: 0; }
+.panel p { margin: 0; }
+dl { margin: 0; display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 6px 10px; }
+dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.evidence { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; font-size: 14px; color: var(--muted); }
+.evidence b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button {
+  font: 500 14px var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pos { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; color: var(--muted); }
+.legend svg { vertical-align: -3px; margin-right: 6px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); background: var(--bg); }
+.dot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .node .shape { transition: none; } #runner { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Multi-agent LLM platform · DB documentation → NL-BI</div>
+    <h1>Data Intelligence Agent Ring</h1>
+    <p class="lede">Every agent of the platform in the order it works: the documentation of an unknown database becomes the vocabulary for questions, the questions become dashboards, and what people correct flows back into the documentation. Select an agent, or step through the ring with the arrow keys.</p>
+  </header>
+
+  <div class="legend" aria-label="Legend">
+    <span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="var(--muted)"/></svg>LLM agent</span>
+    <span><svg width="16" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="var(--muted)"/></svg>Deterministic rules</span>
+    <span><svg width="16" height="16" aria-hidden="true"><path d="M8 0.5 L15.5 8 L8 15.5 L0.5 8 Z" fill="var(--muted)"/></svg>Person in the loop</span>
+    <span class="filters" role="group" aria-label="Show module">
+      <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+      <button type="button" id="f-doc" data-f="doc" aria-pressed="false">Documentation</button>
+      <button type="button" id="f-qa" data-f="qa" aria-pressed="false">Questions</button>
+      <button type="button" id="f-dash" data-f="dash" aria-pressed="false">Dashboards</button>
+      <button type="button" id="f-human" data-f="human" aria-pressed="false">People</button>
+    </span>
+  </div>
+
+  <main>
+    <div class="ring-box">
+      <svg class="ring" id="ring" viewBox="0 0 820 820" role="group" aria-label="Agents in order around a ring"></svg>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="chipline" id="p-chips"></div>
+      <h2 id="p-name"></h2>
+      <p id="p-what"></p>
+      <dl>
+        <dt>Input</dt><dd id="p-in"></dd>
+        <dt>Output</dt><dd id="p-out"></dd>
+        <dt>Engine</dt><dd id="p-engine"></dd>
+      </dl>
+      <div class="evidence" id="p-ev"></div>
+      <div class="steps">
+        <button type="button" id="prev" aria-label="Previous agent">← Previous</button>
+        <button type="button" id="next" aria-label="Next agent">Next →</button>
+        <span class="pos" id="pos"></span>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script>
+const MOD = {
+  doc:   { name: "Documentation", note: "Project 1", color: "--doc" },
+  qa:    { name: "Questions", note: "Project 2", color: "--qa" },
+  dash:  { name: "Dashboards", note: "Project 3", color: "--dash" },
+  human: { name: "People", note: "Human in the loop", color: "--human" },
+  social:{ name: "Social data", note: "Project 4", color: "--social" },
+};
+// kind: llm | rules | human
+const AGENTS = [
+  { mod: "doc", kind: "rules", name: "Docs Preprocessor", short: "Docs RAG",
+    what: "Splits the company's own documents (manuals, glossaries) into passages and indexes them, so later agents can quote what the business already wrote about a table.",
+    in: "Supplementary documents (.docx, .pdf, .md)", out: "Searchable passages", engine: "Embeddings (text-embedding-3-small)" },
+  { mod: "doc", kind: "llm", name: "DDL Analyzer", short: "DDL Analyzer",
+    what: "Reads the CREATE TABLE statements and writes a technical reading of every table: keys, types, likely role of each column.",
+    in: "Database schema (DDL)", out: "Technical analysis per table", engine: "GPT-4o-mini" },
+  { mod: "doc", kind: "rules", name: "Selector", short: "Selector",
+    what: "Groups tables into clusters connected by foreign keys, so related tables are documented together. Asks an LLM to infer keys only when none are declared.",
+    in: "Tables and declared foreign keys", out: "Clusters of related tables", engine: "FK graph (LLM fallback for undeclared keys)" },
+  { mod: "doc", kind: "rules", name: "Database Profiler", short: "Profiler",
+    what: "Queries the live data: sample values, numeric ranges, date ranges, distinct counts. In privacy mode, personal values are masked and only their shape is shown.",
+    in: "Live database", out: "Profile of every column", engine: "SQL statistics, privacy mask" },
+  { mod: "doc", kind: "llm", name: "Doc Merger", short: "Doc Merger",
+    what: "Names every column in business language, in batches with a glossary of the tables already resolved. Three drafts vote by name; facts of the database (foreign keys, samples) are copied in deterministically.",
+    in: "Analysis, profiles, glossary, retrieved passages", out: "Business name and description of every column", engine: "GPT-4o-mini × 3 (self-consistency)",
+    ev: "Column meanings right in <b>99.4%</b> on ERP-style abbreviations, <b>64.2%</b> on fully anonymised names." },
+  { mod: "doc", kind: "llm", name: "Verifier", short: "Verifier",
+    what: "Checks the documentation before anyone uses it: missing columns, keys that point nowhere, contradictions. Sends only the affected batches back for a retry.",
+    in: "Draft documentation", out: "Accepted documentation or targeted retry", engine: "Deterministic checks + GPT-4o-mini" },
+  { mod: "human", kind: "human", name: "Data Steward", short: "Data Steward",
+    what: "Answers the questions the agents could not settle and the best-practice questions (which date, which flag, which currency). Every answer is stored and survives regeneration.",
+    in: "Flagged columns, best-practice questions", out: "Persistent corrections (overrides)", engine: "Person",
+    ev: "On an unseen bank (BIRD), steward-style hints raised accuracy from <b>9.4%</b> to <b>25.0%</b>." },
+  { mod: "qa", kind: "llm", name: "Schema Linker", short: "Schema Linker",
+    what: "Decides whether a question can be answered, whether it is ambiguous, and which tables, columns, values and join paths it needs.",
+    in: "Question, documentation index", out: "Focused schema, or refuse / clarify", engine: "GPT-4o-mini + embeddings + value index",
+    ev: "Clarify and refuse behaved correctly in <b>6 of 6</b> development cases." },
+  { mod: "human", kind: "human", name: "Clarification", short: "Clarification",
+    what: "When a question could mean several things ('the balance': opening, closing or average?), the flow pauses and asks the user one short question.",
+    in: "Ambiguous question", out: "The user's choice", engine: "Person (LangGraph interrupt)" },
+  { mod: "qa", kind: "llm", name: "SQL Generator", short: "SQL Generator",
+    what: "Writes three candidate queries. It writes them in the business vocabulary of the documentation (transaction.transaction_amount), and the query is translated back to the physical names (T_TRX.AMT).",
+    in: "Focused schema", out: "3 candidate SQL queries", engine: "GPT-4o-mini × 3, semantic aliasing",
+    ev: "Business-name aliasing: cryptic schema <b>79.5% → 87.2%</b>, anonymised <b>48.7% → 69.2%</b>." },
+  { mod: "qa", kind: "rules", name: "Refiner", short: "Refiner",
+    what: "Checks each query with deterministic rules before it runs (join traps, missing year, counting flags…), executes it, and asks a fixer to repair what fails.",
+    in: "Candidate queries", out: "Executable, checked queries", engine: "SQL lint (17 rules) + execution + GPT-4o-mini fixer",
+    ev: "<b>0</b> false alarms on 82 gold queries." },
+  { mod: "qa", kind: "rules", name: "Candidate Selector", short: "Selector (vote)",
+    what: "Runs the surviving candidates and keeps the result most of them agree on.",
+    in: "Executed candidates", out: "One result", engine: "Execution-result voting" },
+  { mod: "qa", kind: "llm", name: "Answer Synthesizer", short: "Answer",
+    what: "Writes the answer in plain language and checks that every number in it exists in the result.",
+    in: "Result rows", out: "Grounded answer", engine: "GPT-4o-mini + grounding check",
+    ev: "Readable schema: <b>87.2%</b> on development questions, <b>80.0%</b> on held-out questions never seen." },
+  { mod: "dash", kind: "llm", name: "Intent Planner", short: "Intent",
+    what: "Reads a request and decides if it is a question, a single chart or a dashboard, and whether it continues the previous turn.",
+    in: "Request and conversation", out: "Intent, entities, chart type", engine: "GPT-4o" },
+  { mod: "dash", kind: "rules", name: "Semantic Model", short: "Semantic Model",
+    what: "Turns the documentation into measures, dimensions, time axes and grain, so the planner only proposes what the data can support.",
+    in: "Documentation", out: "Measures, dimensions, defined conditions", engine: "Deterministic" },
+  { mod: "dash", kind: "llm", name: "Dashboard Planner", short: "Planner",
+    what: "Plans KPIs and three to six charts, each with a purpose (trend, ranking, composition…), and lists what is not available. Each item is answered by the question pipeline.",
+    in: "Request, semantic model", out: "KPIs, charts, not-available list", engine: "GPT-4o + validation",
+    ev: "Charts with right data and a fitting type: <b>13% → 87%</b> over the development rounds." },
+  { mod: "dash", kind: "rules", name: "Chart Spec", short: "Chart Spec",
+    what: "Chooses the chart from the shape of the result and its purpose: line, dot plot, heatmap, doughnut, scorecard.",
+    in: "Result rows, purpose", out: "Chart specification", engine: "Rules (Show Me / Draco style)" },
+  { mod: "dash", kind: "llm", name: "Narrator & Critic", short: "Narrator/Critic",
+    what: "Writes titles, insights and key findings; a deterministic critic rejects impossible periods, shares that do not add up and breakdowns that miss the request, and retries once.",
+    in: "Charts and their rows", out: "Grounded insights, warnings", engine: "GPT-4o + consistency checks" },
+  { mod: "dash", kind: "llm", name: "Layout Agent", short: "Layout",
+    what: "Arranges the charts on pages of a 12-column grid; the code only checks that every chart is readable and fits.",
+    in: "Finished charts", out: "Pages and positions", engine: "GPT-4o + layout validator" },
+  { mod: "human", kind: "human", name: "Analyst Feedback", short: "Analyst",
+    what: "Marks answers and charts as right or wrong. A verified query becomes a golden example; 'wrong, because…' asks again and points the steward to the documentation.",
+    in: "Answers and charts", out: "Golden examples, corrections", engine: "Person" },
+];
+const SOCIAL = { mod: "social", kind: "llm", name: "Sentiment & Aspects", short: "ABSA",
+  what: "Reads Greek posts and comments: overall sentiment, the product aspects mentioned and their sentiment. A local Greek model suggests irony; the second model confirms it from the text.",
+  in: "Posts, comments", out: "Sentiment, aspects, irony", engine: "Krikri (local) + GPT-4o-mini",
+  ev: "Real Greek comments: <b>63%</b> accuracy on the test set, <b>82%</b> on aspect sentiment." };
+
+const svg = document.getElementById("ring");
+const NS = "http://www.w3.org/2000/svg";
+const C = 410, R = 285, N = AGENTS.length;
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const el = (tag, attrs = {}, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const angle = (i) => -Math.PI / 2 + (i / N) * Math.PI * 2;
+const pt = (a, r) => [C + r * Math.cos(a), C + r * Math.sin(a)];
+
+function arcPath(a0, a1, r) {
+  const [x0, y0] = pt(a0, r), [x1, y1] = pt(a1, r);
+  return `M${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}`;
+}
+
+// module bands: consecutive runs of the same module
+const runs = [];
+AGENTS.forEach((a, i) => { const last = runs[runs.length - 1]; if (last && last.mod === a.mod) last.end = i; else runs.push({ mod: a.mod, start: i, end: i }); });
+const step = (Math.PI * 2) / N;
+const bandG = el("g");
+runs.forEach((r, k) => {
+  el("path", { d: arcPath(angle(r.start) - step / 2 + 0.012, angle(r.end) + step / 2 - 0.012, R), stroke: `var(${MOD[r.mod].color})`,
+               "stroke-width": 30, fill: "none", "stroke-opacity": .16, "stroke-linecap": "butt", class: "band", "data-mod": r.mod }, bandG);
+});
+// module captions on an inner circle, one per module (first run of each)
+const seen = new Set();
+runs.forEach((r) => {
+  if (seen.has(r.mod) || r.mod === "human") return; seen.add(r.mod);
+  const first = runs.filter(x => x.mod === r.mod);
+  const s = Math.min(...first.map(x => x.start)), e = Math.max(...first.map(x => x.end));
+  const mid = (angle(s) + angle(e)) / 2, [x, y] = pt(mid, R - 62);
+  const t = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "middle", class: "arc-label", fill: `var(${MOD[r.mod].color})` });
+  t.textContent = MOD[r.mod].name;
+});
+// ring line + travelling dot
+el("circle", { cx: C, cy: C, r: R, fill: "none", stroke: "var(--line)", "stroke-width": 1.5 });
+const ringPath = el("path", { d: `M${C} ${C - R} A${R} ${R} 0 1 1 ${C - 0.01} ${C - R}`, fill: "none", stroke: "none", id: "ringpath" });
+const runner = el("circle", { r: 5, fill: "var(--ink)", id: "runner", opacity: .55 });
+const motion = el("animateMotion", { dur: "26s", repeatCount: "indefinite", rotate: "auto" }, runner);
+el("mpath", { href: "#ringpath" }, motion);
+const hi = el("path", { class: "edge-hi", d: "" });
+
+// center caption
+el("text", { x: C, y: C - 14, "text-anchor": "middle", class: "center-t" }).textContent = "The loop";
+const cs = el("text", { x: C, y: C + 12, "text-anchor": "middle", class: "center-s" });
+cs.textContent = "documentation → questions → dashboards";
+el("text", { x: C, y: C + 32, "text-anchor": "middle", class: "center-s" }).textContent = "→ corrections → documentation";
+
+// social data: a satellite inside the ring, feeding the question pipeline
+const qaIdx = AGENTS.findIndex(a => a.name === "Schema Linker");
+const [sx, sy] = pt(angle(qaIdx) + 0.35, R - 150);
+const [lx, ly] = pt(angle(qaIdx), R - 26);
+el("line", { x1: sx, y1: sy, x2: lx, y2: ly, stroke: "var(--social)", "stroke-width": 2, "stroke-dasharray": "5 5" });
+
+const nodes = [];
+function shape(g, kind, color) {
+  if (kind === "llm") return el("circle", { r: 19, fill: color, class: "shape" }, g);
+  if (kind === "rules") return el("rect", { x: -17, y: -17, width: 34, height: 34, rx: 7, fill: color, class: "shape" }, g);
+  return el("path", { d: "M0 -23 L23 0 L0 23 L-23 0 Z", fill: color, class: "shape" }, g);
+}
+function addNode(a, i, x, y, labelPos) {
+  const g = el("g", { class: "node", transform: `translate(${x} ${y})`, tabindex: 0, role: "button",
+                       "aria-label": `${a.name}, ${MOD[a.mod].name}` });
+  el("circle", { r: 29, class: "halo" }, g);
+  shape(g, a.kind, `var(${MOD[a.mod].color})`);
+  const n = el("text", { "text-anchor": "middle", "dominant-baseline": "central", class: "num" }, g);
+  n.textContent = i === -1 ? "S" : String(i + 1);
+  const [tx, ty, anchor] = labelPos;
+  const t = el("text", { x: tx, y: ty, "text-anchor": anchor, "dominant-baseline": "middle", class: "lbl" });
+  t.textContent = a.short;
+  g.addEventListener("click", () => select(i));
+  g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(i); } });
+  nodes.push({ g, t, a, i });
+}
+AGENTS.forEach((a, i) => {
+  const ang = angle(i), [x, y] = pt(ang, R), [tx, ty] = pt(ang, R + 44);
+  const c = Math.cos(ang), anchor = Math.abs(c) < 0.25 ? "middle" : (c > 0 ? "start" : "end");
+  addNode(a, i, x, y, [tx, ty, anchor]);
+});
+addNode(SOCIAL, -1, sx, sy, [sx, sy + 38, "middle"]);
+
+const $ = (id) => document.getElementById(id);
+let current = 0, filter = "all";
+function select(i) {
+  current = i;
+  const a = i === -1 ? SOCIAL : AGENTS[i];
+  nodes.forEach(n => n.g.classList.toggle("sel", n.i === i));
+  const m = MOD[a.mod], kindLabel = { llm: "LLM agent", rules: "Deterministic", human: "Person in the loop" }[a.kind];
+  $("p-chips").innerHTML = "";
+  [[m.name + " · " + m.note, `var(${m.color})`], [kindLabel, "var(--muted)"]].forEach(([txt, col]) => {
+    const s = document.createElement("span"); s.className = "chip"; s.style.color = col; s.textContent = txt; $("p-chips").appendChild(s);
+  });
+  $("p-name").textContent = a.name;
+  $("p-what").textContent = a.what;
+  $("p-in").textContent = a.in; $("p-out").textContent = a.out; $("p-engine").textContent = a.engine;
+  $("p-ev").innerHTML = a.ev ? "In our evaluation: " + a.ev : "";
+  $("p-ev").hidden = !a.ev;
+  $("pos").textContent = i === -1 ? "side input" : `${i + 1} / ${N}`;
+  // highlight the edges into and out of the agent
+  if (i === -1) { hi.setAttribute("d", `M${sx} ${sy} L${lx} ${ly}`); }
+  else {
+    const a0 = angle((i - 1 + N) % N), a1 = angle(i), a2 = angle((i + 1) % N);
+    const seg = (p, q) => { let qq = q; if (qq < p) qq += Math.PI * 2; return arcPath(p, qq, R); };
+    hi.setAttribute("d", seg(a0, a1) + " " + seg(a1, a2));
+  }
+  try { localStorage.setItem("agentRing.sel", String(i)); } catch (e) {}
+}
+function move(d) { const i = current === -1 ? qaIdx : current; select((i + d + N) % N); const n = nodes.find(n => n.i === current); n && n.g.focus({ preventScroll: true }); }
+$("prev").addEventListener("click", () => move(-1));
+$("next").addEventListener("click", () => move(1));
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "BUTTON" && e.target.closest(".filters")) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); move(1); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+});
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  nodes.forEach(n => { const on = filter === "all" || n.a.mod === filter; n.g.classList.toggle("dim", !on); n.t.classList.toggle("dim", !on); });
+}));
+let start = 0;
+try { const v = parseInt(localStorage.getItem("agentRing.sel"), 10); if (!Number.isNaN(v) && v >= -1 && v < N) start = v; } catch (e) {}
+select(start);
+</script>

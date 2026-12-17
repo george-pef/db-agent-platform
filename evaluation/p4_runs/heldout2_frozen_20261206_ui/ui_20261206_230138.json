@@ -1,0 +1,342 @@
+{
+ "input": "Dashboard of Company 2 versus the other brands: share of negative posts, likes per post and the topics people complain about",
+ "session_id": "sess-vdtynh56-mxcbtghy",
+ "intent": "dashboard",
+ "focus": "Comparison of Company 2 versus other brands on negative posts, likes per post, and complaint topics.",
+ "explicit_chart_type": null,
+ "schema": "social_db",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Company 2 vs Competitors: Social Media Insights",
+  "not_available": [],
+  "summary": [
+   "Company 2 has a total of 162 social media posts, with an average of 95.64 likes per post, placing it in the middle range among brands.",
+   "Company 2's share of negative posts is 60.49%, which is neither the highest nor the lowest compared to other brands.",
+   "Quality is the most complained about topic for Company 2, with 65 negative mentions, while Brand Image has the least with 1 mention."
+  ],
+  "summary_grounded": true,
+  "period": null,
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Negative Mentions",
+     "rows": 1,
+     "items": [
+      {
+       "chart": 1,
+       "w": 12,
+       "h": 1,
+       "r": 0,
+       "c": 0
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": []
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total number of social media posts for Company 2?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(*) AS total_posts FROM fact_post JOIN dim_brand ON dim_brand.brand_key = fact_post.brand_key WHERE dim_brand.brand_name = 'Company 2'",
+   "columns": [
+    "total_posts"
+   ],
+   "rows": [
+    [
+     162
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 162.0,
+    "label": "Total posts",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Social Media Posts for Company 2",
+   "insight": "The total number of social media posts for Company 2 is 162.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Likes per post for Company 2?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(likes_count) AS average_likes_per_post FROM fact_post JOIN dim_brand ON dim_brand.brand_key = fact_post.brand_key WHERE dim_brand.brand_name = 'Company 2'",
+   "columns": [
+    "average_likes_per_post"
+   ],
+   "rows": [
+    [
+     95.642
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 95.642,
+    "label": "Average likes per post",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Likes per Post for Company 2",
+   "insight": "The average number of likes per post for Company 2 is 95.64.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of posts with negative sentiment per Brand Name?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_brand.brand_name, 100 * SUM(fact_sentiment_daily.negative_count) / SUM(fact_sentiment_daily.post_count) AS negative_share FROM fact_sentiment_daily JOIN dim_brand ON fact_sentiment_daily.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name",
+   "columns": [
+    "brand_name",
+    "negative_share"
+   ],
+   "rows": [
+    [
+     "Company 1",
+     76.129
+    ],
+    [
+     "Company 2",
+     60.4938
+    ],
+    [
+     "Company 3",
+     57.9545
+    ],
+    [
+     "Company 4",
+     68.1818
+    ],
+    [
+     "Company 5",
+     50.0
+    ]
+   ],
+   "row_count": 5,
+   "spec": {
+    "type": "kpi",
+    "value": 76.129,
+    "label": "Negative share",
+    "context": "Company 1",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Top Brand name",
+   "insight": "",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the share of posts with negative sentiment per Brand Name? | What is the average Likes per post per Brand Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Negative Sentiment Share by Brand\nSELECT dim_brand.brand_name, 100 * SUM(fact_sentiment_daily.negative_count) / SUM(fact_sentiment_daily.post_count) AS negative_share FROM fact_sentiment_daily JOIN dim_brand ON fact_sentiment_daily.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name\n\n-- Average Likes per Post by Brand\nSELECT b.brand_name, AVG(s.likes_count) AS average_likes_per_post, COUNT(*) AS n_rows FROM fact_post AS s JOIN dim_brand AS b ON s.brand_key = b.brand_key GROUP BY b.brand_name",
+   "columns": [
+    "Brand name",
+    "Negative Sentiment Share by Brand",
+    "Average Likes per Post by Brand"
+   ],
+   "rows": [
+    [
+     "Company 1",
+     76.129,
+     93.1355
+    ],
+    [
+     "Company 4",
+     68.1818,
+     99.3409
+    ],
+    [
+     "Company 2",
+     60.4938,
+     95.642
+    ],
+    [
+     "Company 3",
+     57.9545,
+     98.4716
+    ],
+    [
+     "Company 5",
+     50.0,
+     101.0391
+    ]
+   ],
+   "row_count": 5,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Company 1",
+     "Company 4",
+     "Company 2",
+     "Company 3",
+     "Company 5"
+    ],
+    "series": [
+     {
+      "name": "Negative Sentiment Share by Brand",
+      "metric": "Negative share",
+      "values": [
+       76.129,
+       68.1818,
+       60.4938,
+       57.9545,
+       50.0
+      ],
+      "value_format": "percent",
+      "purpose": "composition",
+      "display": "bar"
+     },
+     {
+      "name": "Average Likes per Post by Brand",
+      "metric": "Average likes per post",
+      "values": [
+       93.1355,
+       99.3409,
+       95.642,
+       98.4716,
+       101.0391
+      ],
+      "value_format": "decimal",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "percent",
+    "x_label": "Brand name",
+    "y_label": "Negative share",
+    "highlight": [
+     "Company 2"
+    ]
+   },
+   "title": "Brand scorecard",
+   "insight": "Company 1 has the highest share of negative posts at 76.13%, while Company 5 has the lowest at 50%. Company 2's negative sentiment share is 60.49%, placing it in the middle among the brands. Company 5 has the highest average likes per post at 101.04, while Company 1 has the lowest at 93.14. Company 2's average is 95.64, placing it in the middle of the range.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of aspect mentions with negative sentiment per Topic Name for Company 2?",
+   "purpose": "ranking",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_topic.topic_name, COUNT(fact_post_aspect.aspect_key) AS negative_mentions FROM fact_post_aspect JOIN dim_brand ON fact_post_aspect.brand_key = dim_brand.brand_key JOIN dim_topic ON fact_post_aspect.topic_key = dim_topic.topic_key WHERE dim_brand.brand_name = 'Company 2' AND fact_post_aspect.sentiment = 'negative' GROUP BY dim_topic.topic_name",
+   "columns": [
+    "topic_name",
+    "negative_mentions"
+   ],
+   "rows": [
+    [
+     "Pricing",
+     38
+    ],
+    [
+     "Quality",
+     65
+    ],
+    [
+     "Packaging",
+     3
+    ],
+    [
+     "Scent",
+     4
+    ],
+    [
+     "Ingredients",
+     7
+    ],
+    [
+     "Customer Service",
+     2
+    ],
+    [
+     "Brand Image",
+     1
+    ]
+   ],
+   "row_count": 7,
+   "spec": {
+    "categories": [
+     "Quality",
+     "Pricing",
+     "Ingredients",
+     "Scent",
+     "Packaging",
+     "Customer Service",
+     "Brand Image"
+    ],
+    "series": [
+     {
+      "name": "Negative mentions",
+      "values": [
+       65.0,
+       38.0,
+       7.0,
+       4.0,
+       3.0,
+       2.0,
+       1.0
+      ]
+     }
+    ],
+    "type": "bar",
+    "y_label": "Negative mentions",
+    "x_label": "Topic name",
+    "value_format": "integer"
+   },
+   "title": "Negative Mentions by Topic for Company 2",
+   "insight": "Quality has the highest number of negative mentions at 65, while Brand Image has the lowest with only 1 mention. This indicates that customers are most dissatisfied with the quality of Company 2's products.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

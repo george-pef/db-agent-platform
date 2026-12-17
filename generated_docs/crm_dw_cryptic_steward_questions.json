@@ -1,0 +1,201 @@
+[
+  {
+    "rule": "FISCAL",
+    "table": "M_CAL",
+    "columns": [
+      "FSC_YR",
+      "FSC_QTR"
+    ],
+    "question": "When does the fiscal year start, and should 'year' in a question mean the calendar or the fiscal year?"
+  },
+  {
+    "rule": "DATES",
+    "table": "T_TRX",
+    "columns": [
+      "DT_NO",
+      "TRX_TS"
+    ],
+    "question": "Transaction has several dates (Date Number, Transaction Timestamp). Which one should reports use by default?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_TRX",
+    "columns": [
+      "BAL_AFT"
+    ],
+    "question": "Is 'Balance After Transaction' (T_TRX.BAL_AFT) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "T_TRX",
+    "columns": [
+      "AMT",
+      "AMT_BAS_CURR",
+      "FEE_AMT",
+      "BAL_AFT"
+    ],
+    "question": "Are the amounts of Transaction (Transaction Amount, Amount in Base Currency, Fee Amount, Balance After Transaction) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "OPN_BAL"
+    ],
+    "question": "Is 'Opening Balance' (T_ACBAL.OPN_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "CLS_BAL"
+    ],
+    "question": "Is 'Closing Balance' (T_ACBAL.CLS_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "AVG_BAL"
+    ],
+    "question": "Is 'Average Balance' (T_ACBAL.AVG_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "MIN_BAL"
+    ],
+    "question": "Is 'Minimum Balance' (T_ACBAL.MIN_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "MAX_BAL"
+    ],
+    "question": "Is 'Maximum Balance' (T_ACBAL.MAX_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_ACBAL",
+    "columns": [
+      "CLS_BAL_BAS"
+    ],
+    "question": "Is 'Closing Balance in Base Currency' (T_ACBAL.CLS_BAL_BAS) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "T_ACBAL",
+    "columns": [
+      "OPN_BAL",
+      "CLS_BAL",
+      "AVG_BAL",
+      "MIN_BAL",
+      "MAX_BAL",
+      "CLS_BAL_BAS"
+    ],
+    "question": "Are the amounts of Account Balance (Opening Balance, Closing Balance, Average Balance, Minimum Balance) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "DATES",
+    "table": "T_CUACR",
+    "columns": [
+      "STRT_DT_NO",
+      "END_DT_NO"
+    ],
+    "question": "Customer-Account Relationship has several dates (Start Date Number, End Date Number). Which one should reports use by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "T_CUACR",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Customer-Account Relationship, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "DATES",
+    "table": "T_CINTR",
+    "columns": [
+      "DT_NO",
+      "INTR_TS"
+    ],
+    "question": "Customer Interaction has several dates (Date Number, Interaction Timestamp). Which one should reports use by default?"
+  },
+  {
+    "rule": "SNAPSHOT",
+    "table": "T_LNPMT",
+    "columns": [
+      "OUTST_BAL"
+    ],
+    "question": "Is 'Outstanding Balance' (T_LNPMT.OUTST_BAL) a snapshot value that must not be summed over time? If so, which date gives its current value?"
+  },
+  {
+    "rule": "CURRENCY",
+    "table": "T_LNPMT",
+    "columns": [
+      "PMT_AMT",
+      "PRNC_AMT",
+      "INT_AMT",
+      "OUTST_BAL"
+    ],
+    "question": "Are the amounts of Loan Payment (Payment Amount, Principal Amount, Interest Amount, Outstanding Balance) in the currency of each record or converted to a base currency? Which one should totals use?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_BRNCH",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Branch, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_CHNL",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Channel, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_CUST",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Customer, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_PROD",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Product, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_CMPGN",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Campaign, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_EMP",
+    "columns": [
+      "ACT_FL"
+    ],
+    "question": "What exactly counts as 'Active Flag' in Employee, and should reports exclude the other rows by default?"
+  },
+  {
+    "rule": "ACTIVE",
+    "table": "M_ACST",
+    "columns": [
+      "ACT_STAT_FL"
+    ],
+    "question": "What exactly counts as 'Active Status Flag' in Account Status, and should reports exclude the other rows by default?"
+  }
+]

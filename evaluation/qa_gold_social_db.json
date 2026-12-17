@@ -1,0 +1,146 @@
+[
+ {
+  "id": "Q01",
+  "category": "simple",
+  "question": "How many brands are tracked as competitors?",
+  "gold_sql": "SELECT COUNT(*) FROM dim_brand WHERE brand_type = 'competitor'",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q02",
+  "category": "simple",
+  "question": "How many posts are there in total?",
+  "gold_sql": "SELECT COUNT(*) FROM fact_post",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q03",
+  "category": "simple",
+  "question": "What is the average sentiment score of all posts?",
+  "gold_sql": "SELECT AVG(sentiment_score) FROM fact_post",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q04",
+  "category": "simple",
+  "question": "How many posts have a negative overall sentiment?",
+  "gold_sql": "SELECT COUNT(*) FROM fact_post WHERE sentiment_overall = 'negative'",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q05",
+  "category": "join",
+  "question": "How many posts does each brand have?",
+  "gold_sql": "SELECT b.brand_name, COUNT(*) FROM fact_post p JOIN dim_brand b ON p.brand_key = b.brand_key GROUP BY b.brand_name",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q06",
+  "category": "join",
+  "question": "What is the average sentiment score per brand?",
+  "gold_sql": "SELECT b.brand_name, AVG(p.sentiment_score) FROM fact_post p JOIN dim_brand b ON p.brand_key = b.brand_key GROUP BY b.brand_name",
+  "expected_behavior": "answer",
+  "note": "posts level, not fact_sentiment_daily"
+ },
+ {
+  "id": "Q07",
+  "category": "join",
+  "question": "How many posts were written in Greek?",
+  "gold_sql": "SELECT COUNT(*) FROM fact_post p JOIN dim_language l ON p.language_key = l.language_key WHERE l.language_name = 'Greek'",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q08",
+  "category": "join",
+  "question": "How many aspect mentions does each topic have?",
+  "gold_sql": "SELECT t.topic_name, COUNT(*) FROM fact_post_aspect a JOIN dim_topic t ON a.topic_key = t.topic_key GROUP BY t.topic_name",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q09",
+  "category": "complex",
+  "question": "Which brand has the highest share of negative posts?",
+  "gold_sql": "SELECT b.brand_name FROM fact_post p JOIN dim_brand b ON p.brand_key = b.brand_key GROUP BY b.brand_name ORDER BY SUM(p.sentiment_overall = 'negative') / COUNT(*) DESC LIMIT 1",
+  "expected_behavior": "answer",
+  "note": "share = negative posts / all posts of the brand"
+ },
+ {
+  "id": "Q10",
+  "category": "complex",
+  "question": "For each brand, what is the average sentiment score of aspects about Pricing?",
+  "gold_sql": "SELECT b.brand_name, AVG(a.sentiment_score) FROM fact_post_aspect a JOIN dim_topic t ON a.topic_key = t.topic_key JOIN dim_brand b ON a.brand_key = b.brand_key WHERE t.topic_name = 'Pricing' GROUP BY b.brand_name",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q11",
+  "category": "complex",
+  "question": "How many posts were published each month?",
+  "gold_sql": "SELECT d.year, d.month, COUNT(*) FROM fact_post p JOIN dim_date d ON p.date_key = d.date_key GROUP BY d.year, d.month ORDER BY d.year, d.month",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q12",
+  "category": "complex",
+  "question": "Which topic receives the most negative aspect mentions for competitor brands?",
+  "gold_sql": "SELECT t.topic_name FROM fact_post_aspect a JOIN dim_topic t ON a.topic_key = t.topic_key JOIN dim_brand b ON a.brand_key = b.brand_key WHERE b.brand_type = 'competitor' AND a.sentiment = 'negative' GROUP BY t.topic_name ORDER BY COUNT(*) DESC LIMIT 1",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q13",
+  "category": "complex",
+  "question": "What is the average sentiment score of our own brands compared to competitor brands?",
+  "gold_sql": "SELECT b.brand_type, AVG(p.sentiment_score) FROM fact_post p JOIN dim_brand b ON p.brand_key = b.brand_key WHERE b.brand_type IN ('own','competitor') GROUP BY b.brand_type",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q14",
+  "category": "complex",
+  "question": "Which brand's posts received the most likes in total?",
+  "gold_sql": "SELECT b.brand_name FROM fact_post p JOIN dim_brand b ON p.brand_key = b.brand_key GROUP BY b.brand_name ORDER BY SUM(p.likes_count) DESC LIMIT 1",
+  "expected_behavior": "answer",
+  "note": ""
+ },
+ {
+  "id": "Q15",
+  "category": "ambiguous",
+  "question": "How is our brand doing?",
+  "gold_sql": null,
+  "expected_behavior": "clarify",
+  "note": "which own brand; which metric (sentiment, volume, reach) and period"
+ },
+ {
+  "id": "Q16",
+  "category": "ambiguous",
+  "question": "Show me the engagement.",
+  "gold_sql": null,
+  "expected_behavior": "clarify",
+  "note": "likes / retweets / replies / impressions; per brand, platform or time"
+ },
+ {
+  "id": "Q17",
+  "category": "unanswerable",
+  "question": "What was the sales revenue of each brand last month?",
+  "gold_sql": null,
+  "expected_behavior": "refuse",
+  "note": "no sales data in social_db"
+ },
+ {
+  "id": "Q18",
+  "category": "unanswerable",
+  "question": "What is the average age of the post authors?",
+  "gold_sql": null,
+  "expected_behavior": "refuse",
+  "note": "no author age"
+ }
+]

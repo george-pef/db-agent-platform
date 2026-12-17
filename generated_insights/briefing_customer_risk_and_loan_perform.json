@@ -1,0 +1,100 @@
+{
+  "domain": "Banking",
+  "domain_context": "This data pertains to customer interactions, account balances, transactions, loans, and customer demographics within a banking environment. Organizations in the banking sector can utilize this data to assess loan performance and customer risk profiles effectively.",
+  "focus": "customer risk and loan performance",
+  "headline": "High-risk customer segments pose significant loan performance challenges.",
+  "summary": "The analysis reveals alarming trends in customer risk profiles and loan performance metrics. Notably, the Mass Market segment has the highest number of high-risk customers at 1,485, which correlates with increased late payments, peaking at 1,738 in 2025. Furthermore, the Private Banking segment exhibits the worst loan performance, with an average of 1.31 days late, indicating a critical need for targeted risk management strategies. These insights underscore the urgency for the bank to address high-risk segments to mitigate potential losses and improve overall loan performance.",
+  "insights": [
+    {
+      "title": "High-Risk Customer Segments Identified",
+      "finding": "The Mass Market segment has the highest number of high-risk customers at 1,485, followed by the Affluent segment with 536 and the Mass Affluent segment with 828. All these segments have 100% of their customers classified as high-risk.",
+      "business_impact": "This concentration of high-risk customers could lead to increased defaults and financial losses, necessitating a review of credit policies and risk management strategies.",
+      "category": "risk",
+      "importance": 1,
+      "source_question": "What is the distribution of customers across different risk profiles, and which segment has the highest percentage of high-risk customers?",
+      "chart_suggestion": "bar"
+    },
+    {
+      "title": "Spike in Late Payments",
+      "finding": "Late payments surged from 815 in 2024 to 1,738 in 2025 before dropping to 804 in 2026, indicating a significant trend in payment behavior. The average outstanding balance remained stable around 95,000.",
+      "business_impact": "The spike in late payments in 2025 suggests potential liquidity issues among customers, which could impact the bank's cash flow and necessitate proactive measures to manage collections.",
+      "category": "trend",
+      "importance": 2,
+      "source_question": "How have loan payment trends changed over the last five years, particularly in terms of late payments and outstanding balances?",
+      "chart_suggestion": "line"
+    },
+    {
+      "title": "Private Banking Segment's Poor Performance",
+      "finding": "The Private Banking segment has the highest average days late at 1.31 days, indicating it performs the worst in terms of loan repayment timeliness compared to other segments.",
+      "business_impact": "This poor performance in the Private Banking segment could lead to increased operational costs and necessitate a reassessment of customer engagement and credit policies.",
+      "category": "anomaly",
+      "importance": 3,
+      "source_question": "What is the comparison of average loan performance metrics (like days late and outstanding balance) across different customer segments, and which segment performs the worst?",
+      "chart_suggestion": "table"
+    }
+  ],
+  "recommended_actions": [
+    "Implement stricter credit policies for high-risk segments, particularly the Mass Market and Affluent segments.",
+    "Enhance customer engagement strategies to address late payment trends, focusing on education and support for at-risk customers.",
+    "Conduct a detailed analysis of the Private Banking segment to identify underlying causes of poor loan performance and develop targeted interventions."
+  ],
+  "goals_attempted": 6,
+  "goals_successful": 3,
+  "goals_failed": 3,
+  "raw_results": [
+    {
+      "question": "What is the distribution of customers across different risk profiles, and which segment has the highest percentage of high-risk customers?",
+      "perspective": "distribution",
+      "success": true,
+      "answer": "The distribution of customers across different risk profiles shows that the Affluent segment has 100% of its customers classified as high-risk, with 536 customers. The Mass Market segment also has 100% high-risk customers, totaling 1,485. The Mass Affluent segment has 100% high-risk customers as well, with 828 customers. Therefore, the Mass Market segment has the highest number of high-risk customers at 1,485.",
+      "sql": "SELECT cs.segment_name, dc.risk_profile, COUNT(*) AS customer_count, \n       (COUNT(CASE WHEN dc.risk_profile = 'High' THEN 1 END) * 100.0 / COUNT(*)) AS high_risk_percentage \nFROM dim_customer dc \nJOIN dim_customer_segment cs ON dc.segment_key = cs.segment_key \nGROUP BY cs.segment_name, dc.risk_profile",
+      "data_preview": "segment_name | risk_profile | customer_count | high_risk_percentage\nPrivate Banking | Low | 110 | 0.00000\nAffluent | High | 536 | 100.00000\nAffluent | Medium | 490 | 0.00000\nMass Affluent | Low | 858 | 0.00000\nMass Market | High | 1485 | 100.00000\n... (13 more rows)",
+      "error": null
+    },
+    {
+      "question": "How have loan payment trends changed over the last five years, particularly in terms of late payments and outstanding balances?",
+      "perspective": "trend",
+      "success": true,
+      "answer": "Over the last five years, the trend in late payments shows an increase from 815 in 2024 to 1,738 in 2025, followed by a decrease to 804 in 2026. The average outstanding balance has remained relatively stable, with an average of about 95,124 in 2024, 95,349 in 2025, and 94,318 in 2026. This indicates a significant spike in late payments in 2025, but a subsequent decline in 2026, while outstanding balances have not fluctuated dramatically.",
+      "sql": "SELECT YEAR(date_key) AS payment_year, COUNT(CASE WHEN is_late = 1 THEN 1 END) AS late_payments_count, AVG(outstanding_balance) AS average_outstanding_balance FROM fact_loan_payment JOIN dim_product ON fact_loan_payment.product_key = dim_product.product_key WHERE dim_product.product_category = 'Loan' AND date_key >= YEAR(CURDATE()) - 5 GROUP BY YEAR(date_key) ORDER BY payment_year",
+      "data_preview": "payment_year | late_payments_count | average_outstanding_balance\n2024 | 815 | 95123.884522\n2025 | 1738 | 95349.094889\n2026 | 804 | 94317.507313",
+      "error": null
+    },
+    {
+      "question": "What is the comparison of average loan performance metrics (like days late and outstanding balance) across different customer segments, and which segment performs the worst?",
+      "perspective": "comparison",
+      "success": true,
+      "answer": "The average loan performance metrics show that the Private Banking segment has the highest average days late at about 1.31 days, followed closely by the Mass Market at about 1.25 days. The Corporate SME segment has the lowest average days late at about 1.17 days. Therefore, the Private Banking segment performs the worst in terms of days late.",
+      "sql": "SELECT ds.segment_name, AVG(fp.days_late) AS average_days_late, AVG(fp.outstanding_balance) AS average_outstanding_balance FROM fact_loan_payment fp JOIN dim_customer dc ON fp.customer_key = dc.customer_key JOIN dim_customer_segment ds ON dc.segment_key = ds.segment_key JOIN dim_product dp ON fp.product_key = dp.product_key WHERE dp.product_category = 'Loan' GROUP BY ds.segment_name ORDER BY average_days_late DESC",
+      "data_preview": "segment_name | average_days_late | average_outstanding_balance\nPrivate Banking | 1.3126 | 98165.571120\nMass Market | 1.2515 | 95685.081992\nMass Affluent | 1.2457 | 91284.019240\nCorporate Large | 1.2375 | 99531.051512\nAffluent | 1.2269 | 100467.149971\n... (1 more rows)",
+      "error": null
+    },
+    {
+      "question": "Is there a correlation between customer interaction outcomes and loan payment performance, such as the impact of successful interactions on reducing late payments?",
+      "perspective": "correlation",
+      "success": false,
+      "answer": null,
+      "sql": null,
+      "data_preview": null,
+      "error": "Not answerable: The question asks for a correlation analysis which typically requires statistical methods beyond simple SQL queries. It also implies a need for data interpretation rather than direct querying."
+    },
+    {
+      "question": "What anomalies exist in loan payment behaviors, such as sudden spikes in late payments or high outstanding balances for specific customer demographics?",
+      "perspective": "anomaly",
+      "success": false,
+      "answer": null,
+      "sql": null,
+      "data_preview": null,
+      "error": "Not answerable: The question asks for an analysis of anomalies in loan payment behaviors, which requires complex statistical analysis and possibly machine learning techniques that go beyond simple database queries."
+    },
+    {
+      "question": "What are the key performance indicators (KPIs) for loan performance, such as average days late and total outstanding balance, segmented by customer demographics?",
+      "perspective": "summary",
+      "success": false,
+      "answer": "The average days late for loan payments varies by risk profile and KYC status. For example, customers with a Medium risk profile and Verified KYC status have an average of about 1.21 days late, while those with a Low risk profile and Verified KYC status average about 1.33 days late. The total outstanding balance also varies, with the Low risk profile and Verified KYC status having about 25.81 billion in outstanding balance, compared to about 22.94 billion for the Medium risk profile and Verified KYC status.",
+      "sql": "SELECT dim_customer.risk_profile, dim_customer.kyc_status, AVG(fact_loan_payment.days_late) AS average_days_late, SUM(fact_loan_payment.outstanding_balance) AS total_outstanding_balance FROM fact_loan_payment JOIN dim_customer ON fact_loan_payment.customer_key = dim_customer.customer_key JOIN fact_account_balance ON dim_customer.customer_key = fact_account_balance.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key JOIN dim_product ON fact_loan_payment.product_key = dim_product.product_key WHERE dim_product.product_category = 'Loan' GROUP BY dim_customer.risk_profile, dim_customer.kyc_status",
+      "data_preview": "risk_profile | kyc_status | average_days_late | total_outstanding_balance\nMedium | Verified | 1.2081 | 22942703122.08\nLow | Verified | 1.3320 | 25809686611.44\nHigh | Pending | 1.1382 | 22915370008.08\nHigh | Expired | 1.3682 | 22858492769.04\nHigh | Verified | 1.1179 | 23619910050.96\n... (4 more rows)",
+      "error": "Grounding check failed"
+    }
+  ]
+}

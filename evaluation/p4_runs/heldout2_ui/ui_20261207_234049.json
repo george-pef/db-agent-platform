@@ -1,0 +1,401 @@
+{
+ "input": "Give me a dashboard of loan risk: late payment rate by customer segment and product, and the current outstanding balance",
+ "session_id": "sess-da217wya-mxdsmzya",
+ "intent": "dashboard",
+ "focus": "Dashboard on loan risk focusing on late payment rate by customer segment and product, and current outstanding balance.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Loan Risk Analysis Dashboard",
+  "not_available": [],
+  "summary": [
+   "The total outstanding balance for all loans is 159,033,492.95, with a total of 42,277 loan payments recorded.",
+   "Private Banking has the highest late payment share among customer segments at 8.48%, while Corporate SME has the lowest at 7.74%.",
+   "Among products, Δάνειο Αυτοκινήτου has the highest late payment share at 8.7%, and Στεγαστικό Δάνειο Σταθερού has the lowest at 7.4%."
+  ],
+  "summary_grounded": true,
+  "period": null,
+  "layout": {
+   "pages": [
+    {
+     "name": "Loan Risk Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 4,
+       "h": 1,
+       "r": 0,
+       "c": 4
+      },
+      {
+       "chart": 1,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 8
+      },
+      {
+       "chart": 4,
+       "w": 4,
+       "h": 1,
+       "r": 1,
+       "c": 4
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "page 'Loan Risk Overview': charts set to their minimum size to fit together"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total Outstanding Balance?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT SUM(latest_balance.outstanding_balance) AS total_outstanding_balance FROM (SELECT outstanding_balance, product_key AS product_identifier, date_key AS payment_date FROM fact_loan_payment WHERE (product_key, date_key) IN (SELECT product_key AS product_identifier, MAX(date_key) FROM fact_loan_payment GROUP BY product_key)) AS latest_balance",
+   "columns": [
+    "total_outstanding_balance"
+   ],
+   "rows": [
+    [
+     159033492.95
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 159033492.95,
+    "label": "Total outstanding balance",
+    "context": "",
+    "value_format": "money",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Outstanding Balance",
+   "insight": "The total outstanding balance for all loans is 159,033,492.95.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT SUM(CASE WHEN is_late = 1 THEN 1 ELSE 0 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment JOIN dim_product ON fact_loan_payment.product_key = dim_product.product_key WHERE dim_product.product_category = 'Loan'",
+   "columns": [
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     0.0794
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 0.0794,
+    "label": "Late payment share",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Late Payment Share",
+   "insight": "The share of loan payments with a Late Payment Indicator of 1 is 7.9%. This indicates the proportion of payments that are late across all customer segments and products.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of loan payments?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(fact_loan_payment.loan_payment_key) AS number_of_loan_payments FROM fact_loan_payment",
+   "columns": [
+    "number_of_loan_payments"
+   ],
+   "rows": [
+    [
+     42277
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 42277.0,
+    "label": "Number of loan payments",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Number of Loan Payments",
+   "insight": "The total number of loan payments recorded is 42,277. This figure provides an overview of the volume of loan transactions processed.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Segment Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT cs.segment_name, 100 * COUNT(CASE WHEN lp.is_late = 1 THEN 1 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment AS lp JOIN dim_customer AS c ON lp.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key GROUP BY cs.segment_name",
+   "columns": [
+    "segment_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Affluent",
+     7.7614
+    ],
+    [
+     "Mass Market",
+     8.0044
+    ],
+    [
+     "Mass Affluent",
+     7.948
+    ],
+    [
+     "Corporate SME",
+     7.7386
+    ],
+    [
+     "Private Banking",
+     8.4784
+    ],
+    [
+     "Corporate Large",
+     7.7402
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "categories": [
+     "Private Banking",
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Corporate Large",
+     "Corporate SME"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       8.4784,
+       8.0044,
+       7.948,
+       7.7614,
+       7.7402,
+       7.7386
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Late payment share",
+    "x_label": "Segment name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Share by Customer Segment",
+   "insight": "Private Banking has the highest late payment share at 8.48%, while Corporate SME has the lowest at 7.74%. This indicates that Private Banking customers are more likely to have late payments compared to other segments.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Product Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_product.product_name, COUNT(CASE WHEN fact_loan_payment.is_late = 1 THEN 1 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment JOIN dim_product ON fact_loan_payment.product_key = dim_product.product_key GROUP BY dim_product.product_name",
+   "columns": [
+    "product_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     0.0746
+    ],
+    [
+     "Δάνειο Αυτοκινήτου",
+     0.0868
+    ],
+    [
+     "Ναυτιλιακό Δάνειο",
+     0.0755
+    ],
+    [
+     "Καταναλωτικό Δάνειο",
+     0.0787
+    ],
+    [
+     "Επιχειρηματικό Δάνειο",
+     0.0835
+    ],
+    [
+     "Στεγαστικό Δάνειο Σταθερού",
+     0.0739
+    ],
+    [
+     "Φοιτητικό Δάνειο",
+     0.0834
+    ]
+   ],
+   "row_count": 7,
+   "spec": {
+    "categories": [
+     "Δάνειο Αυτοκινήτου",
+     "Επιχειρηματικό Δάνειο",
+     "Φοιτητικό Δάνειο",
+     "Καταναλωτικό Δάνειο",
+     "Ναυτιλιακό Δάνειο",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     "Στεγαστικό Δάνειο Σταθερού"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       0.0868,
+       0.0835,
+       0.0834,
+       0.0787,
+       0.0755,
+       0.0746,
+       0.0739
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Late payment share",
+    "x_label": "Product name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Share by Product Name",
+   "insight": "The highest late payment share is for Δάνειο Αυτοκινήτου at 8.7%, while the lowest is for Στεγαστικό Δάνειο Σταθερού at 7.4%.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the Outstanding Balance (average) per Segment Name and Product?",
+   "purpose": "relationship",
+   "status": "error",
+   "message": "No answer produced.",
+   "sql": "",
+   "columns": [],
+   "rows": [],
+   "row_count": 0,
+   "spec": null,
+   "title": "",
+   "insight": "",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": false
+  },
+  {
+   "question": "What is the trend of Outstanding Balance (average) per month?",
+   "purpose": "trend",
+   "status": "error",
+   "message": "No answer produced.",
+   "sql": "",
+   "columns": [],
+   "rows": [],
+   "row_count": 0,
+   "spec": null,
+   "title": "",
+   "insight": "",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": false
+  },
+  {
+   "question": "What is the distribution of Outstanding Balance (average) per Currency Name?",
+   "purpose": "distribution",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_currency.currency_name, AVG(fact_loan_payment.outstanding_balance) AS average_outstanding_balance, COUNT(*) AS n_rows FROM fact_loan_payment JOIN dim_account ON fact_loan_payment.account_key = dim_account.account_key JOIN dim_currency ON dim_account.currency_key = dim_currency.currency_key GROUP BY dim_currency.currency_name",
+   "columns": [
+    "currency_name",
+    "average_outstanding_balance",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Ευρώ",
+     94670.671215,
+     39014
+    ],
+    [
+     "Δολάριο ΗΠΑ",
+     92457.952622,
+     1899
+    ],
+    [
+     "Λίρα Αγγλίας",
+     114225.538102,
+     906
+    ],
+    [
+     "Ελβετικό Φράγκο",
+     98984.767533,
+     458
+    ]
+   ],
+   "row_count": 4,
+   "spec": {
+    "categories": [
+     "Λίρα Αγγλίας",
+     "Ελβετικό Φράγκο",
+     "Ευρώ",
+     "Δολάριο ΗΠΑ"
+    ],
+    "series": [
+     {
+      "name": "Average outstanding balance",
+      "values": [
+       114225.538102,
+       98984.767533,
+       94670.671215,
+       92457.952622
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average outstanding balance",
+    "x_label": "Currency name",
+    "value_format": "money"
+   },
+   "title": "Average Outstanding Balance by Currency",
+   "insight": "The highest average outstanding balance is in Λίρα Αγγλίας at 114225.54, while the lowest is in Δολάριο ΗΠΑ at 92457.95.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

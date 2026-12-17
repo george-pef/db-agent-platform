@@ -1,0 +1,1436 @@
+{
+ "input": "Dashboard of customer churn and customer lifetime value by segment",
+ "session_id": "sess-krtm5zvr-mxf9d63g",
+ "intent": "dashboard",
+ "focus": "Analyze customer churn and customer lifetime value by segment.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Customer Segment Analysis",
+  "not_available": [
+   "Customer churn is not available because the semantic model does not include churn metrics.",
+   "Customer lifetime value is not available because the semantic model does not include lifetime value metrics."
+  ],
+  "summary": [
+   "The Mass Market segment dominates with 9,043 customer account relationships and leads in transactions with 262,457, while the Corporate Large segment has the fewest relationships at 599 and transactions at 17,341.",
+   "Corporate SME boasts the highest average closing balance of 18,048.39 and the highest resolution rate at 77.1%, indicating efficient interaction handling.",
+   "Private Banking achieves the highest average satisfaction score of 5.9, despite generating the lowest total revenue of 185,204.8."
+  ],
+  "summary_grounded": true,
+  "period": "2024-07 → 2026-06",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Trends and Composition",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 1,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 2,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 8
+      }
+     ]
+    },
+    {
+     "name": "Comparison",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 3,
+       "w": 12,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: page 'Overview' did not fit: 1 item(s) moved",
+    "key findings moved from page 'Trends and Composition' to the first page",
+    "page 'Overview' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total number of customers?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(DISTINCT customer_key) AS total_customers FROM dim_customer",
+   "columns": [
+    "total_customers"
+   ],
+   "rows": [
+    [
+     10000
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 10000.0,
+    "label": "Total customers",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Number of Customers",
+   "insight": "The total number of customers is 10,000.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer account relationships where Is Active = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(CASE WHEN car.is_active = 1 THEN 1 END) / COUNT(*) AS share_active_relationships FROM fact_customer_account_relationship AS car",
+   "columns": [
+    "share_active_relationships"
+   ],
+   "rows": [
+    [
+     1.0
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 1.0,
+    "label": "Share active relationships",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Share of Active Customer Relationships",
+   "insight": "The share of customer account relationships where 'Is Active' equals 1 is 100%. This indicates that all customer accounts are currently active.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of customer account relationships per Segment Name?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT cs.segment_name, COALESCE(car.relationship_count, 0) AS relationship_count FROM dim_customer_segment AS cs LEFT JOIN (SELECT c.segment_key AS segment_identifier, COUNT(car.relationship_key) AS relationship_count FROM fact_customer_account_relationship AS car JOIN dim_customer AS c ON car.customer_key = c.customer_key GROUP BY c.segment_key) AS car ON cs.segment_key = car.segment_identifier",
+   "columns": [
+    "segment_name",
+    "relationship_count"
+   ],
+   "rows": [
+    [
+     "Mass Market",
+     9043
+    ],
+    [
+     "Mass Affluent",
+     5121
+    ],
+    [
+     "Affluent",
+     2992
+    ],
+    [
+     "Private Banking",
+     638
+    ],
+    [
+     "Corporate SME",
+     1883
+    ],
+    [
+     "Corporate Large",
+     599
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "kpi",
+    "value": 9043.0,
+    "label": "Relationship count",
+    "context": "Mass Market",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Top Segment by Customer Account Relationships",
+   "insight": "",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the number of customer account relationships per Segment Name? | What is the average Closing Balance in Base Currency per Segment Name? | What is the top 10 Customer Segment by number of transaction?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Customer Account Relationships by Segment\nSELECT cs.segment_name, COALESCE(car.relationship_count, 0) AS relationship_count FROM dim_customer_segment AS cs LEFT JOIN (SELECT c.segment_key AS segment_identifier, COUNT(car.relationship_key) AS relationship_count FROM fact_customer_account_relationship AS car JOIN dim_customer AS c ON car.customer_key = c.customer_key GROUP BY c.segment_key) AS car ON cs.segment_key = car.segment_identifier\n\n-- Average Closing Balance by Segment\nSELECT dim_customer_segment.segment_name, AVG(fact_account_balance.closing_balance_base) AS average_closing_balance, COUNT(*) AS n_rows FROM fact_account_balance JOIN dim_customer ON fact_account_balance.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name\n\n-- Top 10 Customer Segments by Transactions\nSELECT dim_customer_segment.segment_name, COUNT(fact_transaction.customer_key) AS transaction_count FROM fact_transaction JOIN dim_customer ON fact_transaction.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name ORDER BY transaction_count DESC LIMIT 10",
+   "columns": [
+    "Segment name",
+    "Customer Account Relationships by Segment",
+    "Average Closing Balance by Segment",
+    "Top 10 Customer Segments by Transactions"
+   ],
+   "rows": [
+    [
+     "Mass Market",
+     9043.0,
+     17309.209295,
+     262457.0
+    ],
+    [
+     "Mass Affluent",
+     5121.0,
+     17235.487077,
+     147838.0
+    ],
+    [
+     "Affluent",
+     2992.0,
+     17517.368391,
+     84293.0
+    ],
+    [
+     "Corporate SME",
+     1883.0,
+     18048.390723,
+     55119.0
+    ],
+    [
+     "Private Banking",
+     638.0,
+     17185.831027,
+     18272.0
+    ],
+    [
+     "Corporate Large",
+     599.0,
+     16792.431397,
+     17341.0
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Corporate SME",
+     "Private Banking",
+     "Corporate Large"
+    ],
+    "series": [
+     {
+      "name": "Customer Account Relationships by Segment",
+      "metric": "Relationship count",
+      "values": [
+       9043.0,
+       5121.0,
+       2992.0,
+       1883.0,
+       638.0,
+       599.0
+      ],
+      "value_format": "integer",
+      "purpose": "comparison",
+      "display": "bar"
+     },
+     {
+      "name": "Average Closing Balance by Segment",
+      "metric": "Average closing balance",
+      "values": [
+       17309.209295,
+       17235.487077,
+       17517.368391,
+       18048.390723,
+       17185.831027,
+       16792.431397
+      ],
+      "value_format": "money",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Top 10 Customer Segments by Transactions",
+      "metric": "Transaction count",
+      "values": [
+       262457.0,
+       147838.0,
+       84293.0,
+       55119.0,
+       18272.0,
+       17341.0
+      ],
+      "value_format": "integer",
+      "purpose": "ranking",
+      "display": "bar"
+     }
+    ],
+    "value_format": "integer",
+    "x_label": "Segment name",
+    "y_label": "Relationship count"
+   },
+   "title": "Segment scorecard",
+   "insight": "The Mass Market segment has the highest number of customer account relationships at 9,043, while the Corporate Large segment has the lowest at 599. This indicates a significant concentration of relationships in the Mass Market segment compared to others. The Corporate SME segment has the highest average closing balance at 18,048.39, while the Corporate Large segment has the lowest at 16,792.43. This indicates a significant difference in average closing balances across different customer segments. The Mass Market segment leads with 262,457 transactions, while the Corporate Large segment has the fewest at 17,341 transactions.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the trend of the number of customer interactions per month by Segment Name?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_customer_segment.segment_name, DATE_FORMAT(fact_customer_interaction.interaction_timestamp, '%Y-%m') AS interaction_month, COUNT(fact_customer_interaction.interaction_key) AS interaction_count FROM fact_customer_interaction JOIN dim_customer ON fact_customer_interaction.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name, interaction_month",
+   "columns": [
+    "segment_name",
+    "interaction_month",
+    "interaction_count"
+   ],
+   "rows": [
+    [
+     "Corporate SME",
+     "2025-07",
+     31
+    ],
+    [
+     "Affluent",
+     "2026-04",
+     39
+    ],
+    [
+     "Mass Market",
+     "2025-06",
+     121
+    ],
+    [
+     "Mass Market",
+     "2025-08",
+     119
+    ],
+    [
+     "Mass Affluent",
+     "2024-11",
+     70
+    ],
+    [
+     "Mass Affluent",
+     "2026-03",
+     65
+    ],
+    [
+     "Mass Affluent",
+     "2024-08",
+     82
+    ],
+    [
+     "Affluent",
+     "2025-07",
+     46
+    ],
+    [
+     "Mass Affluent",
+     "2026-04",
+     64
+    ],
+    [
+     "Corporate SME",
+     "2025-03",
+     26
+    ],
+    [
+     "Mass Market",
+     "2025-03",
+     112
+    ],
+    [
+     "Mass Market",
+     "2025-09",
+     113
+    ],
+    [
+     "Mass Market",
+     "2025-04",
+     124
+    ],
+    [
+     "Mass Affluent",
+     "2024-07",
+     73
+    ],
+    [
+     "Corporate SME",
+     "2026-03",
+     23
+    ],
+    [
+     "Affluent",
+     "2025-08",
+     29
+    ],
+    [
+     "Private Banking",
+     "2026-02",
+     7
+    ],
+    [
+     "Corporate SME",
+     "2025-09",
+     29
+    ],
+    [
+     "Mass Market",
+     "2025-10",
+     111
+    ],
+    [
+     "Mass Market",
+     "2025-01",
+     103
+    ],
+    [
+     "Affluent",
+     "2025-05",
+     46
+    ],
+    [
+     "Mass Market",
+     "2024-07",
+     111
+    ],
+    [
+     "Affluent",
+     "2026-05",
+     43
+    ],
+    [
+     "Mass Market",
+     "2026-03",
+     132
+    ],
+    [
+     "Mass Affluent",
+     "2025-02",
+     51
+    ],
+    [
+     "Mass Market",
+     "2024-10",
+     113
+    ],
+    [
+     "Affluent",
+     "2024-10",
+     33
+    ],
+    [
+     "Affluent",
+     "2025-01",
+     40
+    ],
+    [
+     "Mass Market",
+     "2026-02",
+     95
+    ],
+    [
+     "Mass Market",
+     "2024-09",
+     110
+    ],
+    [
+     "Mass Market",
+     "2026-01",
+     100
+    ],
+    [
+     "Mass Affluent",
+     "2026-05",
+     57
+    ],
+    [
+     "Mass Affluent",
+     "2024-10",
+     65
+    ],
+    [
+     "Corporate Large",
+     "2025-10",
+     8
+    ],
+    [
+     "Corporate SME",
+     "2025-11",
+     23
+    ],
+    [
+     "Mass Market",
+     "2024-08",
+     109
+    ],
+    [
+     "Corporate SME",
+     "2025-02",
+     25
+    ],
+    [
+     "Mass Affluent",
+     "2026-01",
+     60
+    ],
+    [
+     "Affluent",
+     "2026-02",
+     36
+    ],
+    [
+     "Mass Market",
+     "2026-05",
+     125
+    ],
+    [
+     "Mass Market",
+     "2026-04",
+     83
+    ],
+    [
+     "Mass Affluent",
+     "2025-08",
+     64
+    ],
+    [
+     "Affluent",
+     "2025-02",
+     34
+    ],
+    [
+     "Mass Affluent",
+     "2025-10",
+     72
+    ],
+    [
+     "Mass Market",
+     "2025-12",
+     94
+    ],
+    [
+     "Corporate SME",
+     "2024-08",
+     28
+    ],
+    [
+     "Mass Affluent",
+     "2025-04",
+     69
+    ],
+    [
+     "Corporate SME",
+     "2025-12",
+     25
+    ],
+    [
+     "Mass Affluent",
+     "2025-03",
+     53
+    ],
+    [
+     "Mass Market",
+     "2025-05",
+     110
+    ],
+    [
+     "Mass Market",
+     "2024-12",
+     116
+    ],
+    [
+     "Affluent",
+     "2025-04",
+     48
+    ],
+    [
+     "Mass Market",
+     "2024-11",
+     115
+    ],
+    [
+     "Mass Affluent",
+     "2025-01",
+     53
+    ],
+    [
+     "Mass Market",
+     "2026-06",
+     76
+    ],
+    [
+     "Private Banking",
+     "2024-08",
+     7
+    ],
+    [
+     "Mass Affluent",
+     "2024-09",
+     62
+    ],
+    [
+     "Corporate SME",
+     "2025-01",
+     30
+    ],
+    [
+     "Mass Market",
+     "2025-07",
+     104
+    ],
+    [
+     "Affluent",
+     "2024-12",
+     37
+    ],
+    [
+     "Private Banking",
+     "2025-09",
+     10
+    ],
+    [
+     "Mass Market",
+     "2025-02",
+     104
+    ],
+    [
+     "Mass Affluent",
+     "2026-06",
+     53
+    ],
+    [
+     "Affluent",
+     "2025-03",
+     36
+    ],
+    [
+     "Mass Affluent",
+     "2026-02",
+     62
+    ],
+    [
+     "Corporate SME",
+     "2024-11",
+     27
+    ],
+    [
+     "Affluent",
+     "2026-01",
+     37
+    ],
+    [
+     "Mass Affluent",
+     "2025-06",
+     54
+    ],
+    [
+     "Mass Affluent",
+     "2025-07",
+     67
+    ],
+    [
+     "Mass Market",
+     "2025-11",
+     111
+    ],
+    [
+     "Corporate Large",
+     "2025-05",
+     9
+    ],
+    [
+     "Mass Affluent",
+     "2025-05",
+     56
+    ],
+    [
+     "Private Banking",
+     "2026-03",
+     7
+    ],
+    [
+     "Affluent",
+     "2024-11",
+     34
+    ],
+    [
+     "Affluent",
+     "2026-03",
+     34
+    ],
+    [
+     "Private Banking",
+     "2026-01",
+     10
+    ],
+    [
+     "Corporate Large",
+     "2026-01",
+     12
+    ],
+    [
+     "Affluent",
+     "2024-07",
+     42
+    ],
+    [
+     "Mass Affluent",
+     "2025-12",
+     74
+    ],
+    [
+     "Corporate SME",
+     "2024-07",
+     29
+    ],
+    [
+     "Mass Affluent",
+     "2025-11",
+     72
+    ],
+    [
+     "Affluent",
+     "2024-08",
+     34
+    ],
+    [
+     "Corporate SME",
+     "2025-05",
+     25
+    ],
+    [
+     "Corporate SME",
+     "2026-01",
+     29
+    ],
+    [
+     "Mass Affluent",
+     "2024-12",
+     58
+    ],
+    [
+     "Affluent",
+     "2025-12",
+     30
+    ],
+    [
+     "Corporate SME",
+     "2026-02",
+     25
+    ],
+    [
+     "Affluent",
+     "2025-06",
+     39
+    ],
+    [
+     "Corporate SME",
+     "2025-06",
+     25
+    ],
+    [
+     "Affluent",
+     "2026-06",
+     29
+    ],
+    [
+     "Private Banking",
+     "2025-05",
+     7
+    ],
+    [
+     "Mass Affluent",
+     "2025-09",
+     54
+    ],
+    [
+     "Affluent",
+     "2025-10",
+     35
+    ],
+    [
+     "Corporate Large",
+     "2024-11",
+     11
+    ],
+    [
+     "Corporate SME",
+     "2026-04",
+     30
+    ],
+    [
+     "Affluent",
+     "2025-11",
+     53
+    ],
+    [
+     "Private Banking",
+     "2025-07",
+     10
+    ],
+    [
+     "Corporate SME",
+     "2024-09",
+     27
+    ],
+    [
+     "Private Banking",
+     "2024-12",
+     10
+    ],
+    [
+     "Private Banking",
+     "2025-08",
+     5
+    ],
+    [
+     "Corporate SME",
+     "2026-05",
+     29
+    ],
+    [
+     "Private Banking",
+     "2025-04",
+     4
+    ],
+    [
+     "Private Banking",
+     "2024-10",
+     8
+    ],
+    [
+     "Affluent",
+     "2025-09",
+     32
+    ],
+    [
+     "Corporate Large",
+     "2025-08",
+     11
+    ],
+    [
+     "Private Banking",
+     "2026-05",
+     11
+    ],
+    [
+     "Corporate Large",
+     "2025-04",
+     8
+    ],
+    [
+     "Corporate SME",
+     "2025-04",
+     25
+    ],
+    [
+     "Private Banking",
+     "2025-03",
+     8
+    ],
+    [
+     "Corporate SME",
+     "2025-08",
+     15
+    ],
+    [
+     "Corporate Large",
+     "2025-01",
+     9
+    ],
+    [
+     "Private Banking",
+     "2024-09",
+     4
+    ],
+    [
+     "Private Banking",
+     "2025-11",
+     6
+    ],
+    [
+     "Private Banking",
+     "2025-02",
+     15
+    ],
+    [
+     "Affluent",
+     "2024-09",
+     31
+    ],
+    [
+     "Corporate SME",
+     "2024-10",
+     22
+    ],
+    [
+     "Corporate Large",
+     "2026-06",
+     7
+    ],
+    [
+     "Private Banking",
+     "2025-12",
+     8
+    ],
+    [
+     "Corporate SME",
+     "2025-10",
+     33
+    ],
+    [
+     "Corporate Large",
+     "2024-10",
+     5
+    ],
+    [
+     "Corporate SME",
+     "2024-12",
+     18
+    ],
+    [
+     "Private Banking",
+     "2024-07",
+     6
+    ],
+    [
+     "Corporate Large",
+     "2024-12",
+     8
+    ],
+    [
+     "Corporate Large",
+     "2025-12",
+     9
+    ],
+    [
+     "Corporate Large",
+     "2024-07",
+     8
+    ],
+    [
+     "Private Banking",
+     "2025-06",
+     10
+    ],
+    [
+     "Corporate Large",
+     "2025-02",
+     12
+    ],
+    [
+     "Corporate Large",
+     "2026-02",
+     5
+    ],
+    [
+     "Corporate Large",
+     "2024-08",
+     7
+    ],
+    [
+     "Private Banking",
+     "2024-11",
+     6
+    ],
+    [
+     "Private Banking",
+     "2025-01",
+     2
+    ],
+    [
+     "Private Banking",
+     "2026-04",
+     6
+    ],
+    [
+     "Corporate SME",
+     "2026-06",
+     18
+    ],
+    [
+     "Corporate Large",
+     "2026-05",
+     8
+    ],
+    [
+     "Corporate Large",
+     "2025-11",
+     8
+    ],
+    [
+     "Corporate Large",
+     "2025-06",
+     6
+    ],
+    [
+     "Corporate Large",
+     "2026-03",
+     10
+    ],
+    [
+     "Private Banking",
+     "2025-10",
+     6
+    ],
+    [
+     "Corporate Large",
+     "2026-04",
+     8
+    ],
+    [
+     "Corporate Large",
+     "2025-03",
+     8
+    ],
+    [
+     "Corporate Large",
+     "2025-07",
+     5
+    ],
+    [
+     "Corporate Large",
+     "2025-09",
+     5
+    ],
+    [
+     "Corporate Large",
+     "2024-09",
+     5
+    ]
+   ],
+   "row_count": 143,
+   "spec": {
+    "categories": [
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06"
+    ],
+    "series": [
+     {
+      "name": "Corporate SME",
+      "values": [
+       29.0,
+       28.0,
+       27.0,
+       22.0,
+       27.0,
+       18.0,
+       30.0,
+       25.0,
+       26.0,
+       25.0,
+       25.0,
+       25.0,
+       31.0,
+       15.0,
+       29.0,
+       33.0,
+       23.0,
+       25.0,
+       29.0,
+       25.0,
+       23.0,
+       30.0,
+       29.0,
+       18.0
+      ]
+     },
+     {
+      "name": "Affluent",
+      "values": [
+       42.0,
+       34.0,
+       31.0,
+       33.0,
+       34.0,
+       37.0,
+       40.0,
+       34.0,
+       36.0,
+       48.0,
+       46.0,
+       39.0,
+       46.0,
+       29.0,
+       32.0,
+       35.0,
+       53.0,
+       30.0,
+       37.0,
+       36.0,
+       34.0,
+       39.0,
+       43.0,
+       29.0
+      ]
+     },
+     {
+      "name": "Mass Market",
+      "values": [
+       111.0,
+       109.0,
+       110.0,
+       113.0,
+       115.0,
+       116.0,
+       103.0,
+       104.0,
+       112.0,
+       124.0,
+       110.0,
+       121.0,
+       104.0,
+       119.0,
+       113.0,
+       111.0,
+       111.0,
+       94.0,
+       100.0,
+       95.0,
+       132.0,
+       83.0,
+       125.0,
+       76.0
+      ]
+     },
+     {
+      "name": "Mass Affluent",
+      "values": [
+       73.0,
+       82.0,
+       62.0,
+       65.0,
+       70.0,
+       58.0,
+       53.0,
+       51.0,
+       53.0,
+       69.0,
+       56.0,
+       54.0,
+       67.0,
+       64.0,
+       54.0,
+       72.0,
+       72.0,
+       74.0,
+       60.0,
+       62.0,
+       65.0,
+       64.0,
+       57.0,
+       53.0
+      ]
+     },
+     {
+      "name": "Private Banking",
+      "values": [
+       6.0,
+       7.0,
+       4.0,
+       8.0,
+       6.0,
+       10.0,
+       2.0,
+       15.0,
+       8.0,
+       4.0,
+       7.0,
+       10.0,
+       10.0,
+       5.0,
+       10.0,
+       6.0,
+       6.0,
+       8.0,
+       10.0,
+       7.0,
+       7.0,
+       6.0,
+       11.0,
+       null
+      ]
+     },
+     {
+      "name": "Corporate Large",
+      "values": [
+       8.0,
+       7.0,
+       5.0,
+       5.0,
+       11.0,
+       8.0,
+       9.0,
+       12.0,
+       8.0,
+       8.0,
+       9.0,
+       6.0,
+       5.0,
+       11.0,
+       5.0,
+       8.0,
+       8.0,
+       9.0,
+       12.0,
+       5.0,
+       10.0,
+       8.0,
+       8.0,
+       7.0
+      ]
+     }
+    ],
+    "series_label": "Segment name",
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Interaction count",
+    "value_format": "integer",
+    "partial_period": "2026-06",
+    "note": "The last period (2026-06) is incomplete: the data end on 21 Jun 2026."
+   },
+   "title": "Monthly Interaction Trend by Customer Segment",
+   "insight": "The Mass Market segment consistently shows the highest number of interactions, peaking at 132 in March 2026. In contrast, the Private Banking segment has the lowest interaction count, with a peak of 15 in February 2025. The Affluent segment experienced its highest interaction count of 53 in November 2025, while the Corporate SME segment peaked at 33 in October 2025.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer interactions where Is Resolved = 1 per Segment Name?",
+   "purpose": "composition",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT cs.segment_name, COUNT(CASE WHEN cif.is_resolved = 1 THEN 1 END) / COUNT(*) AS share_resolved FROM fact_customer_interaction AS cif JOIN dim_customer AS c ON cif.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key GROUP BY cs.segment_name",
+   "columns": [
+    "segment_name",
+    "share_resolved"
+   ],
+   "rows": [
+    [
+     "Corporate SME",
+     0.7715
+    ],
+    [
+     "Affluent",
+     0.7603
+    ],
+    [
+     "Mass Market",
+     0.7376
+    ],
+    [
+     "Mass Affluent",
+     0.757
+    ],
+    [
+     "Private Banking",
+     0.7514
+    ],
+    [
+     "Corporate Large",
+     0.75
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "categories": [
+     "Corporate SME",
+     "Affluent",
+     "Mass Affluent",
+     "Private Banking",
+     "Corporate Large",
+     "Mass Market"
+    ],
+    "series": [
+     {
+      "name": "Share resolved",
+      "values": [
+       0.7715,
+       0.7603,
+       0.757,
+       0.7514,
+       0.75,
+       0.7376
+      ]
+     }
+    ],
+    "type": "bar",
+    "y_label": "Share resolved",
+    "x_label": "Segment name",
+    "value_format": "percent"
+   },
+   "title": "Resolution Rate by Customer Segment",
+   "insight": "Corporate SME has the highest resolution rate at 77.1%, while Mass Market has the lowest at 73.8%. This indicates that Corporate SME interactions are more likely to be resolved compared to other segments.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Satisfaction Score per Segment Name? | What is the total Revenue Generated per Segment Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Average Satisfaction Score by Segment\nSELECT dim_customer_segment.segment_name, AVG(fact_customer_interaction.satisfaction_score) AS average_satisfaction_score FROM fact_customer_interaction JOIN dim_customer ON fact_customer_interaction.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name\n\n-- Total Revenue by Segment\nSELECT dim_customer_segment.segment_name, SUM(fact_campaign_response.revenue_generated) AS total_revenue FROM fact_campaign_response JOIN dim_customer ON fact_campaign_response.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name",
+   "columns": [
+    "Segment name",
+    "Average Satisfaction Score by Segment",
+    "Total Revenue by Segment"
+   ],
+   "rows": [
+    [
+     "Private Banking",
+     5.896,
+     185204.8
+    ],
+    [
+     "Corporate Large",
+     5.6875,
+     231946.72
+    ],
+    [
+     "Mass Affluent",
+     5.5086,
+     1973923.94
+    ],
+    [
+     "Mass Market",
+     5.5063,
+     3431392.12
+    ],
+    [
+     "Affluent",
+     5.3846,
+     1127470.64
+    ],
+    [
+     "Corporate SME",
+     5.3144,
+     707636.1
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Private Banking",
+     "Corporate Large",
+     "Mass Affluent",
+     "Mass Market",
+     "Affluent",
+     "Corporate SME"
+    ],
+    "series": [
+     {
+      "name": "Average Satisfaction Score by Segment",
+      "metric": "Average satisfaction score",
+      "values": [
+       5.896,
+       5.6875,
+       5.5086,
+       5.5063,
+       5.3846,
+       5.3144
+      ],
+      "value_format": "decimal",
+      "purpose": "kpi",
+      "display": "heat"
+     },
+     {
+      "name": "Total Revenue by Segment",
+      "metric": "Total revenue",
+      "values": [
+       185204.8,
+       231946.72,
+       1973923.94,
+       3431392.12,
+       1127470.64,
+       707636.1
+      ],
+      "value_format": "money",
+      "purpose": "kpi",
+      "display": "bar"
+     }
+    ],
+    "value_format": "decimal",
+    "x_label": "Segment name",
+    "y_label": "Average satisfaction score"
+   },
+   "title": "Segment scorecard",
+   "insight": "The highest average satisfaction score is 5.9 for Private Banking, while the lowest is 5.31 for Corporate SME. The Mass Market segment generated the highest total revenue at 3,431,392.12, while the Private Banking segment generated the lowest at 185,204.8.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

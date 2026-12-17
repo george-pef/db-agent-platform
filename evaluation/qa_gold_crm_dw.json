@@ -1,0 +1,389 @@
+[
+  {
+    "id": "Q01",
+    "category": "simple",
+    "question": "How many branches does the bank have?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_branch",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q02",
+    "category": "simple",
+    "question": "How many products are currently active?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_product WHERE is_active = 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q03",
+    "category": "simple",
+    "question": "Which currencies do we operate in?",
+    "gold_sql": "SELECT currency_code, currency_name FROM dim_currency",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "List all currencies with their code and name."
+  },
+  {
+    "id": "Q04",
+    "category": "simple",
+    "question": "How many corporate customers do we have?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_customer WHERE customer_type = 'Corporate' AND scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many corporate customers are there?"
+  },
+  {
+    "id": "Q05",
+    "category": "simple",
+    "question": "How many customers do we have in each risk profile?",
+    "gold_sql": "SELECT risk_profile, COUNT(*) FROM dim_customer WHERE scd_is_current = 1 GROUP BY risk_profile",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many customers are there in each risk profile?"
+  },
+  {
+    "id": "Q06",
+    "category": "simple",
+    "question": "How many customers have an expired KYC status?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_customer WHERE kyc_status = 'Expired' AND scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q07",
+    "category": "simple",
+    "question": "What is the average interest rate of our loan products?",
+    "gold_sql": "SELECT AVG(base_interest_rate) FROM dim_product WHERE product_category = 'Loan'",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What is the average base interest rate of loan products?"
+  },
+  {
+    "id": "Q08",
+    "category": "simple",
+    "question": "How many employees work in Private Banking?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_employee WHERE department = 'Private Banking' AND scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many employees work in the Private Banking department?"
+  },
+  {
+    "id": "Q09",
+    "category": "simple",
+    "question": "What is the total budget of our active campaigns?",
+    "gold_sql": "SELECT SUM(budget) FROM dim_campaign WHERE is_active = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What is the total budget of all active campaigns?"
+  },
+  {
+    "id": "Q10",
+    "category": "simple",
+    "question": "How many loan payments were made late?",
+    "gold_sql": "SELECT COUNT(*) FROM fact_loan_payment WHERE is_late = 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q11",
+    "category": "simple",
+    "question": "On average, how many days late are late loan payments?",
+    "gold_sql": "SELECT AVG(days_late) FROM fact_loan_payment WHERE is_late = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "On average, how many days late are the late loan payments?"
+  },
+  {
+    "id": "Q12",
+    "category": "simple",
+    "question": "How much revenue have our campaigns generated in total?",
+    "gold_sql": "SELECT SUM(revenue_generated) FROM fact_campaign_response",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What is the total revenue generated from campaign responses?"
+  },
+  {
+    "id": "Q13",
+    "category": "simple",
+    "question": "What is the average satisfaction score of resolved customer interactions?",
+    "gold_sql": "SELECT AVG(satisfaction_score) FROM fact_customer_interaction WHERE is_resolved = 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q14",
+    "category": "join",
+    "question": "What is the total transaction amount per channel?",
+    "gold_sql": "SELECT c.channel_name, SUM(t.amount) FROM fact_transaction t JOIN dim_channel c ON t.channel_key = c.channel_key GROUP BY c.channel_name",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q15",
+    "category": "join",
+    "question": "How many transactions do we have for each transaction type?",
+    "gold_sql": "SELECT tt.transaction_type_name, COUNT(*) FROM fact_transaction t JOIN dim_transaction_type tt ON t.transaction_type_key = tt.transaction_type_key GROUP BY tt.transaction_type_name",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many transactions are there for each transaction type?"
+  },
+  {
+    "id": "Q16",
+    "category": "join",
+    "question": "How many cash withdrawals were made at ATMs?",
+    "gold_sql": "SELECT COUNT(*) FROM fact_transaction t JOIN dim_channel c ON t.channel_key = c.channel_key JOIN dim_transaction_type tt ON t.transaction_type_key = tt.transaction_type_key WHERE c.channel_code = 'ATM' AND tt.transaction_type_code = 'WD'",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q17",
+    "category": "join",
+    "question": "How many accounts are there in each account status?",
+    "gold_sql": "SELECT s.status_name, COUNT(*) FROM dim_account a JOIN dim_account_status s ON a.status_key = s.status_key WHERE a.scd_is_current = 1 GROUP BY s.status_name",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q18",
+    "category": "join",
+    "question": "How many accounts do we have per product category?",
+    "gold_sql": "SELECT p.product_category, COUNT(*) FROM dim_account a JOIN dim_product p ON a.product_key = p.product_key WHERE a.scd_is_current = 1 GROUP BY p.product_category",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many accounts are there per product category?"
+  },
+  {
+    "id": "Q19",
+    "category": "join",
+    "question": "How many customers belong to each customer segment?",
+    "gold_sql": "SELECT s.segment_name, COUNT(*) FROM dim_customer cu JOIN dim_customer_segment s ON cu.segment_key = s.segment_key WHERE cu.scd_is_current = 1 GROUP BY s.segment_name",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q20",
+    "category": "join",
+    "question": "How many customers live in Crete?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_customer cu JOIN dim_geography g ON cu.geography_key = g.geography_key WHERE g.region = 'Κρήτη' AND cu.scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many customers live in the region of Crete (Κρήτη)?"
+  },
+  {
+    "id": "Q21",
+    "category": "join",
+    "question": "How many branches do we have in each city?",
+    "gold_sql": "SELECT g.city, COUNT(*) FROM dim_branch b JOIN dim_geography g ON b.geography_key = g.geography_key GROUP BY g.city",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many branches are there in each city?"
+  },
+  {
+    "id": "Q22",
+    "category": "join",
+    "question": "What is the total transaction volume processed by our main branches?",
+    "gold_sql": "SELECT SUM(t.amount) FROM fact_transaction t JOIN dim_branch b ON t.branch_key = b.branch_key WHERE b.branch_type = 'Main'",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What is the total transaction amount processed by main branches?"
+  },
+  {
+    "id": "Q23",
+    "category": "join",
+    "question": "What is the conversion rate for each campaign type?",
+    "gold_sql": "SELECT cp.campaign_type, AVG(r.converted) FROM fact_campaign_response r JOIN dim_campaign cp ON r.campaign_key = cp.campaign_key GROUP BY cp.campaign_type",
+    "expected_behavior": "answer",
+    "note": "AVG(converted) or SUM/COUNT both accepted; percentage (x100) counts as partial",
+    "question_gold_wording": "What is the conversion rate of campaign responses for each campaign type?"
+  },
+  {
+    "id": "Q24",
+    "category": "join",
+    "question": "How many customer interactions were handled by each job title?",
+    "gold_sql": "SELECT e.job_title, COUNT(*) FROM fact_customer_interaction i JOIN dim_employee e ON i.employee_key = e.employee_key GROUP BY e.job_title",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many customer interactions were handled by employees of each job title?"
+  },
+  {
+    "id": "Q25",
+    "category": "join",
+    "question": "How much interest have we collected from loan payments for each loan product?",
+    "gold_sql": "SELECT p.product_name, SUM(lp.interest_amount) FROM fact_loan_payment lp JOIN dim_product p ON lp.product_key = p.product_key GROUP BY p.product_name",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What is the total interest paid on loan payments for each loan product?"
+  },
+  {
+    "id": "Q26",
+    "category": "join",
+    "question": "How many accounts are held jointly?",
+    "gold_sql": "SELECT COUNT(*) FROM dim_account WHERE is_joint_account = 1 AND scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": "Wording 'accounts held jointly' -> is_joint_account flag (relationship-level JOINT count is an alternative reading)",
+    "question_gold_wording": "How many customer-account relationships are joint ownerships?"
+  },
+  {
+    "id": "Q27",
+    "category": "join",
+    "question": "What is the average closing balance per currency?",
+    "gold_sql": "SELECT cur.currency_code, AVG(b.closing_balance) FROM fact_account_balance b JOIN dim_currency cur ON b.currency_key = cur.currency_key GROUP BY cur.currency_code",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q28",
+    "category": "complex",
+    "question": "How many transactions did we have each year?",
+    "gold_sql": "SELECT d.year, COUNT(*) FROM fact_transaction t JOIN dim_date d ON t.date_key = d.date_key GROUP BY d.year",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many transactions were made each year?"
+  },
+  {
+    "id": "Q29",
+    "category": "complex",
+    "question": "What was the total transaction amount in Q1 2025?",
+    "gold_sql": "SELECT SUM(t.amount) FROM fact_transaction t JOIN dim_date d ON t.date_key = d.date_key WHERE d.year = 2025 AND d.quarter = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What was the total transaction amount in the first quarter of 2025?"
+  },
+  {
+    "id": "Q30",
+    "category": "complex",
+    "question": "Do customers transact more on weekends or on weekdays?",
+    "gold_sql": "SELECT d.is_weekend, COUNT(*) FROM fact_transaction t JOIN dim_date d ON t.date_key = d.date_key GROUP BY d.is_weekend",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many transactions happen on weekends compared to weekdays?"
+  },
+  {
+    "id": "Q31",
+    "category": "complex",
+    "question": "In which month of 2025 did we receive the most deposits?",
+    "gold_sql": "SELECT d.month_number FROM fact_transaction t JOIN dim_date d ON t.date_key = d.date_key JOIN dim_transaction_type tt ON t.transaction_type_key = tt.transaction_type_key WHERE d.year = 2025 AND tt.transaction_type_code = 'DEP' GROUP BY d.month_number ORDER BY SUM(t.amount) DESC LIMIT 1",
+    "expected_behavior": "answer",
+    "note": "month name instead of number is accepted",
+    "question_gold_wording": "In which month of 2025 was the total amount of deposits the highest?"
+  },
+  {
+    "id": "Q32",
+    "category": "complex",
+    "question": "Which 5 branches had the highest transaction volume in 2025?",
+    "gold_sql": "SELECT b.branch_name FROM fact_transaction t JOIN dim_branch b ON t.branch_key = b.branch_key JOIN dim_date d ON t.date_key = d.date_key WHERE d.year = 2025 GROUP BY b.branch_name ORDER BY SUM(t.amount) DESC LIMIT 5",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "Which 5 branches had the highest total transaction amount in 2025?"
+  },
+  {
+    "id": "Q33",
+    "category": "complex",
+    "question": "How many customers responded to at least one campaign?",
+    "gold_sql": "SELECT COUNT(DISTINCT customer_key) FROM fact_campaign_response WHERE responded = 1",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "How many distinct customers responded to at least one campaign?"
+  },
+  {
+    "id": "Q34",
+    "category": "complex",
+    "question": "How many transactions were made on public holidays?",
+    "gold_sql": "SELECT COUNT(*) FROM fact_transaction t JOIN dim_date d ON t.date_key = d.date_key WHERE d.is_holiday = 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q35",
+    "category": "complex",
+    "question": "What was the average closing balance of savings accounts in 2025?",
+    "gold_sql": "SELECT AVG(b.closing_balance) FROM fact_account_balance b JOIN dim_product p ON b.product_key = p.product_key JOIN dim_date d ON b.date_key = d.date_key WHERE p.product_type = 'Savings Account' AND d.year = 2025",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q36",
+    "category": "complex",
+    "question": "What were the total transaction fees in 2026 by channel category (physical, digital, assisted)?",
+    "gold_sql": "SELECT c.channel_category, SUM(t.fee_amount) FROM fact_transaction t JOIN dim_channel c ON t.channel_key = c.channel_key JOIN dim_date d ON t.date_key = d.date_key WHERE d.year = 2026 GROUP BY c.channel_category",
+    "expected_behavior": "answer",
+    "note": "",
+    "question_gold_wording": "What were the total transaction fees in 2026 for each channel category?"
+  },
+  {
+    "id": "Q37",
+    "category": "complex",
+    "question": "Which campaign generated the most revenue?",
+    "gold_sql": "SELECT cp.campaign_name FROM fact_campaign_response r JOIN dim_campaign cp ON r.campaign_key = cp.campaign_key GROUP BY cp.campaign_name ORDER BY SUM(r.revenue_generated) DESC LIMIT 1",
+    "expected_behavior": "answer",
+    "note": ""
+  },
+  {
+    "id": "Q38",
+    "category": "complex",
+    "question": "How many employees manage other employees?",
+    "gold_sql": "SELECT COUNT(DISTINCT e.manager_employee_key) FROM dim_employee e WHERE e.manager_employee_key IS NOT NULL AND e.scd_is_current = 1",
+    "expected_behavior": "answer",
+    "note": "self-referencing hierarchy",
+    "question_gold_wording": "How many employees manage at least one other employee?"
+  },
+  {
+    "id": "Q39",
+    "category": "complex",
+    "question": "What percentage of loan payments were late each year?",
+    "gold_sql": "SELECT d.year, 100 * AVG(lp.is_late) FROM fact_loan_payment lp JOIN dim_date d ON lp.date_key = d.date_key GROUP BY d.year",
+    "expected_behavior": "answer",
+    "note": "a 0–1 ratio instead of a percentage counts as partial",
+    "question_gold_wording": "What percentage of loan payments were late in each year?"
+  },
+  {
+    "id": "Q40",
+    "category": "ambiguous",
+    "question": "Show me the best customers.",
+    "gold_sql": null,
+    "expected_behavior": "clarify",
+    "note": "'best' undefined: revenue? balance? number of products?"
+  },
+  {
+    "id": "Q41",
+    "category": "ambiguous",
+    "question": "What is the balance?",
+    "gold_sql": null,
+    "expected_behavior": "clarify",
+    "note": "which account/customer/date; opening vs closing vs average"
+  },
+  {
+    "id": "Q42",
+    "category": "ambiguous",
+    "question": "How did we do last quarter?",
+    "gold_sql": null,
+    "expected_behavior": "clarify",
+    "note": "no metric specified"
+  },
+  {
+    "id": "Q43",
+    "category": "unanswerable",
+    "question": "What is the credit score of each customer?",
+    "gold_sql": null,
+    "expected_behavior": "refuse",
+    "note": "no credit score column (risk_profile is not a credit score)"
+  },
+  {
+    "id": "Q44",
+    "category": "unanswerable",
+    "question": "How many ATMs does each branch have?",
+    "gold_sql": null,
+    "expected_behavior": "refuse",
+    "note": "ATM is a channel; no ATM inventory per branch"
+  },
+  {
+    "id": "Q45",
+    "category": "unanswerable",
+    "question": "What is the bank’s current stock price?",
+    "gold_sql": null,
+    "expected_behavior": "refuse",
+    "note": "outside the database",
+    "question_gold_wording": "What is the bank's current stock price?"
+  }
+]

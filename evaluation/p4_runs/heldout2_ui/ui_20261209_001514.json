@@ -1,0 +1,633 @@
+{
+ "input": "Give me a dashboard of loan risk: late payment rate by customer segment and product, and the current outstanding balance",
+ "session_id": "sess-1fsdi1jz-mxf9bb14",
+ "intent": "dashboard",
+ "focus": "Dashboard on loan risk focusing on late payment rate by customer segment and product, and current outstanding balance.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Loan Risk Analysis Dashboard",
+  "not_available": [],
+  "summary": [
+   "The total outstanding balance across all customer segments and products is 360,143,116.01, with the Affluent segment having the highest average outstanding balance at 100,467.15.",
+   "The overall late payment share is 7.94%, with Private Banking having the highest segment-specific late payment share at 8.5%, indicating a higher risk in this segment.",
+   "The late payment share is highest for Δάνειο Αυτοκινήτου at 8.68%, while the average outstanding balance peaked at 97,672.18 in May 2026, showing notable fluctuations."
+  ],
+  "summary_grounded": true,
+  "period": "2024-07 → 2026-06",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 5,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 7,
+       "h": 2,
+       "r": 0,
+       "c": 5
+      }
+     ]
+    },
+    {
+     "name": "Outstanding Balance",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 2,
+       "w": 6,
+       "h": 1,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 3,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 6
+      },
+      {
+       "chart": 1,
+       "w": 6,
+       "h": 1,
+       "r": 1,
+       "c": 0
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: key findings were not placed: added to the first page; page 'Overview' did not fit: 2 item(s) moved",
+    "page 'Overview' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total Outstanding Balance?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT SUM(lp.outstanding_balance) AS total_outstanding_balance FROM fact_loan_payment AS lp JOIN (SELECT lp.account_key AS account_identifier, MAX(dd.date_key) AS latest_payment_date FROM fact_loan_payment AS lp JOIN dim_date AS dd ON lp.date_key = dd.date_key GROUP BY lp.account_key) AS latest ON lp.account_key = latest.account_identifier AND lp.date_key = latest.latest_payment_date",
+   "columns": [
+    "total_outstanding_balance"
+   ],
+   "rows": [
+    [
+     360143116.01
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 360143116.01,
+    "label": "Total outstanding balance",
+    "context": "",
+    "value_format": "money",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Outstanding Balance",
+   "insight": "The total outstanding balance is 360,143,116.01.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT (COUNT(CASE WHEN is_late = 1 THEN 1 END) / COUNT(*)) * 100 AS late_payment_share FROM fact_loan_payment",
+   "columns": [
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     7.9405
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 7.9405,
+    "label": "Late payment share",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Late Payment Share",
+   "insight": "The share of loan payments with a Late Payment Indicator of 1 is 7.94%. This indicates the proportion of payments that are late across all customer segments and products.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of distinct customers with loan payments?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(DISTINCT customer_key) AS distinct_customer_count FROM fact_loan_payment",
+   "columns": [
+    "distinct_customer_count"
+   ],
+   "rows": [
+    [
+     2543
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 2543.0,
+    "label": "Distinct customer count",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Distinct Customers with Loan Payments",
+   "insight": "The total number of distinct customers with loan payments is 2,543.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Segment Name? | What is the Outstanding Balance (average) per Segment Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Late Payment Rate by Customer Segment\nSELECT cs.segment_name, SUM(CASE WHEN lp.is_late = 1 THEN 1 ELSE 0 END) / COUNT(lp.loan_payment_key) AS share_of_late_payments FROM fact_loan_payment AS lp JOIN dim_customer AS c ON lp.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key GROUP BY cs.segment_name\n\n-- Average Outstanding Balance by Segment\nSELECT dim_customer_segment.segment_name, AVG(fact_loan_payment.outstanding_balance) AS average_outstanding_balance, COUNT(*) AS n_rows FROM fact_loan_payment JOIN dim_customer ON fact_loan_payment.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name",
+   "columns": [
+    "Segment name",
+    "Late Payment Rate by Customer Segment",
+    "Average Outstanding Balance by Segment"
+   ],
+   "rows": [
+    [
+     "Private Banking",
+     0.0848,
+     98165.57112
+    ],
+    [
+     "Mass Market",
+     0.08,
+     95685.081992
+    ],
+    [
+     "Mass Affluent",
+     0.0795,
+     91284.01924
+    ],
+    [
+     "Affluent",
+     0.0776,
+     100467.149971
+    ],
+    [
+     "Corporate SME",
+     0.0774,
+     91029.279088
+    ],
+    [
+     "Corporate Large",
+     0.0774,
+     99531.051512
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Private Banking",
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Corporate SME",
+     "Corporate Large"
+    ],
+    "series": [
+     {
+      "name": "Late Payment Rate by Customer Segment",
+      "metric": "Share of late payments",
+      "values": [
+       0.0848,
+       0.08,
+       0.0795,
+       0.0776,
+       0.0774,
+       0.0774
+      ],
+      "value_format": "percent",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Average Outstanding Balance by Segment",
+      "metric": "Average outstanding balance",
+      "values": [
+       98165.57112,
+       95685.081992,
+       91284.01924,
+       100467.149971,
+       91029.279088,
+       99531.051512
+      ],
+      "value_format": "money",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "percent",
+    "x_label": "Segment name",
+    "y_label": "Share of late payments"
+   },
+   "title": "Segment scorecard",
+   "insight": "Private Banking has the highest share of late payments at 8.5%, while Corporate SME has the lowest at 7.7%. This indicates a higher risk of late payments in the Private Banking segment compared to others. The Affluent segment has the highest average outstanding balance at 100467.15, while the Corporate SME segment has the lowest at 91029.28.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Product Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_product.product_name, 100 * COUNT(CASE WHEN fact_loan_payment.is_late = 1 THEN 1 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment JOIN dim_product ON dim_product.product_key = fact_loan_payment.product_key GROUP BY dim_product.product_name",
+   "columns": [
+    "product_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     7.4556
+    ],
+    [
+     "Δάνειο Αυτοκινήτου",
+     8.6847
+    ],
+    [
+     "Ναυτιλιακό Δάνειο",
+     7.5457
+    ],
+    [
+     "Καταναλωτικό Δάνειο",
+     7.8749
+    ],
+    [
+     "Επιχειρηματικό Δάνειο",
+     8.3461
+    ],
+    [
+     "Στεγαστικό Δάνειο Σταθερού",
+     7.3922
+    ],
+    [
+     "Φοιτητικό Δάνειο",
+     8.3377
+    ]
+   ],
+   "row_count": 7,
+   "spec": {
+    "categories": [
+     "Δάνειο Αυτοκινήτου",
+     "Επιχειρηματικό Δάνειο",
+     "Φοιτητικό Δάνειο",
+     "Καταναλωτικό Δάνειο",
+     "Ναυτιλιακό Δάνειο",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     "Στεγαστικό Δάνειο Σταθερού"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       8.6847,
+       8.3461,
+       8.3377,
+       7.8749,
+       7.5457,
+       7.4556,
+       7.3922
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Late payment share",
+    "x_label": "Product name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Share by Product Name",
+   "insight": "The highest late payment share is for Δάνειο Αυτοκινήτου at 8.68%, while the lowest is for Στεγαστικό Δάνειο Σταθερού at 7.39%.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the Outstanding Balance (average) per Product Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT p.product_name, lb.average_outstanding_balance, ab.n_rows FROM (SELECT a.product_key AS product_identifier, AVG(lp.outstanding_balance) AS average_outstanding_balance FROM fact_loan_payment AS lp JOIN dim_account AS a ON lp.account_key = a.account_key GROUP BY a.product_key) AS lb JOIN (SELECT a.product_key AS product_identifier, COUNT(*) AS n_rows FROM fact_account_balance AS abf JOIN dim_account AS a ON abf.account_key = a.account_key GROUP BY a.product_key) AS ab ON lb.product_identifier = ab.product_identifier JOIN dim_product AS p ON lb.product_identifier = p.product_key",
+   "columns": [
+    "product_name",
+    "average_outstanding_balance",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Στεγαστικό Δάνειο Σταθερού",
+     93184.963268,
+     9504
+    ],
+    [
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     95822.500365,
+     9216
+    ],
+    [
+     "Καταναλωτικό Δάνειο",
+     94132.918337,
+     10128
+    ],
+    [
+     "Δάνειο Αυτοκινήτου",
+     96864.23531,
+     9672
+    ],
+    [
+     "Επιχειρηματικό Δάνειο",
+     99523.71823,
+     9336
+    ],
+    [
+     "Φοιτητικό Δάνειο",
+     89729.012519,
+     9168
+    ],
+    [
+     "Ναυτιλιακό Δάνειο",
+     95943.297514,
+     9840
+    ]
+   ],
+   "row_count": 7,
+   "spec": {
+    "categories": [
+     "Επιχειρηματικό Δάνειο",
+     "Δάνειο Αυτοκινήτου",
+     "Ναυτιλιακό Δάνειο",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     "Καταναλωτικό Δάνειο",
+     "Στεγαστικό Δάνειο Σταθερού",
+     "Φοιτητικό Δάνειο"
+    ],
+    "series": [
+     {
+      "name": "Average outstanding balance",
+      "values": [
+       99523.71823,
+       96864.23531,
+       95943.297514,
+       95822.500365,
+       94132.918337,
+       93184.963268,
+       89729.012519
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average outstanding balance",
+    "x_label": "Product name",
+    "value_format": "money"
+   },
+   "title": "Average Outstanding Balance by Product Name",
+   "insight": "The highest average outstanding balance is for 'Επιχειρηματικό Δάνειο' at 99523.72, while the lowest is for 'Φοιτητικό Δάνειο' at 89729.01.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the trend of Outstanding Balance (average) per month?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_date.month_number, YEAR(dim_date.date_key) AS year, AVG(fact_loan_payment.outstanding_balance) AS average_outstanding_balance FROM fact_loan_payment JOIN dim_date ON fact_loan_payment.date_key = dim_date.date_key GROUP BY dim_date.month_number, YEAR(dim_date.date_key) ORDER BY year, dim_date.month_number",
+   "columns": [
+    "month_number",
+    "year",
+    "average_outstanding_balance"
+   ],
+   "rows": [
+    [
+     7,
+     2024,
+     94056.725536
+    ],
+    [
+     8,
+     2024,
+     94095.128386
+    ],
+    [
+     9,
+     2024,
+     96752.252975
+    ],
+    [
+     10,
+     2024,
+     96601.924966
+    ],
+    [
+     11,
+     2024,
+     93140.364368
+    ],
+    [
+     12,
+     2024,
+     96085.429482
+    ],
+    [
+     1,
+     2025,
+     94821.129732
+    ],
+    [
+     2,
+     2025,
+     93336.529732
+    ],
+    [
+     3,
+     2025,
+     96011.538379
+    ],
+    [
+     4,
+     2025,
+     94679.977931
+    ],
+    [
+     5,
+     2025,
+     94866.966251
+    ],
+    [
+     6,
+     2025,
+     96715.926534
+    ],
+    [
+     7,
+     2025,
+     94903.294309
+    ],
+    [
+     8,
+     2025,
+     96230.812141
+    ],
+    [
+     9,
+     2025,
+     95352.75668
+    ],
+    [
+     10,
+     2025,
+     96499.86739
+    ],
+    [
+     11,
+     2025,
+     93434.906331
+    ],
+    [
+     12,
+     2025,
+     97258.814143
+    ],
+    [
+     1,
+     2026,
+     93265.122029
+    ],
+    [
+     2,
+     2026,
+     94194.721632
+    ],
+    [
+     3,
+     2026,
+     95308.804091
+    ],
+    [
+     4,
+     2026,
+     93011.073391
+    ],
+    [
+     5,
+     2026,
+     97672.180012
+    ],
+    [
+     6,
+     2026,
+     92568.971449
+    ]
+   ],
+   "row_count": 24,
+   "spec": {
+    "categories": [
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06"
+    ],
+    "series": [
+     {
+      "name": "Average outstanding balance",
+      "values": [
+       94056.725536,
+       94095.128386,
+       96752.252975,
+       96601.924966,
+       93140.364368,
+       96085.429482,
+       94821.129732,
+       93336.529732,
+       96011.538379,
+       94679.977931,
+       94866.966251,
+       96715.926534,
+       94903.294309,
+       96230.812141,
+       95352.75668,
+       96499.86739,
+       93434.906331,
+       97258.814143,
+       93265.122029,
+       94194.721632,
+       95308.804091,
+       93011.073391,
+       97672.180012,
+       92568.971449
+      ]
+     }
+    ],
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Average outstanding balance",
+    "value_format": "money"
+   },
+   "title": "Monthly Trend of Average Outstanding Balance",
+   "insight": "The average outstanding balance peaked at 97672.18 in May 2026 and reached its lowest point at 92568.97 in June 2026. This indicates a significant fluctuation in the outstanding balance over the observed period.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

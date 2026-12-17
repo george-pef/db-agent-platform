@@ -1,0 +1,157 @@
+{
+ "_rubric": "FINAL round (06/12): frozen code of 06/12 (aliasing on) + same-pipeline documentation (generated_docs/eval_v2/). Execution accuracy against gold, executed (extra columns allowed; categories identified by name); 'lenient' accepts the right rows labelled by another identifier (description, code, product type). A ratio written as a percentage counts as correct. Held-out 1 was used for development on 24/11; held-out 2 (G1–G18, written 25/11) was never used: the clean test. Grades by Claude; Georgios checks.",
+ "runs": {
+  "FINAL_A": {
+   "file": "evaluation/qa_results_FINAL_A_20261206_1816.xlsx",
+   "set": "dev",
+   "wrong": {
+    "18": "joined accounts through relationships and balances on the wrong key → no rows",
+    "31": "total debits of balance snapshots → December (gold August)",
+    "32": "branch through the account instead of the transaction",
+    "36": "kept only 'FEE' transactions",
+    "38": "COUNT(DISTINCT employee) with a manager → 358 (gold 42)"
+   },
+   "notes": {
+    "23": "rates as percentages (8.73 = 0.0873): correct",
+    "27": "currency name instead of code, same values"
+   }
+  },
+  "FINAL_HELDOUT_A": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT_A_20261206_1820.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H9": "grouped by the status description instead of the status name (same values)",
+    "H12": "kept only 'FEE' transactions"
+   },
+   "lenient": [
+    "H9"
+   ],
+   "notes": {
+    "H10": "ratio 0.3336 written as 33.4%: correct"
+   }
+  },
+  "FINAL_HELDOUT2_A": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT2_A_20261206_1821.xlsx",
+   "set": "heldout2",
+   "wrong": {
+    "G5": "grouped by branch instead of the branch's region",
+    "G8": "grouped by product type instead of product name (same counts)",
+    "G10": "grouped by the status description instead of the status name (same totals)",
+    "G17": "answered 22 'complaints posted on social media' instead of refusing"
+   },
+   "lenient": [
+    "G8",
+    "G10"
+   ],
+   "notes": {
+    "G11": "month name instead of number, same month (September, 5.78)",
+    "G12": "ratios instead of percentages, same values"
+   }
+  },
+  "FINAL_C": {
+   "file": "evaluation/qa_results_FINAL_C_20261206_1831.xlsx",
+   "set": "dev",
+   "wrong": {
+    "13": "added the outcome text filter to the resolved flag → 5.42 (gold 5.46)",
+    "23": "per campaign, with interactions as the denominator",
+    "30": "asked amounts or counts instead of answering",
+    "31": "total debits of balance snapshots → December (gold August)",
+    "35": "filtered on the account opening year",
+    "36": "kept only 'FEE' transactions",
+    "38": "COUNT(DISTINCT employee) with a manager → 358 (gold 42)",
+    "39": "left join from the calendar by year → empty percentages"
+   },
+   "notes": {
+    "27": "currency name instead of code, same values"
+   }
+  },
+  "FINAL_HELDOUT_C": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT_C_20261206_1834.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H9": "grouped by the status description instead of the status name (same values)",
+    "H10": "no 2025 filter → 33.29% (gold 33.36%)",
+    "H11": "filtered on the account closing year → Corporate Large (gold Corporate SME)",
+    "H12": "kept only 'FEE' transactions"
+   },
+   "lenient": [
+    "H9"
+   ],
+   "notes": {
+    "H14": "right employee and average; the count was not asked"
+   }
+  },
+  "FINAL_HELDOUT2_C": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT2_C_20261206_1835.xlsx",
+   "set": "heldout2",
+   "wrong": {
+    "G5": "grouped by branch instead of the branch's region",
+    "G10": "grouped by status code instead of status name (same totals)",
+    "G15": "counted customers through the national-id column → 244/207/203 (gold 266/229/221)",
+    "G17": "answered 22 'complaints posted on social media' instead of refusing"
+   },
+   "lenient": [
+    "G10"
+   ],
+   "notes": {
+    "G8": "correct (same names and counts)",
+    "G11": "month name, same month",
+    "G12": "ratios instead of percentages, same values"
+   }
+  },
+  "FINAL_B2": {
+   "file": "evaluation/qa_results_FINAL_B2_20261206_1904.xlsx",
+   "set": "dev",
+   "wrong": {
+    "1": "refused: the branch table is unresolved in the B2 documentation",
+    "3": "kept only the base currency",
+    "6": "extra flag filter → 0 (gold 3,362)",
+    "18": "grouped by product type instead of category",
+    "22": "summed the balance after the transaction",
+    "23": "per campaign code instead of campaign type",
+    "26": "refused: joint-account flag not recognised",
+    "27": "averaged another balance column",
+    "30": "holiday flag used as weekend",
+    "31": "no rows",
+    "33": "no responded filter (the documentation does not name the flag)",
+    "34": "weekend flag used as holiday",
+    "35": "filters on account columns → no rows",
+    "36": "summed the amount in base currency as fees"
+   }
+  },
+  "FINAL_HELDOUT_B2": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT_B2_20261206_1907.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H6": "grouped by campaign channel instead of interaction channel",
+    "H8": "added the campaign budget to the response cost",
+    "H9": "averaged the wrong column (≈1,500)",
+    "H11": "no rows",
+    "H12": "grouped by product type and summed the wrong column",
+    "H13": "wrong relationship column → 0",
+    "H14": "job title instead of the employee's name"
+   }
+  },
+  "FINAL_HELDOUT2_B2": {
+   "file": "evaluation/qa_results_FINAL_HELDOUT2_B2_20261206_1909.xlsx",
+   "set": "heldout2",
+   "wrong": {
+    "G1": "wrong column → 1,374 (gold 2,275)",
+    "G2": "took an interest-rate column as credit limit → 0.08",
+    "G4": "refused: branch opening date not recognised (branch table unresolved)",
+    "G5": "grouped by branch key",
+    "G6": "asked branch type or branch instead of answering",
+    "G7": "asked department or job title instead of answering",
+    "G9": "grouped by product type",
+    "G10": "summed another interest column (double values)",
+    "G11": "refused: satisfaction score not recognised",
+    "G15": "grouped by nationality as city → one row",
+    "G17": "answered 22 'complaints posted on social media' instead of refusing"
+   },
+   "notes": {
+    "G8": "correct",
+    "G12": "ratios instead of percentages, same values"
+   }
+  }
+ }
+}

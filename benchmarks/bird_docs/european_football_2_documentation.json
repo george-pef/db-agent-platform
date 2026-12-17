@@ -1,0 +1,2008 @@
+{
+ "tables": [
+  {
+   "table_name": "Player_Attributes",
+   "inferred_business_entity": "Player Attributes",
+   "table_description": "Table Player_Attributes of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for players",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "player_fifa_api_id",
+     "inferred_business_name": "player federation international football association api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the player fifa api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "player_api_id",
+     "inferred_business_name": "player api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the player api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2016-02-18 00:00:00",
+      "2015-11-19 00:00:00",
+      "2015-09-21 00:00:00"
+     ],
+     "business_description": "date Values: e.g. 2016-02-18 00:00:00",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "overall_rating",
+     "inferred_business_name": "Overall Rating",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the overall rating of the player Values: commonsense reasoning: The rating is between 0-100 which is calculated by FIFA. Higher overall rating means the player has a stronger overall strength.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "potential",
+     "inferred_business_name": "Potential",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "potential of the player Values: commonsense reasoning: The potential score is between 0-100 which is calculated by FIFA. Higher potential score means that the player has more potential",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "preferred_foot",
+     "inferred_business_name": "preferred foot",
+     "data_type": "TEXT",
+     "sample_values": [
+      "right",
+      "left"
+     ],
+     "business_description": "the player's preferred foot when attacking Values: right/ left",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "attacking_work_rate",
+     "inferred_business_name": "attacking work rate",
+     "data_type": "TEXT",
+     "sample_values": [
+      "medium",
+      "high",
+      "low"
+     ],
+     "business_description": "the player's attacking work rate Values: commonsense reasoning: • high: implies that the player is going to be in all of your attack moves • medium: implies that the player will select the attack actions he will join in • low: remain in his position while the team attacks",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defensive_work_rate",
+     "inferred_business_name": "Defensive Work Rate",
+     "data_type": "TEXT",
+     "sample_values": [
+      "medium",
+      "high",
+      "low"
+     ],
+     "business_description": "the player's defensive work rate Values: commonsense reasoning: • high: remain in his position and defense while the team attacks • medium: implies that the player will select the defensive actions he will join in • low: implies that the player is going to be in all of your attack moves instead of defensing",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "crossing",
+     "inferred_business_name": "Crossing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's crossing score Values: commonsense reasoning: Cross is a long pass into the opponent's goal towards the header of sixth-yard teammate. The crossing score is between 0-100 which measures the tendency/frequency of crosses in the box. Higher potential score means that the player performs better in crossing actions.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "finishing",
+     "inferred_business_name": "Finishing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's finishing rate Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "heading_accuracy",
+     "inferred_business_name": "heading accuracy",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's heading accuracy Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "short_passing",
+     "inferred_business_name": "short passing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's short passing score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "volleys",
+     "inferred_business_name": "Volleys",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's volley score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "dribbling",
+     "inferred_business_name": "Dribbling",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's dribbling score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "curve",
+     "inferred_business_name": "Curve",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's curve score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "free_kick_accuracy",
+     "inferred_business_name": "free kick accuracy",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's free kick accuracy Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "long_passing",
+     "inferred_business_name": "long passing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's long passing score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ball_control",
+     "inferred_business_name": "ball control",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's ball control score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "acceleration",
+     "inferred_business_name": "Acceleration",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's acceleration score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "sprint_speed",
+     "inferred_business_name": "sprint speed",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's sprint speed Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "agility",
+     "inferred_business_name": "Agility",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's agility Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "reactions",
+     "inferred_business_name": "Reactions",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's reactions score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "balance",
+     "inferred_business_name": "Balance",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's balance score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "shot_power",
+     "inferred_business_name": "shot power",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's shot power Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "jumping",
+     "inferred_business_name": "Jumping",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's jumping score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "stamina",
+     "inferred_business_name": "Stamina",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's stamina score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "strength",
+     "inferred_business_name": "Strength",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's strength score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "long_shots",
+     "inferred_business_name": "long shots",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's long shots score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "aggression",
+     "inferred_business_name": "Aggression",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's aggression score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "interceptions",
+     "inferred_business_name": "Interceptions",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's interceptions score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "positioning",
+     "inferred_business_name": "Positioning",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's \npositioning score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "vision",
+     "inferred_business_name": "Vision",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's vision score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "penalties",
+     "inferred_business_name": "Penalties",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's penalties score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "marking",
+     "inferred_business_name": "Marking",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's markingscore Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "standing_tackle",
+     "inferred_business_name": "standing tackle",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's standing tackle score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "sliding_tackle",
+     "inferred_business_name": "sliding tackle",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's sliding tackle score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gk_diving",
+     "inferred_business_name": "goalkeep diving",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's goalkeep diving score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gk_handling",
+     "inferred_business_name": "goalkeep handling",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's goalkeep diving score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gk_kicking",
+     "inferred_business_name": "goalkeep kicking",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's goalkeep kicking score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gk_positioning",
+     "inferred_business_name": "goalkeep positioning",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's goalkeep positioning score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "gk_reflexes",
+     "inferred_business_name": "goalkeep reflexes",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's goalkeep reflexes score Values: 0-100 which is calculated by FIFA",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Player",
+   "inferred_business_entity": "Player",
+   "table_description": "Table Player of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for players",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "player_api_id",
+     "inferred_business_name": "player api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the player api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "player_name",
+     "inferred_business_name": "player name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Aaron Appindangoye",
+      "Aaron Cresswell",
+      "Aaron Doran"
+     ],
+     "business_description": "player name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "player_fifa_api_id",
+     "inferred_business_name": "player federation international football association api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the player fifa api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "birthday",
+     "inferred_business_name": "Birthday",
+     "data_type": "TEXT",
+     "sample_values": [
+      "1992-02-29 00:00:00",
+      "1989-12-15 00:00:00",
+      "1991-05-13 00:00:00"
+     ],
+     "business_description": "the player's birthday Values: e.g. 1992-02-29 00:00:00 commonsense reasoning: Player A is older than player B means that A's birthday is earlier than B's",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "height",
+     "inferred_business_name": "Height",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's height",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "weight",
+     "inferred_business_name": "Weight",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the player's weight",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "League",
+   "inferred_business_entity": "League",
+   "table_description": "Table League of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for leagues",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "country_id",
+     "inferred_business_name": "country id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for countries",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Belgium Jupiler League",
+      "England Premier League",
+      "France Ligue 1"
+     ],
+     "business_description": "league name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Country",
+   "inferred_business_entity": "Country",
+   "table_description": "Table Country of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for countries",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "name",
+     "inferred_business_name": "Name",
+     "data_type": "VARCHAR(256)",
+     "sample_values": [
+      "Belgium",
+      "England",
+      "France"
+     ],
+     "business_description": "country name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Team",
+   "inferred_business_entity": "Team",
+   "table_description": "Table Team of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for teams",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_api_id",
+     "inferred_business_name": "team api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the team api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_fifa_api_id",
+     "inferred_business_name": "team federation international football association api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the team fifa api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_long_name",
+     "inferred_business_name": "team long name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "KRC Genk",
+      "Beerschot AC",
+      "SV Zulte-Waregem"
+     ],
+     "business_description": "the team's long name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_short_name",
+     "inferred_business_name": "team short name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "GEN",
+      "BAC",
+      "ZUL"
+     ],
+     "business_description": "the team's short name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Team_Attributes",
+   "inferred_business_entity": "Team Attributes",
+   "table_description": "Table Team_Attributes of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for teams",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_fifa_api_id",
+     "inferred_business_name": "team federation international football association api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the team fifa api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "team_api_id",
+     "inferred_business_name": "team api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the team api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2010-02-22 00:00:00",
+      "2014-09-19 00:00:00",
+      "2015-09-10 00:00:00"
+     ],
+     "business_description": "Date Values: e.g. 2010-02-22 00:00:00",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlaySpeed",
+     "inferred_business_name": "build Up Play Speed",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the speed in which attacks are put together Values: the score which is between 1-00 to measure the team's attack speed",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlaySpeedClass",
+     "inferred_business_name": "build Up Play Speed Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Balanced",
+      "Fast",
+      "Slow"
+     ],
+     "business_description": "the speed class Values: commonsense reasoning: • Slow: 1-33 • Balanced: 34-66 • Fast: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlayDribbling",
+     "inferred_business_name": "build Up Play Dribbling",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the tendency/ frequency of dribbling",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlayDribblingClass",
+     "inferred_business_name": "build Up Play Dribbling Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Little",
+      "Normal",
+      "Lots"
+     ],
+     "business_description": "the dribbling class Values: commonsense reasoning: • Little: 1-33 • Normal: 34-66 • Lots: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlayPassing",
+     "inferred_business_name": "build Up Play Passing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "affects passing distance and support from teammates",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlayPassingClass",
+     "inferred_business_name": "build Up Play Passing Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Mixed",
+      "Long",
+      "Short"
+     ],
+     "business_description": "the passing class Values: commonsense reasoning: • Short: 1-33 • Mixed: 34-66 • Long: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "buildUpPlayPositioningClass",
+     "inferred_business_name": "build Up Play Positioning Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Organised",
+      "Free Form"
+     ],
+     "business_description": "A team's freedom of movement in the 1st two thirds of the pitch Values: Organised / Free Form",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationPassing",
+     "inferred_business_name": "chance Creation Passing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Amount of risk in pass decision and run support",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationPassingClass",
+     "inferred_business_name": "chance Creation Passing Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Normal",
+      "Risky",
+      "Safe"
+     ],
+     "business_description": "the chance creation passing class Values: commonsense reasoning: • Safe: 1-33 • Normal: 34-66 • Risky: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationCrossing",
+     "inferred_business_name": "chance Creation Crossing",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The tendency / frequency of crosses into the box",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationCrossingClass",
+     "inferred_business_name": "chance Creation Crossing Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Normal",
+      "Lots",
+      "Little"
+     ],
+     "business_description": "the chance creation crossing class Values: commonsense reasoning: • Little: 1-33 • Normal: 34-66 • Lots: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationShooting",
+     "inferred_business_name": "chance Creation Shooting",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "The tendency / frequency of shots taken",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationShootingClass",
+     "inferred_business_name": "chance Creation Shooting Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Normal",
+      "Lots",
+      "Little"
+     ],
+     "business_description": "the chance creation shooting class Values: commonsense reasoning: • Little: 1-33 • Normal: 34-66 • Lots: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "chanceCreationPositioningClass",
+     "inferred_business_name": "chance Creation Positioning Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Organised",
+      "Free Form"
+     ],
+     "business_description": "A team’s freedom of movement in the final third of the pitch Values: Organised / Free Form",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defencePressure",
+     "inferred_business_name": "defence Pressure",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Affects how high up the pitch the team will start pressuring",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defencePressureClass",
+     "inferred_business_name": "defence Pressure Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Medium",
+      "Deep",
+      "High"
+     ],
+     "business_description": "the defence pressure class Values: commonsense reasoning: • Deep: 1-33 • Medium: 34-66 • High: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defenceAggression",
+     "inferred_business_name": "defence Aggression",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Affect the team’s approach to tackling the ball possessor",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defenceAggressionClass",
+     "inferred_business_name": "defence Aggression Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Press",
+      "Double",
+      "Contain"
+     ],
+     "business_description": "the defence aggression class Values: commonsense reasoning: • Contain: 1-33 • Press: 34-66 • Double: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defenceTeamWidth",
+     "inferred_business_name": "defence Team Width",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Affects how much the team will shift to the ball side",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defenceTeamWidthClass",
+     "inferred_business_name": "defence Team Width Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Normal",
+      "Wide",
+      "Narrow"
+     ],
+     "business_description": "the defence team width class Values: commonsense reasoning: • Narrow: 1-33 • Normal: 34-66 • Wide: 66-100",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "defenceDefenderLineClass",
+     "inferred_business_name": "defence Defender Line Class",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Cover",
+      "Offside Trap"
+     ],
+     "business_description": "Affects the shape and strategy of the defence Values: Cover/ Offside Trap",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Match",
+   "inferred_business_entity": "Match",
+   "table_description": "Table Match of the european_football_2 database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id for matches",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "country_id",
+     "inferred_business_name": "country id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "country id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "league_id",
+     "inferred_business_name": "league id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "league id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "season",
+     "inferred_business_name": "Season",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2008/2009",
+      "2009/2010",
+      "2010/2011"
+     ],
+     "business_description": "the season of the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "stage",
+     "inferred_business_name": "Stage",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the stage of the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "date",
+     "inferred_business_name": "Date",
+     "data_type": "TEXT",
+     "sample_values": [
+      "2008-08-17 00:00:00",
+      "2008-08-16 00:00:00",
+      "2008-09-24 00:00:00"
+     ],
+     "business_description": "the date of the match Values: e.g. 2008-08-17 00:00:00",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "match_api_id",
+     "inferred_business_name": "match api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the match api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_team_api_id",
+     "inferred_business_name": "home team api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the home team api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_team_api_id",
+     "inferred_business_name": "away team api id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the away team api",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_team_goal",
+     "inferred_business_name": "home team goal",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the goal of the home team",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_team_goal",
+     "inferred_business_name": "away team goal",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the goal of the away team",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X1",
+     "inferred_business_name": "Home Player X1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X2",
+     "inferred_business_name": "Home Player X2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X3",
+     "inferred_business_name": "Home Player X3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X4",
+     "inferred_business_name": "Home Player X4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X5",
+     "inferred_business_name": "Home Player X5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X6",
+     "inferred_business_name": "Home Player X6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X7",
+     "inferred_business_name": "Home Player X7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X8",
+     "inferred_business_name": "Home Player X8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X9",
+     "inferred_business_name": "Home Player X9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X10",
+     "inferred_business_name": "Home Player X10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_X11",
+     "inferred_business_name": "Home Player X11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player X11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X1",
+     "inferred_business_name": "Away Player X1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X2",
+     "inferred_business_name": "Away Player X2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X3",
+     "inferred_business_name": "Away Player X3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X4",
+     "inferred_business_name": "Away Player X4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X5",
+     "inferred_business_name": "Away Player X5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X6",
+     "inferred_business_name": "Away Player X6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X7",
+     "inferred_business_name": "Away Player X7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X8",
+     "inferred_business_name": "Away Player X8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X9",
+     "inferred_business_name": "Away Player X9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X10",
+     "inferred_business_name": "Away Player X10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_X11",
+     "inferred_business_name": "Away Player X11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player X11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y1",
+     "inferred_business_name": "Home Player Y1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y2",
+     "inferred_business_name": "Home Player Y2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y3",
+     "inferred_business_name": "Home Player Y3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y4",
+     "inferred_business_name": "Home Player Y4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y5",
+     "inferred_business_name": "Home Player Y5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y6",
+     "inferred_business_name": "Home Player Y6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y7",
+     "inferred_business_name": "Home Player Y7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y8",
+     "inferred_business_name": "Home Player Y8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y9",
+     "inferred_business_name": "Home Player Y9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y10",
+     "inferred_business_name": "Home Player Y10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_Y11",
+     "inferred_business_name": "Home Player Y11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player Y11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y1",
+     "inferred_business_name": "Away Player Y1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y2",
+     "inferred_business_name": "Away Player Y2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y3",
+     "inferred_business_name": "Away Player Y3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y4",
+     "inferred_business_name": "Away Player Y4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y5",
+     "inferred_business_name": "Away Player Y5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y6",
+     "inferred_business_name": "Away Player Y6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y7",
+     "inferred_business_name": "Away Player Y7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y8",
+     "inferred_business_name": "Away Player Y8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y9",
+     "inferred_business_name": "Away Player Y9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y10",
+     "inferred_business_name": "Away Player Y10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_Y11",
+     "inferred_business_name": "Away Player Y11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player Y11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_1",
+     "inferred_business_name": "Home Player 1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_2",
+     "inferred_business_name": "Home Player 2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_3",
+     "inferred_business_name": "Home Player 3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_4",
+     "inferred_business_name": "Home Player 4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_5",
+     "inferred_business_name": "Home Player 5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_6",
+     "inferred_business_name": "Home Player 6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_7",
+     "inferred_business_name": "Home Player 7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_8",
+     "inferred_business_name": "Home Player 8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_9",
+     "inferred_business_name": "Home Player 9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_10",
+     "inferred_business_name": "Home Player 10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "home_player_11",
+     "inferred_business_name": "Home Player 11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Home Player 11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_1",
+     "inferred_business_name": "Away Player 1",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 1",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_2",
+     "inferred_business_name": "Away Player 2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_3",
+     "inferred_business_name": "Away Player 3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 3",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_4",
+     "inferred_business_name": "Away Player 4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 4",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_5",
+     "inferred_business_name": "Away Player 5",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_6",
+     "inferred_business_name": "Away Player 6",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 6",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_7",
+     "inferred_business_name": "Away Player 7",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 7",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_8",
+     "inferred_business_name": "Away Player 8",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_9",
+     "inferred_business_name": "Away Player 9",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 9",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_10",
+     "inferred_business_name": "Away Player 10",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "away_player_11",
+     "inferred_business_name": "Away Player 11",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Away Player 11",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "goal",
+     "inferred_business_name": "Goal",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<goal><value><comment>n</comment><stats><goals>1</goals><sho",
+      "<goal><value><comment>n</comment><stats><goals>1</goals><sho",
+      "<goal><value><comment>n</comment><stats><goals>1</goals><sho"
+     ],
+     "business_description": "the goal of the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "shoton",
+     "inferred_business_name": "shot on",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<shoton><value><stats><blocked>1</blocked></stats><event_inc",
+      "<shoton><value><stats><blocked>1</blocked></stats><event_inc",
+      "<shoton><value><stats><blocked>1</blocked></stats><event_inc"
+     ],
+     "business_description": "the shot on goal of the match Values: commonsense reasoning: A shot on goal is a shot that enters the goal or would have entered the goal if it had not been blocked by the goalkeeper or another defensive player.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "shotoff",
+     "inferred_business_name": "shot off",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<shotoff><value><stats><shotoff>1</shotoff></stats><event_in",
+      "<shotoff><value><stats><shotoff>1</shotoff></stats><event_in",
+      "<shotoff><value><stats><shotoff>1</shotoff></stats><event_in"
+     ],
+     "business_description": "the shot off goal of the match, which is the opposite of shot on",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "foulcommit",
+     "inferred_business_name": "foul commit",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<foulcommit><value><stats><foulscommitted>1</foulscommitted>",
+      "<foulcommit><value><stats><foulscommitted>1</foulscommitted>",
+      "<foulcommit><value><stats><foulscommitted>1</foulscommitted>"
+     ],
+     "business_description": "the fouls occurred in the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "card",
+     "inferred_business_name": "Card",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<card><value><comment>y</comment><stats><ycards>1</ycards></",
+      "<card />",
+      "<card><value><comment>y</comment><stats><ycards>1</ycards></"
+     ],
+     "business_description": "the cards given in the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "cross",
+     "inferred_business_name": "Cross",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<cross><value><stats><crosses>1</crosses></stats><event_inci",
+      "<cross><value><stats><crosses>1</crosses></stats><event_inci",
+      "<cross><value><stats><crosses>1</crosses></stats><event_inci"
+     ],
+     "business_description": "Balls sent into the opposition team's area from a wide position in the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "corner",
+     "inferred_business_name": "Corner",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<corner><value><stats><corners>1</corners></stats><event_inc",
+      "<corner><value><stats><corners>1</corners></stats><event_inc",
+      "<corner><value><stats><corners>1</corners></stats><event_inc"
+     ],
+     "business_description": "Ball goes out of play for a corner kick in the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "possession",
+     "inferred_business_name": "Possession",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<possession><value><comment>56</comment><event_incident_type",
+      "<possession><value><comment>65</comment><event_incident_type",
+      "<possession><value><comment>45</comment><event_incident_type"
+     ],
+     "business_description": "The duration from a player taking over the ball in the match",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "B365H",
+     "inferred_business_name": "B365H",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "B365H",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "B365D",
+     "inferred_business_name": "B365D",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "B365D",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "B365A",
+     "inferred_business_name": "B365A",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "B365A",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BWH",
+     "inferred_business_name": "Bwh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bwh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BWD",
+     "inferred_business_name": "Bwd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bwd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BWA",
+     "inferred_business_name": "Bwa",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bwa",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IWH",
+     "inferred_business_name": "Iwh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Iwh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IWD",
+     "inferred_business_name": "Iwd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Iwd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IWA",
+     "inferred_business_name": "Iwa",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Iwa",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LBH",
+     "inferred_business_name": "Lbh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Lbh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LBD",
+     "inferred_business_name": "Lbd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Lbd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LBA",
+     "inferred_business_name": "Lba",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Lba",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PSH",
+     "inferred_business_name": "Psh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Psh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PSD",
+     "inferred_business_name": "Psd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Psd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PSA",
+     "inferred_business_name": "Psa",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Psa",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WHH",
+     "inferred_business_name": "Whh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Whh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WHD",
+     "inferred_business_name": "Whd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Whd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WHA",
+     "inferred_business_name": "Wha",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Wha",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SJH",
+     "inferred_business_name": "Sjh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Sjh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SJD",
+     "inferred_business_name": "Sjd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Sjd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SJA",
+     "inferred_business_name": "Sja",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Sja",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "VCH",
+     "inferred_business_name": "Vch",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Vch",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "VCD",
+     "inferred_business_name": "Vcd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Vcd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "VCA",
+     "inferred_business_name": "Vca",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Vca",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GBH",
+     "inferred_business_name": "Gbh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Gbh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GBD",
+     "inferred_business_name": "Gbd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Gbd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GBA",
+     "inferred_business_name": "Gba",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Gba",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BSH",
+     "inferred_business_name": "Bsh",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bsh",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BSD",
+     "inferred_business_name": "Bsd",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bsd",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BSA",
+     "inferred_business_name": "Bsa",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Bsa",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The european_football_2 database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "Player_Attributes",
+   "source_column": "player_fifa_api_id",
+   "target_table": "Player",
+   "target_column": "player_fifa_api_id",
+   "relationship_label": "Player Attributes references Player",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "Player_Attributes",
+   "source_column": "player_api_id",
+   "target_table": "Player",
+   "target_column": "player_api_id",
+   "relationship_label": "Player Attributes references Player",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "Team_Attributes",
+   "source_column": "team_fifa_api_id",
+   "target_table": "Team",
+   "target_column": "team_fifa_api_id",
+   "relationship_label": "Team Attributes references Team",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "Team_Attributes",
+   "source_column": "team_api_id",
+   "target_table": "Team",
+   "target_column": "team_api_id",
+   "relationship_label": "Team Attributes references Team",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

@@ -1,0 +1,912 @@
+{
+  "tables": [
+    {
+      "table_name": "dim_brand",
+      "inferred_business_entity": "Brand",
+      "table_description": "Stores information about brands, including their names, handles, types, and other attributes related to their market presence.",
+      "columns": [
+        {
+          "column_name": "brand_handle",
+          "inferred_business_name": "Brand Handle",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [],
+          "business_description": "Social media handle of the brand.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_key",
+          "inferred_business_name": "Brand Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each brand.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_name",
+          "inferred_business_name": "Brand Name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [],
+          "business_description": "The name of the brand.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_type",
+          "inferred_business_name": "Brand Type",
+          "data_type": "ENUM('own', 'competitor', 'neutral')",
+          "sample_values": [],
+          "business_description": "Type of the brand, indicating if it's owned, a competitor, or neutral.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "country",
+          "inferred_business_name": "Country",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [],
+          "business_description": "Country where the brand is located.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "created_at",
+          "inferred_business_name": "Created At",
+          "data_type": "TIMESTAMP",
+          "sample_values": [],
+          "business_description": "Timestamp when the brand record was created.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "industry",
+          "inferred_business_name": "Industry",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [],
+          "business_description": "Industry to which the brand belongs.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_active",
+          "inferred_business_name": "Is Active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [],
+          "business_description": "Indicates if the brand is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_platform",
+      "inferred_business_entity": "Social Media Platform",
+      "table_description": "Stores information about social media platforms used for brand sentiment analysis, including names and codes.",
+      "columns": [
+        {
+          "column_name": "base_url",
+          "inferred_business_name": "Base URL",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "https://twitter.com"
+          ],
+          "business_description": "Base URL for the social media platform.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_active",
+          "inferred_business_name": "Is Active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if the platform is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "platform_code",
+          "inferred_business_name": "Platform Code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "twitter"
+          ],
+          "business_description": "Unique code representing the social media platform.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "platform_key",
+          "inferred_business_name": "Platform Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each social media platform.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "platform_name",
+          "inferred_business_name": "Platform Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Twitter/X"
+          ],
+          "business_description": "The name of the social media platform.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_topic",
+      "inferred_business_entity": "Topic",
+      "table_description": "Stores information about topics related to brand sentiment, including names and categories of topics.",
+      "columns": [
+        {
+          "column_name": "description",
+          "inferred_business_name": "Description",
+          "data_type": "TEXT",
+          "sample_values": [],
+          "business_description": "Description of the topic.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_active",
+          "inferred_business_name": "Is Active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if the topic is currently active.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_category",
+          "inferred_business_name": "Topic Category",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "product",
+            "service",
+            "brand"
+          ],
+          "business_description": "Category to which the topic belongs.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_code",
+          "inferred_business_name": "Topic Code",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "availability",
+            "brand_image",
+            "customer_service"
+          ],
+          "business_description": "Unique code representing the topic.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_key",
+          "inferred_business_name": "Topic Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each topic.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_name",
+          "inferred_business_name": "Topic Name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [
+            "Pricing",
+            "Quality",
+            "Packaging"
+          ],
+          "business_description": "The name of the topic related to brand sentiment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_date",
+      "inferred_business_entity": "Date",
+      "table_description": "Stores date-related information for analysis, including various attributes of the date.",
+      "columns": [
+        {
+          "column_name": "date_key",
+          "inferred_business_name": "Date Key",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Temporal Data Type: DATE - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each date.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "day_name",
+          "inferred_business_name": "Day Name",
+          "data_type": "VARCHAR",
+          "sample_values": [],
+          "business_description": "The name of the day (e.g., Monday, Tuesday).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "day_of_week",
+          "inferred_business_name": "Day of Week",
+          "data_type": "INT",
+          "sample_values": [
+            "6",
+            "0",
+            "1"
+          ],
+          "business_description": "The day of the week (0=Sunday, 1=Monday, etc.).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_weekend",
+          "inferred_business_name": "Is Weekend",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0"
+          ],
+          "business_description": "Indicates if the date falls on a weekend.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "month",
+          "inferred_business_name": "Month",
+          "data_type": "INT",
+          "sample_values": [
+            "6",
+            "7",
+            "8"
+          ],
+          "business_description": "The month of the date (1-12).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "month_name",
+          "inferred_business_name": "Month Name",
+          "data_type": "VARCHAR",
+          "sample_values": [],
+          "business_description": "The name of the month (e.g., January, February).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "quarter",
+          "inferred_business_name": "Quarter",
+          "data_type": "INT",
+          "sample_values": [
+            "2",
+            "3"
+          ],
+          "business_description": "The quarter of the year (1-4).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "week",
+          "inferred_business_name": "Week",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "The week number of the year.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "year",
+          "inferred_business_name": "Year",
+          "data_type": "INT",
+          "sample_values": [
+            "2026"
+          ],
+          "business_description": "The year of the date.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_language",
+      "inferred_business_entity": "Language",
+      "table_description": "Stores information about languages used in posts, including their codes and names.",
+      "columns": [
+        {
+          "column_name": "language_code",
+          "inferred_business_name": "Language Code",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "el",
+            "en"
+          ],
+          "business_description": "Unique code representing the language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "language_key",
+          "inferred_business_name": "Language Key",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2"
+          ],
+          "business_description": "Unique identifier for each language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "language_name",
+          "inferred_business_name": "Language Name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Greek",
+            "English"
+          ],
+          "business_description": "The name of the language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "fact_post",
+      "inferred_business_entity": "Social Media Post",
+      "table_description": "Stores individual social media posts, including their text, metrics, and associated brand and platform information.",
+      "columns": [
+        {
+          "column_name": "author_followers",
+          "inferred_business_name": "Author Followers",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of followers the author has.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "author_handle",
+          "inferred_business_name": "Author Handle",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [],
+          "business_description": "Social media handle of the author of the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_key",
+          "inferred_business_name": "Brand Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the brand associated with the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "confidence",
+          "inferred_business_name": "Confidence",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Confidence level of the sentiment analysis.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date_key",
+          "inferred_business_name": "Date Key",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "References the date when the post was made.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "external_post_id",
+          "inferred_business_name": "External Post ID",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [],
+          "business_description": "Unique identifier for the post from the external platform.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "impressions_count",
+          "inferred_business_name": "Impressions Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of times the post was displayed.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "is_mock",
+          "inferred_business_name": "Is Mock",
+          "data_type": "TINYINT(1)",
+          "sample_values": [],
+          "business_description": "Indicates if the post is a mock or simulation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "language_key",
+          "inferred_business_name": "Language Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the language used in the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "likes_count",
+          "inferred_business_name": "Likes Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of likes the post received.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "llm_model",
+          "inferred_business_name": "LLM Model",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [],
+          "business_description": "Model used for processing the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "platform_key",
+          "inferred_business_name": "Platform Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the platform where the post was made.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "post_key",
+          "inferred_business_name": "Post Key",
+          "data_type": "BIGINT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each social media post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "post_text",
+          "inferred_business_name": "Post Text",
+          "data_type": "TEXT",
+          "sample_values": [],
+          "business_description": "Content of the social media post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "post_url",
+          "inferred_business_name": "Post URL",
+          "data_type": "VARCHAR(500)",
+          "sample_values": [],
+          "business_description": "URL link to the social media post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "posted_at",
+          "inferred_business_name": "Posted At",
+          "data_type": "TIMESTAMP",
+          "sample_values": [],
+          "business_description": "Timestamp when the post was published.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "processed_at",
+          "inferred_business_name": "Processed At",
+          "data_type": "TIMESTAMP",
+          "sample_values": [],
+          "business_description": "Timestamp when the post was processed for analysis.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "reach_score",
+          "inferred_business_name": "Reach Score",
+          "data_type": "DECIMAL(10,2)",
+          "sample_values": [],
+          "business_description": "Score representing the potential reach of the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "replies_count",
+          "inferred_business_name": "Replies Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of replies to the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "retweets_count",
+          "inferred_business_name": "Retweets Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of retweets the post received.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "sentiment_overall",
+          "inferred_business_name": "Overall Sentiment",
+          "data_type": "ENUM('positive', 'negative', 'neutral')",
+          "sample_values": [],
+          "business_description": "Overall sentiment of the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "sentiment_score",
+          "inferred_business_name": "Sentiment Score",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Numerical score representing the sentiment of the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "fact_post_aspect",
+      "inferred_business_entity": "Post Aspect",
+      "table_description": "Stores aspects of posts related to specific topics, including sentiment and evidence text.",
+      "columns": [
+        {
+          "column_name": "aspect_key",
+          "inferred_business_name": "Aspect Key",
+          "data_type": "BIGINT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each aspect of a post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "aspect_term",
+          "inferred_business_name": "Aspect Term",
+          "data_type": "VARCHAR(200)",
+          "sample_values": [],
+          "business_description": "Term referring to the specific aspect of the post.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_key",
+          "inferred_business_name": "Brand Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the brand associated with this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "confidence",
+          "inferred_business_name": "Confidence",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Confidence level of the sentiment analysis for this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date_key",
+          "inferred_business_name": "Date Key",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "References the date of the post associated with this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "evidence_text",
+          "inferred_business_name": "Evidence Text",
+          "data_type": "VARCHAR(500)",
+          "sample_values": [],
+          "business_description": "Text providing evidence for the sentiment of this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "opinion_term",
+          "inferred_business_name": "Opinion Term",
+          "data_type": "VARCHAR(200)",
+          "sample_values": [],
+          "business_description": "Term expressing the opinion regarding the aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "post_key",
+          "inferred_business_name": "Post Key",
+          "data_type": "BIGINT",
+          "sample_values": [],
+          "business_description": "References the post associated with this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "sentiment",
+          "inferred_business_name": "Sentiment",
+          "data_type": "ENUM('positive', 'negative', 'neutral')",
+          "sample_values": [],
+          "business_description": "Sentiment regarding the specific aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "sentiment_score",
+          "inferred_business_name": "Sentiment Score",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Numerical score representing the sentiment of this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_key",
+          "inferred_business_name": "Topic Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the topic related to this aspect.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "fact_sentiment_daily",
+      "inferred_business_entity": "Daily Sentiment Summary",
+      "table_description": "Stores daily summaries of sentiment for brands, capturing metrics related to brand performance.",
+      "columns": [
+        {
+          "column_name": "avg_confidence",
+          "inferred_business_name": "Average Confidence",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Average confidence level of sentiment analysis in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "avg_sentiment_score",
+          "inferred_business_name": "Average Sentiment Score",
+          "data_type": "DECIMAL(4,3)",
+          "sample_values": [],
+          "business_description": "Average sentiment score of all posts in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "brand_key",
+          "inferred_business_name": "Brand Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the brand associated with this sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date_key",
+          "inferred_business_name": "Date Key",
+          "data_type": "DATE",
+          "sample_values": [],
+          "business_description": "References the date of the sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "negative_count",
+          "inferred_business_name": "Negative Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of negative sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "negative_pct",
+          "inferred_business_name": "Negative Percentage",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [],
+          "business_description": "Percentage of negative sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "net_sentiment",
+          "inferred_business_name": "Net Sentiment",
+          "data_type": "DECIMAL(6,2)",
+          "sample_values": [],
+          "business_description": "Net sentiment score calculated from positive and negative counts.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "neutral_count",
+          "inferred_business_name": "Neutral Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of neutral sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "neutral_pct",
+          "inferred_business_name": "Neutral Percentage",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [],
+          "business_description": "Percentage of neutral sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "positive_count",
+          "inferred_business_name": "Positive Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of positive sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "positive_pct",
+          "inferred_business_name": "Positive Percentage",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [],
+          "business_description": "Percentage of positive sentiments in the summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "post_count",
+          "inferred_business_name": "Post Count",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Number of posts included in this sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "summary_key",
+          "inferred_business_name": "Summary Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "Unique identifier for each daily sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "topic_key",
+          "inferred_business_name": "Topic Key",
+          "data_type": "INT",
+          "sample_values": [],
+          "business_description": "References the topic associated with this sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "total_reach",
+          "inferred_business_name": "Total Reach",
+          "data_type": "BIGINT",
+          "sample_values": [],
+          "business_description": "Total reach of all posts included in this sentiment summary.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    }
+  ],
+  "overall_summary": "The schema supports brand sentiment analysis by capturing detailed information about brands, platforms, topics, dates, languages, and social media posts. The use of dimension and fact tables follows a star schema design, facilitating comprehensive reporting and analysis of brand performance across various dimensions. The schema is designed to support brand sentiment analysis by capturing detailed information about brands, platforms, topics, dates, languages, and social media posts. The use of dimension and fact tables follows a star schema design, which is common in data warehousing for analytical purposes. The integration of sentiment analysis metrics within the fact tables allows for comprehensive reporting and analysis of brand performance across various dimensions.",
+  "requires_human_feedback": false,
+  "relationships": [
+    {
+      "source_table": "fact_post",
+      "source_column": "brand_key",
+      "target_table": "dim_brand",
+      "target_column": "brand_key",
+      "relationship_label": "Social Media Post references Brand",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post",
+      "source_column": "platform_key",
+      "target_table": "dim_platform",
+      "target_column": "platform_key",
+      "relationship_label": "Social Media Post references Social Media Platform",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post",
+      "source_column": "date_key",
+      "target_table": "dim_date",
+      "target_column": "date_key",
+      "relationship_label": "Social Media Post references Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post",
+      "source_column": "language_key",
+      "target_table": "dim_language",
+      "target_column": "language_key",
+      "relationship_label": "Social Media Post references Language",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post_aspect",
+      "source_column": "post_key",
+      "target_table": "fact_post",
+      "target_column": "post_key",
+      "relationship_label": "Post Aspect references Social Media Post",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post_aspect",
+      "source_column": "topic_key",
+      "target_table": "dim_topic",
+      "target_column": "topic_key",
+      "relationship_label": "Post Aspect references Topic",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post_aspect",
+      "source_column": "brand_key",
+      "target_table": "dim_brand",
+      "target_column": "brand_key",
+      "relationship_label": "Post Aspect references Brand",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_post_aspect",
+      "source_column": "date_key",
+      "target_table": "dim_date",
+      "target_column": "date_key",
+      "relationship_label": "Post Aspect references Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_sentiment_daily",
+      "source_column": "brand_key",
+      "target_table": "dim_brand",
+      "target_column": "brand_key",
+      "relationship_label": "Daily Sentiment Summary references Brand",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_sentiment_daily",
+      "source_column": "date_key",
+      "target_table": "dim_date",
+      "target_column": "date_key",
+      "relationship_label": "Daily Sentiment Summary references Date",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_sentiment_daily",
+      "source_column": "topic_key",
+      "target_table": "dim_topic",
+      "target_column": "topic_key",
+      "relationship_label": "Daily Sentiment Summary references Topic",
+      "relationship_source": "database_fk"
+    }
+  ]
+}

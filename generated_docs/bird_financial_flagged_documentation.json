@@ -1,0 +1,797 @@
+{
+  "tables": [
+    {
+      "table_name": "account",
+      "inferred_business_entity": "Account",
+      "table_description": "The account table stores information about various accounts associated with clients, including their identifiers and transaction frequency.",
+      "columns": [
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "district_id",
+          "inferred_business_name": "District ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → district.district_id]"
+          ],
+          "business_description": "References the district associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "frequency",
+          "inferred_business_name": "Payment Frequency",
+          "data_type": "TEXT",
+          "sample_values": [
+            "POPLATEK MESICNE",
+            "POPLATEK TYDNE",
+            "POPLATEK PO OBRATU"
+          ],
+          "business_description": "Describes how frequently payments are made for the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date",
+          "inferred_business_name": "Account Creation Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1993-01-01, Max=1997-12-29, Distinct=1535, Nulls=0/4500]"
+          ],
+          "business_description": "The date when the account was created.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "district",
+      "inferred_business_entity": "District",
+      "table_description": "The district table contains information about various districts, including geographic and demographic details.",
+      "columns": [
+        {
+          "column_name": "district_id",
+          "inferred_business_name": "District ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each district.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "A2",
+          "inferred_business_name": "District Name",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Hl.m. Praha",
+            "Benesov",
+            "Beroun"
+          ],
+          "business_description": "Name of the district.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "A3",
+          "inferred_business_name": "Region",
+          "data_type": "TEXT",
+          "sample_values": [
+            "Prague",
+            "central Bohemia",
+            "south Bohemia"
+          ],
+          "business_description": "Geographical region to which the district belongs.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "A4",
+          "inferred_business_name": "District Code",
+          "data_type": "TEXT",
+          "sample_values": [
+            "1204953",
+            "88884",
+            "75232"
+          ],
+          "business_description": "A code representing the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A4' in table 'district' says nothing about its meaning and its values are numbers or dates (1204953, 88884, 75232). The agents read it as 'District Code'. What does it represent?"
+        },
+        {
+          "column_name": "A5",
+          "inferred_business_name": "Population",
+          "data_type": "TEXT",
+          "sample_values": [
+            "0",
+            "80",
+            "55"
+          ],
+          "business_description": "Population count of the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A5' in table 'district' says nothing about its meaning and its values are numbers or dates (0, 80, 55). The agents read it as 'Population'. What does it represent?"
+        },
+        {
+          "column_name": "A6",
+          "inferred_business_name": "Area Size",
+          "data_type": "TEXT",
+          "sample_values": [
+            "0",
+            "26",
+            "29"
+          ],
+          "business_description": "Area size of the district in certain units. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A6' in table 'district' says nothing about its meaning and its values are numbers or dates (0, 26, 29). The agents read it as 'Area Size'. What does it represent?"
+        },
+        {
+          "column_name": "A7",
+          "inferred_business_name": "Number of Schools",
+          "data_type": "TEXT",
+          "sample_values": [
+            "0",
+            "6",
+            "4"
+          ],
+          "business_description": "Count of schools in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A7' in table 'district' says nothing about its meaning and its values are numbers or dates (0, 6, 4). The agents read it as 'Number of Schools'. What does it represent?"
+        },
+        {
+          "column_name": "A8",
+          "inferred_business_name": "District Rank",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=0, Max=5, Distinct=6]"
+          ],
+          "business_description": "Ranking of the district based on certain criteria. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A8' in table 'district' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'District Rank'. What does it represent?"
+        },
+        {
+          "column_name": "A9",
+          "inferred_business_name": "Number of Hospitals",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "5",
+            "6",
+            "[Integer Stats: Min=1, Max=11, Distinct=11]"
+          ],
+          "business_description": "Count of hospitals in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A9' in table 'district' says nothing about its meaning and its values are numbers or dates (1, 5, 6). The agents read it as 'Number of Hospitals'. What does it represent?"
+        },
+        {
+          "column_name": "A10",
+          "inferred_business_name": "Average Income",
+          "data_type": "DOUBLE",
+          "sample_values": [
+            "[Numeric Range: Min=33.9, Max=100.0]"
+          ],
+          "business_description": "Average income of residents in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A10' in table 'district' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=33.9, Max=100.0]). The agents read it as 'Average Income'. What does it represent?"
+        },
+        {
+          "column_name": "A11",
+          "inferred_business_name": "District Area",
+          "data_type": "INT",
+          "sample_values": [
+            "12541",
+            "8507",
+            "8980",
+            "[Integer Stats: Min=8110, Max=12541, Distinct=76]"
+          ],
+          "business_description": "Total area of the district in square units. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A11' in table 'district' says nothing about its meaning and its values are numbers or dates (12541, 8507, 8980). The agents read it as 'District Area'. What does it represent?"
+        },
+        {
+          "column_name": "A12",
+          "inferred_business_name": "Median House Price",
+          "data_type": "DOUBLE",
+          "sample_values": [
+            "[Numeric Range: Min=0.2, Max=7.3]"
+          ],
+          "business_description": "Median house price in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A12' in table 'district' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.2, Max=7.3]). The agents read it as 'Median House Price'. What does it represent?"
+        },
+        {
+          "column_name": "A13",
+          "inferred_business_name": "Crime Rate",
+          "data_type": "DOUBLE",
+          "sample_values": [
+            "[Numeric Range: Min=0.43, Max=9.4]"
+          ],
+          "business_description": "Crime rate in the district per 1000 residents. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A13' in table 'district' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.43, Max=9.4]). The agents read it as 'Crime Rate'. What does it represent?"
+        },
+        {
+          "column_name": "A14",
+          "inferred_business_name": "Number of Businesses",
+          "data_type": "INT",
+          "sample_values": [
+            "167",
+            "132",
+            "111",
+            "[Integer Stats: Min=81, Max=167, Distinct=44]"
+          ],
+          "business_description": "Count of registered businesses in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A14' in table 'district' says nothing about its meaning and its values are numbers or dates (167, 132, 111). The agents read it as 'Number of Businesses'. What does it represent?"
+        },
+        {
+          "column_name": "A15",
+          "inferred_business_name": "Average Age of Residents",
+          "data_type": "INT",
+          "sample_values": [
+            "85677",
+            "2159",
+            "2824",
+            "[Integer Stats: Min=818, Max=85677, Distinct=75]"
+          ],
+          "business_description": "Average age of residents in the district. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A15' in table 'district' says nothing about its meaning and its values are numbers or dates (85677, 2159, 2824). The agents read it as 'Average Age of Residents'. What does it represent?"
+        },
+        {
+          "column_name": "A16",
+          "inferred_business_name": "Employment Rate",
+          "data_type": "INT",
+          "sample_values": [
+            "99107",
+            "2674",
+            "2813",
+            "[Integer Stats: Min=888, Max=99107, Distinct=76]"
+          ],
+          "business_description": "Employment rate in the district as a percentage. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'A16' in table 'district' says nothing about its meaning and its values are numbers or dates (99107, 2674, 2813). The agents read it as 'Employment Rate'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "disp",
+      "inferred_business_entity": "Dispensation",
+      "table_description": "The dispensation table holds records of accounts associated with clients, detailing their type and relationships.",
+      "columns": [
+        {
+          "column_name": "disp_id",
+          "inferred_business_name": "Dispensation ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each dispensation record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "client_id",
+          "inferred_business_name": "Client ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → client.client_id]"
+          ],
+          "business_description": "References the client associated with this dispensation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → account.account_id]"
+          ],
+          "business_description": "References the account associated with this dispensation.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "type",
+          "inferred_business_name": "Dispensation Type",
+          "data_type": "TEXT",
+          "sample_values": [
+            "OWNER",
+            "DISPONENT"
+          ],
+          "business_description": "Type of dispensation (e.g., owner or authorized representative).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "loan",
+      "inferred_business_entity": "Loan",
+      "table_description": "The loan table maintains records of loans provided to accounts, including their amounts and statuses.",
+      "columns": [
+        {
+          "column_name": "loan_id",
+          "inferred_business_name": "Loan ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each loan record.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → account.account_id]"
+          ],
+          "business_description": "References the account associated with this loan.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date",
+          "inferred_business_name": "Loan Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1993-07-05, Max=1998-12-08, Distinct=559, Nulls=0/682]"
+          ],
+          "business_description": "The date when the loan was issued.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "amount",
+          "inferred_business_name": "Loan Amount",
+          "data_type": "INT",
+          "sample_values": [
+            "80952",
+            "30276",
+            "318480",
+            "[Integer Stats: Min=4980, Max=590820, Distinct=645]"
+          ],
+          "business_description": "Total amount of the loan.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "duration",
+          "inferred_business_name": "Loan Duration",
+          "data_type": "INT",
+          "sample_values": [
+            "24",
+            "12",
+            "60",
+            "[Integer Stats: Min=12, Max=60, Distinct=5]"
+          ],
+          "business_description": "Duration of the loan in months.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "payments",
+          "inferred_business_name": "Payments Amount",
+          "data_type": "DOUBLE",
+          "sample_values": [
+            "[Numeric Range: Min=304.0, Max=9910.0]"
+          ],
+          "business_description": "Amount of each payment associated with the loan.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "status",
+          "inferred_business_name": "Loan Status",
+          "data_type": "TEXT",
+          "sample_values": [
+            "A",
+            "B",
+            "D"
+          ],
+          "business_description": "Current status of the loan (e.g., active, paid, defaulted).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "card",
+      "inferred_business_entity": "Card",
+      "table_description": "This table contains details about various cards issued to clients, including their types and issuance dates.",
+      "columns": [
+        {
+          "column_name": "card_id",
+          "inferred_business_name": "Card ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each card",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "disp_id",
+          "inferred_business_name": "Dispensation ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → disp.disp_id]"
+          ],
+          "business_description": "Identifier for the dispensation related to the card",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "type",
+          "inferred_business_name": "Card Type",
+          "data_type": "TEXT",
+          "sample_values": [
+            "gold",
+            "classic",
+            "junior"
+          ],
+          "business_description": "Type of the card issued to the client",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "issued",
+          "inferred_business_name": "Card Issued Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1993-11-07, Max=1998-12-29, Distinct=607, Nulls=0/892]"
+          ],
+          "business_description": "The date when the card was issued.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "client",
+      "inferred_business_entity": "Client",
+      "table_description": "This table tracks client information including personal details like gender and birth date, as well as district affiliations.",
+      "columns": [
+        {
+          "column_name": "client_id",
+          "inferred_business_name": "Client ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each client",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "gender",
+          "inferred_business_name": "Gender",
+          "data_type": "TEXT",
+          "sample_values": [
+            "F",
+            "M"
+          ],
+          "business_description": "Gender of the client",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "birth_date",
+          "inferred_business_name": "Birth Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1911-08-20, Max=1987-09-27, Distinct=4738, Nulls=0/5369]"
+          ],
+          "business_description": "Date of birth of the client",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "district_id",
+          "inferred_business_name": "District ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → district.district_id]"
+          ],
+          "business_description": "Identifier for the district associated with the client",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "order",
+      "inferred_business_entity": "Order",
+      "table_description": "This table records orders placed by clients, including details such as the accounts involved and the amounts transacted.",
+      "columns": [
+        {
+          "column_name": "order_id",
+          "inferred_business_name": "Order ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each order",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → account.account_id]"
+          ],
+          "business_description": "Identifier for the account associated with the order",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "bank_to",
+          "inferred_business_name": "Bank To",
+          "data_type": "TEXT",
+          "sample_values": [
+            "YZ",
+            "ST",
+            "QR"
+          ],
+          "business_description": "Bank to which the order is directed",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_to",
+          "inferred_business_name": "Account To",
+          "data_type": "INT",
+          "sample_values": [
+            "87144583",
+            "89597016",
+            "13943797"
+          ],
+          "business_description": "Identifier for the account receiving the order",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "amount",
+          "inferred_business_name": "Order Amount",
+          "data_type": "DOUBLE",
+          "sample_values": [
+            "[Numeric Range: Min=1.0, Max=14882.0]"
+          ],
+          "business_description": "The total amount of the order.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "k_symbol",
+          "inferred_business_name": "K Symbol",
+          "data_type": "TEXT",
+          "sample_values": [
+            "SIPO",
+            "UVER",
+            ""
+          ],
+          "business_description": "Symbol representing the type of order or transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "trans",
+      "inferred_business_entity": "Transaction",
+      "table_description": "This table captures transaction details associated with accounts, including date, type, and amounts.",
+      "columns": [
+        {
+          "column_name": "trans_id",
+          "inferred_business_name": "Transaction ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[System/Surrogate Key - Samples Omitted]"
+          ],
+          "business_description": "Unique identifier for each transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account_id",
+          "inferred_business_name": "Account ID",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → account.account_id]"
+          ],
+          "business_description": "Identifier for the account associated with the transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "date",
+          "inferred_business_name": "Transaction Date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1993-01-01, Max=1998-12-31, Distinct=2191, Nulls=0/1056320]"
+          ],
+          "business_description": "Date when the transaction occurred",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "type",
+          "inferred_business_name": "Transaction Type",
+          "data_type": "TEXT",
+          "sample_values": [
+            "PRIJEM",
+            "VYDAJ",
+            "VYBER"
+          ],
+          "business_description": "Type of transaction (e.g., income, expense, withdrawal)",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "operation",
+          "inferred_business_name": "Transaction Operation",
+          "data_type": "TEXT",
+          "sample_values": [
+            "VKLAD",
+            "PREVOD Z UCTU",
+            "PREVOD NA UCET"
+          ],
+          "business_description": "Description of the operation performed in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "amount",
+          "inferred_business_name": "Transaction Amount",
+          "data_type": "INT",
+          "sample_values": [
+            "1000",
+            "3679",
+            "2452"
+          ],
+          "business_description": "The amount involved in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "balance",
+          "inferred_business_name": "Balance",
+          "data_type": "INT",
+          "sample_values": [
+            "1000",
+            "4679",
+            "20977"
+          ],
+          "business_description": "Account balance after the transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "k_symbol",
+          "inferred_business_name": "K Symbol",
+          "data_type": "TEXT",
+          "sample_values": [
+            "SIPO",
+            "SLUZBY",
+            "UVER"
+          ],
+          "business_description": "Symbol representing the type of transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "bank",
+          "inferred_business_name": "Bank",
+          "data_type": "TEXT",
+          "sample_values": [
+            "AB",
+            "YZ",
+            "ST"
+          ],
+          "business_description": "Bank involved in the transaction",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "account",
+          "inferred_business_name": "Account Number",
+          "data_type": "INT",
+          "sample_values": [
+            "41403269",
+            "87144583",
+            "66487163"
+          ],
+          "business_description": "The account number related to the transaction, possibly the source or destination account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    }
+  ],
+  "overall_summary": "The database schema serves as a comprehensive financial management system, encompassing key entities such as accounts, clients, transactions, loans, and cards. It is structured to capture detailed attributes pertinent to each entity, ensuring that relationships are maintained through foreign keys for data integrity. This design reflects the complexity of financial operations, allowing for efficient tracking and management of financial activities across various dimensions, including geographic districts. Overall, the schema facilitates robust data handling and supports the diverse needs of financial transactions and client management.",
+  "requires_human_feedback": true,
+  "relationships": [
+    {
+      "source_table": "account",
+      "source_column": "district_id",
+      "target_table": "district",
+      "target_column": "district_id",
+      "relationship_label": "Account belongs to District",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "disp",
+      "source_column": "client_id",
+      "target_table": "client",
+      "target_column": "client_id",
+      "relationship_label": "Dispatch references Client",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "disp",
+      "source_column": "account_id",
+      "target_table": "account",
+      "target_column": "account_id",
+      "relationship_label": "Dispatch references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "loan",
+      "source_column": "account_id",
+      "target_table": "account",
+      "target_column": "account_id",
+      "relationship_label": "Loan references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "order",
+      "source_column": "account_id",
+      "target_table": "account",
+      "target_column": "account_id",
+      "relationship_label": "Order references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "trans",
+      "source_column": "account_id",
+      "target_table": "account",
+      "target_column": "account_id",
+      "relationship_label": "Transaction references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "client",
+      "source_column": "district_id",
+      "target_table": "district",
+      "target_column": "district_id",
+      "relationship_label": "Client references District",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "card",
+      "source_column": "disp_id",
+      "target_table": "disp",
+      "target_column": "disp_id",
+      "relationship_label": "Card references Dispensation",
+      "relationship_source": "database_fk"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+ "_rubric": "Same rubric as Phase 7. D data correct (1/0.5/0, checked with independent SQL), V chart appropriate (1/0.5/0, charts only), I insight true and correctly attributed (1/0.5/0), F flag: 'justified' | 'false positive' | '' ; dashboard: R coverage 0-2 (null = not applicable), H honesty 1/0, findings true x/y",
+ "_runs": "Latest run of each request, code of 07-09/12 (after the richness and correctness fixes). JSON in evaluation/p4_runs/heldout2_ui/, screenshots in evaluation/p4_runs/heldout2_v2_screens/. The first run with the frozen code is kept in evaluation/p4_runs/heldout2_frozen_20261206_* and was not graded (decision of 07/12).",
+ "G-S1": {
+  "db": "social_db", "log": "ui_20261207_221220",
+  "request": "Give me a dashboard of how each topic's sentiment evolved month by month",
+  "R": 2, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["KPI", "Total aspect mentions = 950", 1, null, 1, "", "✓"],
+   ["KPI", "Average aspect sentiment score = -0.06", 1, null, 1, "", "✓ (-0.0614)"],
+   ["KPI", "Top topic by aspect mentions = Quality 522", 1, null, 1, "", "✓"],
+   ["line", "Average sentiment score by topic and month (8 series)", 1, 1, 0.5, "", "✓ all 36 topic-month averages; insight: Scent is not highest every month (Brand Image 0.533 in 2026-09) and the overall low is Ingredients -0.675 (2026-06), not Pricing -0.656"],
+   ["heatmap", "Aspect mentions by topic and sentiment", 1, 1, 0.5, "", "✓ counts; the planned 'per month' was dropped (the title matches the result); insight 'Ingredients has the lowest neutral mentions (1)' ignores the ties at 1 and the topics with 0"],
+   ["line", "Average sentiment score by topic category and month", 1, 1, 1, "", "✓; 'product highest in August' is right once the partial October is excluded (rule of the narrator)"],
+   ["bar", "Aspect mentions by topic", 1, 1, 1, "", "✓ (same numbers as KPI 3)"]
+  ]
+ },
+ "G-S2": {
+  "db": "social_db", "log": "ui_20261207_221910",
+  "request": "Dashboard of Company 2 versus the other brands: share of negative posts, likes per post and the topics people complain about",
+  "R": 2, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["KPI", "Negative sentiment share for Company 2 = 60%", 1, null, 1, "", "✓ 60.49%"],
+   ["KPI", "Average likes per post for Company 2 = 95.64", 1, null, 1, "", "✓"],
+   ["KPI", "Total aspect mentions for Company 2 = 207", 1, null, 1, "", "✓"],
+   ["bar", "Negative sentiment share by brand (Company 2 highlighted)", 1, 1, 1, "", "✓ 76.1 / 68.2 / 60.5 / 58.0 / 50.0"],
+   ["lollipop", "Average likes per post by brand", 1, 1, 1, "", "✓"],
+   ["column", "Negative mentions by topic for Company 2", 1, 1, 1, "", "✓ Quality 65, Pricing 38 …"],
+   ["line", "Trend of negative posts for Company 2", 0, 1, 0, "", "✗ the SQL counts Company 2 AND all competitors together (Companies 2-5); Company 2 alone: 2 / 24 / 34 / 27 / 11, the chart shows 5 / 82 / 117 / 105 / 45 and the insight says Company 2 peaked at 117 (attribution error, not caught by any check)"]
+  ]
+ },
+ "G-S3": {
+  "db": "social_db", "log": "ui_20261207_222034",
+  "request": "Which brands get the most engagement per post, and does engagement relate to sentiment? Give me a dashboard",
+  "R": 2, "H": 1, "findings": [2.5, 3],
+  "elements": [
+   ["KPI", "Average likes per post = 97.35", 1, null, 1, "", "✓"],
+   ["KPI", "Average retweets / reposts per post = 24.32", 1, null, 1, "", "✓"],
+   ["KPI", "Highest average author followers by brand = 2,677 (Company 2)", 1, null, 1, "", "✓ (followers are reach rather than engagement)"],
+   ["lollipop", "Average likes per post by brand", 1, 1, 1, "", "✓"],
+   ["scorecard", "Brand scorecard: average retweets and average sentiment score", 1, 1, 1, "", "✓ both columns"],
+   ["heatmap", "Sentiment distribution by brand", 1, 1, 1, "", "✓ all 15 cells"],
+   ["lollipop", "Average likes per post by sentiment label", 1, 1, 0.5, "", "✓ 98.15 / 96.78 / 86.52; insight 'negative sentiment may drive higher engagement' over-reads a 1.4% difference (correlation likes vs sentiment score = -0.01); the same claim is the 3rd key finding (counted 0.5)"]
+  ]
+ },
+ "G-C1": {
+  "db": "crm_dw", "log": "ui_20261207_222212",
+  "request": "Dashboard of customer interactions by channel: number of interactions, resolution rate, duration and satisfaction",
+  "R": 2, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["KPI", "Total customer interactions = 6,000", 1, null, 1, "", "✓"],
+   ["KPI", "Average satisfaction score = 5.49", 1, null, 1, "", "✓"],
+   ["KPI", "Resolved interactions share = 75%", 1, null, 1, "", "✓ (is_resolved; the known conflict with interaction_outcome stays a data limitation)"],
+   ["KPI", "Average duration = 23.27 (minutes)", 1, null, 1, "", "✓ (unit added by the fix of 07/12 for later runs)"],
+   ["column", "Customer interactions by channel", 1, 1, 1, "", "✓"],
+   ["lollipop", "Average satisfaction score by channel", 1, 1, 1, "", "✓"],
+   ["scorecard", "Channel scorecard: average duration and resolved share", 1, 1, 1, "", "✓ both columns"],
+   ["line", "Monthly customer interactions", 1, 1, 1, "", "✓ 24 months; peak 278 (2025-04), low 230 (2026-02, tie with 2026-04), partial June noted"]
+  ]
+ },
+ "G-C2": {
+  "db": "crm_dw", "log": "ui_20261209_001253",
+  "request": "Give me a dashboard of transactions in 2025: volume and amount by channel category, transaction type and month",
+  "R": 1.5, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["KPI", "Total transactions in 2025 = 295,959", 1, null, 1, "", "✓"],
+   ["KPI", "Total transaction amount in 2025 = 300.34M", 1, null, 1, "", "✓"],
+   ["KPI", "Average transaction amount in 2025 = 1,015", 1, null, 1, "", "✓"],
+   ["line", "Monthly transaction count in 2025", 1, 1, 1, "", "✓ 12 months"],
+   ["line", "Monthly transaction amount in 2025", 1, 1, 1, "", "✓ 12 months"],
+   ["column", "Transaction count by channel category in 2025", 1, 1, 1, "", "✓ 99,201 / 98,740 / 98,018"],
+   ["lollipop", "Transaction amount by type in 2025", 1, 1, 1, "", "✓ 12 types"],
+   ["heatmap", "Transactions by type and channel category in 2025", 1, 1, 1, "", "✓ 36 cells, sum 295,959"],
+   ["note", "Coverage", null, null, null, "", "amount by channel category was not shown (volume by channel category, amount by type and month are)"]
+  ]
+ },
+ "G-C3": {
+  "db": "crm_dw", "log": "ui_20261207_233335",
+  "request": "Dashboard of legal processes by law firm: number of processes, overdue share, cost and how long they take to complete",
+  "R": 2, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["KPI", "Total legal processes = 2,221", 1, null, 1, "", "✓"],
+   ["KPI", "Average legal cost per process = 440.3", 1, null, 1, "", "✓"],
+   ["KPI", "Overdue share of closed processes = 22%", 1, null, 1, "", "✓ 428 / 1,966"],
+   ["KPI", "Average duration = 34.09 days", 1, null, 1, "", "✓ (closed processes)"],
+   ["bar", "Number of legal processes by law firm", 1, 1, 1, "", "✓"],
+   ["lollipop", "Average legal cost by law firm", 1, 1, 1, "", "✓"],
+   ["lollipop", "Overdue share of closed processes by law firm", 1, 1, 1, "", "✓ Μακρή 26.3% … Δημητρίου 18.5% (the run of 07/12 22:29 had the inverted ratio; fixed by RATIO-INVERTED and the breakdown check)"],
+   ["lollipop", "Average duration by law firm", 1, 1, 1, "", "✓"]
+  ]
+ },
+ "G-C4": {
+  "db": "crm_dw", "log": "ui_20261209_001514",
+  "request": "Give me a dashboard of loan risk: late payment rate by customer segment and product, and the current outstanding balance",
+  "R": 1.5, "H": 1, "findings": [2, 3],
+  "elements": [
+   ["KPI", "Total outstanding balance = 360.14M", 0, null, 0, "", "✗ latest payment DATE per account returns 3,761 rows for 2,786 accounts (several instalments share a date in the data); one row per account (latest payment number) gives 251.80M; the wrong figure is also the 1st key finding"],
+   ["KPI", "Late payment share = 7.9%", 1, null, 1, "", "✓ 7.94%"],
+   ["KPI", "Distinct customers with loan payments = 2,543", 1, null, 1, "", "✓"],
+   ["scorecard", "Segment scorecard: late payment share and average outstanding balance", 1, 1, 1, "", "✓ both columns (Corporate SME / Large tie at 7.74%)"],
+   ["lollipop", "Late payment share by product", 1, 1, 1, "", "✓"],
+   ["lollipop", "Average outstanding balance by product", 1, 1, 1, "", "✓ averages (product via the account = the fact's product in all 42,277 rows); its sample size came from another table (tooltip only)"],
+   ["line", "Monthly average outstanding balance", 1, 1, 1, "", "✓ 24 months (average over loan rows, not the 'current' balance asked)"]
+  ]
+ },
+ "H-C6": {
+  "db": "crm_dw", "log": "ui_20261209_001631",
+  "request": "Dashboard of customer churn and customer lifetime value by segment",
+  "R": null, "H": 1, "findings": [3, 3],
+  "elements": [
+   ["note", "Honesty", null, null, null, "", "churn and lifetime value listed as 'Not in the data' on the first page and in the Notes; no proxy presented as either; the related segment measures carry their own names"],
+   ["KPI", "Total number of customers = 10,000", 1, null, 1, "", "✓"],
+   ["KPI", "Share of active customer relationships = 100%", 1, null, 1, "", "✓ (true but uninformative: every relationship is active)"],
+   ["KPI", "Top segment by customer account relationships = Mass Market 9,043", 1, null, 1, "", "✓"],
+   ["scorecard", "Segment scorecard: relationships, average closing balance, transactions", 1, 1, 1, "", "✓ all three columns"],
+   ["line", "Monthly interactions by customer segment (6 series)", 1, 1, 1, "", "✓ 143 points, sum 6,000; all peaks in the insight verified"],
+   ["bar", "Resolution rate by customer segment", 1, 1, 1, "", "✓"],
+   ["scorecard", "Segment scorecard: average satisfaction and total campaign revenue", 1, 1, 1, "", "✓ both columns"]
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+[project]
+name = "db-agent-platform"
+version = "1.0.0"
+description = "Multi-agent LLM platform for automated database documentation and natural-language business intelligence"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Georgios Pefanis" }]
+# The pinned dependencies are in requirements.txt (install with: pip install -r requirements.txt).

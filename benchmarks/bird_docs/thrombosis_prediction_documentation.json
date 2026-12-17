@@ -1,0 +1,697 @@
+{
+ "tables": [
+  {
+   "table_name": "Examination",
+   "inferred_business_entity": "Examination",
+   "table_description": "Table Examination of the thrombosis_prediction database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "ID",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "identification of the patient",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Examination Date",
+     "inferred_business_name": "Examination Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "Examination Date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "aCL IgG",
+     "inferred_business_name": "anti-Cardiolipin antibody (IgG)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "anti-Cardiolipin antibody (IgG) concentration",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "aCL IgM",
+     "inferred_business_name": "anti-Cardiolipin antibody (IgM)",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "anti-Cardiolipin antibody (IgM) concentration",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ANA",
+     "inferred_business_name": "anti-nucleus antibody",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "anti-nucleus antibody concentration",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ANA Pattern",
+     "inferred_business_name": "pattern observed in the sheet of ANA examination",
+     "data_type": "TEXT",
+     "sample_values": [
+      "P",
+      "P,S",
+      "S"
+     ],
+     "business_description": "pattern observed in the sheet of ANA examination",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "aCL IgA",
+     "inferred_business_name": "anti-Cardiolipin antibody (IgA) concentration",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "anti-Cardiolipin antibody (IgA) concentration",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Diagnosis",
+     "inferred_business_name": "Diagnosis",
+     "data_type": "TEXT",
+     "sample_values": [
+      "MCTD, AMI",
+      "SLE",
+      "PSS"
+     ],
+     "business_description": "disease names",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "KCT",
+     "inferred_business_name": "measure of degree of coagulation",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "+"
+     ],
+     "business_description": "measure of degree of coagulation Values: +: positive -: negative",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RVVT",
+     "inferred_business_name": "measure of degree of coagulation",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "+"
+     ],
+     "business_description": "measure of degree of coagulation Values: +: positive -: negative",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LAC",
+     "inferred_business_name": "measure of degree of coagulation",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "+"
+     ],
+     "business_description": "measure of degree of coagulation Values: +: positive -: negative",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Symptoms",
+     "inferred_business_name": "Symptoms",
+     "data_type": "TEXT",
+     "sample_values": [
+      "AMI",
+      "CNS lupus",
+      "thrombophlebitis"
+     ],
+     "business_description": "other symptoms observed",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Thrombosis",
+     "inferred_business_name": "Thrombosis",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "degree of thrombosis Values: 0: negative (no thrombosis) 1: positive (the most severe one) 2: positive (severe)3: positive (mild)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Patient",
+   "inferred_business_entity": "Patient",
+   "table_description": "Table Patient of the thrombosis_prediction database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "ID",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "identification of the patient",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SEX",
+     "inferred_business_name": "Sex",
+     "data_type": "TEXT",
+     "sample_values": [
+      "F",
+      "M",
+      ""
+     ],
+     "business_description": "Sex Values: F: female; M: male",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Birthday",
+     "inferred_business_name": "Birthday",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "Birthday",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Description",
+     "inferred_business_name": "Description",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the first date when a patient data was recorded Values: null or empty: not recorded",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "First Date",
+     "inferred_business_name": "First Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the date when a patient came to the hospital",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Admission",
+     "inferred_business_name": "Admission",
+     "data_type": "TEXT",
+     "sample_values": [
+      "+",
+      "-",
+      ""
+     ],
+     "business_description": "patient was admitted to the hospital (+) or followed at the outpatient clinic (-) Values: patient was admitted to the hospital (+) or followed at the outpatient clinic (-)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Diagnosis",
+     "inferred_business_name": "Diagnosis",
+     "data_type": "TEXT",
+     "sample_values": [
+      "RA susp.",
+      "PSS",
+      "SLE"
+     ],
+     "business_description": "disease names",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "Laboratory",
+   "inferred_business_entity": "Laboratory",
+   "table_description": "Table Laboratory of the thrombosis_prediction database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "ID",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "identification of the patient",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Date",
+     "inferred_business_name": "Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "Date of the laboratory tests (YYMMDD)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GOT",
+     "inferred_business_name": "AST glutamic oxaloacetic transaminase",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "AST glutamic oxaloacetic transaminase Values: Commonsense evidence: Normal range: N < 60",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GPT",
+     "inferred_business_name": "ALT glutamic pyruvic transaminase",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "ALT glutamic pyruvic transaminase Values: Commonsense evidence: Normal range: N < 60",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LDH",
+     "inferred_business_name": "lactate dehydrogenase",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "lactate dehydrogenase Values: Commonsense evidence: Normal range: N < 500",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ALP",
+     "inferred_business_name": "alkaliphophatase",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "alkaliphophatase Values: Commonsense evidence: Normal range: N < 300",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "TP",
+     "inferred_business_name": "total protein",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "total protein Values: Commonsense evidence: Normal range: 6.0 < N < 8.5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ALB",
+     "inferred_business_name": "albumin",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "albumin Values: Commonsense evidence: Normal range: 3.5 < N < 5.5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UA",
+     "inferred_business_name": "uric acid",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "uric acid Values: Commonsense evidence: Normal range: N > 8.0 (Male)N > 6.5 (Female)",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UN",
+     "inferred_business_name": "urea nitrogen",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "urea nitrogen Values: Commonsense evidence: Normal range: N < 30",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CRE",
+     "inferred_business_name": "creatinine",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "creatinine Values: Commonsense evidence: Normal range: N < 1.5",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "T-BIL",
+     "inferred_business_name": "total bilirubin",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "total bilirubin Values: Commonsense evidence: Normal range: N < 2.0",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "T-CHO",
+     "inferred_business_name": "total cholesterol",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "total cholesterol Values: Commonsense evidence: Normal range: N < 250",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "TG",
+     "inferred_business_name": "triglyceride",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "triglyceride Values: Commonsense evidence: Normal range: N < 200",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CPK",
+     "inferred_business_name": "creatinine phosphokinase",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "creatinine phosphokinase Values: Commonsense evidence: Normal range: N < 250",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "GLU",
+     "inferred_business_name": "blood glucose",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "blood glucose Values: Commonsense evidence: Normal range: N < 180",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WBC",
+     "inferred_business_name": "White blood cell",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "White blood cell Values: Commonsense evidence: Normal range: 3.5 < N < 9.0",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RBC",
+     "inferred_business_name": "Red blood cell",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Red blood cell Values: Commonsense evidence: Normal range: 3.5 < N < 6.0",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "HGB",
+     "inferred_business_name": "Hemoglobin",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Hemoglobin Values: Commonsense evidence: Normal range: 10 < N < 17",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "HCT",
+     "inferred_business_name": "Hematoclit",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "Hematoclit Values: Commonsense evidence: Normal range: 29 < N < 52",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PLT",
+     "inferred_business_name": "platelet",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "platelet Values: Commonsense evidence: Normal range: 100 < N < 400",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PT",
+     "inferred_business_name": "prothrombin time",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "prothrombin time Values: Commonsense evidence: Normal range: N < 14",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "APTT",
+     "inferred_business_name": "activated partial prothrombin time",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "activated partial prothrombin time Values: Commonsense evidence: Normal range: N < 45",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "FG",
+     "inferred_business_name": "fibrinogen",
+     "data_type": "DOUBLE",
+     "sample_values": [],
+     "business_description": "fibrinogen Values: Commonsense evidence: Normal range: 150 < N < 450",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PIC",
+     "inferred_business_name": "Pic",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Pic",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "TAT",
+     "inferred_business_name": "Tat",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Tat",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "TAT2",
+     "inferred_business_name": "Tat2",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Tat2",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "U-PRO",
+     "inferred_business_name": "proteinuria",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "0",
+      "TR"
+     ],
+     "business_description": "proteinuria Values: Commonsense evidence: Normal range: 0 < N < 30",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IGG",
+     "inferred_business_name": "Ig G",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Ig G Values: Commonsense evidence: Normal range: 900 < N < 2000",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IGA",
+     "inferred_business_name": "Ig A",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Ig A Values: Commonsense evidence: Normal range: 80 < N < 500",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "IGM",
+     "inferred_business_name": "Ig M",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "Ig M Values: Commonsense evidence: Normal range: 40 < N < 400",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CRP",
+     "inferred_business_name": "C-reactive protein",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0.6",
+      "2.7",
+      "1.2"
+     ],
+     "business_description": "C-reactive protein Values: Commonsense evidence: Normal range: N= -, +-, or N < 1.0",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RA",
+     "inferred_business_name": "Rhuematoid Factor",
+     "data_type": "TEXT",
+     "sample_values": [
+      "-",
+      "+",
+      "+-"
+     ],
+     "business_description": "Rhuematoid Factor Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RF",
+     "inferred_business_name": "RAHA",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<20.5",
+      "<20.8",
+      "<40"
+     ],
+     "business_description": "RAHA Values: Commonsense evidence: Normal range: N < 20",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "C3",
+     "inferred_business_name": "complement 3",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "complement 3 Values: Commonsense evidence: Normal range: N > 35",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "C4",
+     "inferred_business_name": "complement 4",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "complement 4 Values: Commonsense evidence: Normal range: N > 10",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RNP",
+     "inferred_business_name": "anti-ribonuclear protein",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "1",
+      "256"
+     ],
+     "business_description": "anti-ribonuclear protein Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SM",
+     "inferred_business_name": "anti-SM",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "1",
+      "negative"
+     ],
+     "business_description": "anti-SM Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SC170",
+     "inferred_business_name": "anti-scl70",
+     "data_type": "TEXT",
+     "sample_values": [
+      "16",
+      "1",
+      "0"
+     ],
+     "business_description": "anti-scl70 Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SSA",
+     "inferred_business_name": "anti-SSA",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "negative",
+      "16"
+     ],
+     "business_description": "anti-SSA Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "SSB",
+     "inferred_business_name": "anti-SSB",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "negative",
+      "1"
+     ],
+     "business_description": "anti-SSB Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CENTROMEA",
+     "inferred_business_name": "anti-centromere",
+     "data_type": "TEXT",
+     "sample_values": [
+      "0",
+      "negative"
+     ],
+     "business_description": "anti-centromere Values: Commonsense evidence: Normal range: N= -, +-",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DNA",
+     "inferred_business_name": "anti-DNA",
+     "data_type": "TEXT",
+     "sample_values": [
+      "41.9",
+      "18",
+      "4.3"
+     ],
+     "business_description": "anti-DNA Values: Commonsense evidence: Normal range: N < 8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DNA-II",
+     "inferred_business_name": "anti-DNA",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "anti-DNA Values: Commonsense evidence: Normal range: N < 8",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The thrombosis_prediction database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "Examination",
+   "source_column": "ID",
+   "target_table": "Patient",
+   "target_column": "ID",
+   "relationship_label": "Examination references Patient",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "Laboratory",
+   "source_column": "ID",
+   "target_table": "Patient",
+   "target_column": "ID",
+   "relationship_label": "Laboratory references Patient",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

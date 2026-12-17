@@ -1,0 +1,879 @@
+{
+ "tables": [
+  {
+   "table_name": "badges",
+   "inferred_business_entity": "Badges",
+   "table_description": "Table badges of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the badge id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserId",
+     "inferred_business_name": "User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id of the user",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Name",
+     "inferred_business_name": "Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Teacher",
+      "Student",
+      "Editor"
+     ],
+     "business_description": "the badge name the user obtained",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Date",
+     "inferred_business_name": "Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the date that the user obtained the badge",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "comments",
+   "inferred_business_entity": "Comments",
+   "table_description": "Table comments of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the comment Id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostId",
+     "inferred_business_name": "Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Score",
+     "inferred_business_name": "Score",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "rating score Values: commonsense evidence: The score is from 0 to 100. The score more than 60 refers that the comment is a positive comment. The score less than 60 refers that the comment is a negative comment.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Text",
+     "inferred_business_name": "Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Could be a poster child fo argumentative and subjective.  At",
+      "Yes, R is nice- but WHY is it 'valuable'.",
+      "Again- why?  How would I convince my boss to use this over, "
+     ],
+     "business_description": "the detailed content of the comment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreationDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the creation date of the comment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserId",
+     "inferred_business_name": "User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the user who post the comment",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserDisplayName",
+     "inferred_business_name": "User Display Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "user28",
+      "Statprof",
+      "jjgibaja"
+     ],
+     "business_description": "user's display name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "postHistory",
+   "inferred_business_entity": "Posthistory",
+   "table_description": "Table postHistory of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the post history id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostHistoryTypeId",
+     "inferred_business_name": "Post History Type Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the post history type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostId",
+     "inferred_business_name": "Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RevisionGUID",
+     "inferred_business_name": "Revision GUID",
+     "data_type": "TEXT",
+     "sample_values": [
+      "e58bf7fd-e60f-4c58-a6e4-dfc91cf98a69",
+      "18bf9150-f1cb-432d-b7b7-26d2f8e33581",
+      "6320bb0f-c792-4a8c-8083-89507c28d375"
+     ],
+     "business_description": "the revision globally unique id of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreationDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the creation date of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserId",
+     "inferred_business_name": "User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the user who post the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Text",
+     "inferred_business_name": "Text",
+     "data_type": "TEXT",
+     "sample_values": [
+      "How should I elicit prior distributions from experts when fi",
+      "Eliciting priors from experts",
+      "<bayesian><prior><elicitation>"
+     ],
+     "business_description": "the detailed content of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Comment",
+     "inferred_business_name": "Comment",
+     "data_type": "TEXT",
+     "sample_values": [
+      "",
+      "edited tags",
+      "add content from the comments;"
+     ],
+     "business_description": "comments of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserDisplayName",
+     "inferred_business_name": "User Display Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "",
+      "user28",
+      "user209"
+     ],
+     "business_description": "user's display name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "postLinks",
+   "inferred_business_entity": "Postlinks",
+   "table_description": "Table postLinks of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the post link id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreationDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the creation date of the post link",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostId",
+     "inferred_business_name": "Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the post id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "RelatedPostId",
+     "inferred_business_name": "Related Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the related post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LinkTypeId",
+     "inferred_business_name": "Link Type Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the link type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "posts",
+   "inferred_business_entity": "Posts",
+   "table_description": "Table posts of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the post id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostTypeId",
+     "inferred_business_name": "Post Type Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the post type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AcceptedAnswerId",
+     "inferred_business_name": "Accepted Answer Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the accepted answer id of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreaionDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the creation date of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Score",
+     "inferred_business_name": "Score",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the score of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ViewCount",
+     "inferred_business_name": "View Count",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the view count of the post Values: commonsense evidence: Higher view count means the post has higher popularity",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Body",
+     "inferred_business_name": "Body",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<p>How should I elicit prior distributions from experts when",
+      "<p>In many different statistical methods there is an \"assump",
+      "<p>What are some valuable Statistical Analysis open source p"
+     ],
+     "business_description": "the body of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "OwnerUserId",
+     "inferred_business_name": "Owner User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the owner user",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LasActivityDate",
+     "inferred_business_name": "Last Activity Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the last activity date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Title",
+     "inferred_business_name": "Title",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Eliciting priors from experts",
+      "What is normality?",
+      "What are some valuable Statistical Analysis open source proj"
+     ],
+     "business_description": "the title of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Tags",
+     "inferred_business_name": "Tags",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<bayesian><prior><elicitation>",
+      "<distributions><normality>",
+      "<software><open-source>"
+     ],
+     "business_description": "the tag of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AnswerCount",
+     "inferred_business_name": "Answer Count",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the total number of answers of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CommentCount",
+     "inferred_business_name": "Comment Count",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the total number of comments of the post",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "FavoriteCount",
+     "inferred_business_name": "Favorite Count",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the total number of favorites of the post Values: commonsense evidence: more favorite count refers to more valuable posts.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LastEditorUserId",
+     "inferred_business_name": "Last Editor User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the last editor",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LastEditDate",
+     "inferred_business_name": "Last Edit Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the last edit date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CommunityOwnedDate",
+     "inferred_business_name": "Community Owned Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the community owned date",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ParentId",
+     "inferred_business_name": "ParentId",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the parent post Values: commonsense evidence: If the parent id is null, the post is the root post. Otherwise, the post is the child post of other post.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ClosedDate",
+     "inferred_business_name": "Closed Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the closed date of the post Values: commonsense evidence: if ClosedDate is null or empty, it means this post is not well-finished if CloseDate is not null or empty, it means this post has well-finished.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "OwnerDisplayName",
+     "inferred_business_name": "Owner Display Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "user28",
+      "user209",
+      "Michael Bishop"
+     ],
+     "business_description": "the display name of the post owner",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LastEditorDisplayName",
+     "inferred_business_name": "Last Editor Display Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "user28",
+      "user10525",
+      "sjcockell"
+     ],
+     "business_description": "the display name of the last editor",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "tags",
+   "inferred_business_entity": "Tags",
+   "table_description": "Table tags of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the tag id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "TagName",
+     "inferred_business_name": "Tag Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "bayesian",
+      "prior",
+      "elicitation"
+     ],
+     "business_description": "the name of the tag",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Count",
+     "inferred_business_name": "Count",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the count of posts that contain this tag Values: more counts --> this tag is more popular",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ExcerptPostId",
+     "inferred_business_name": "Excerpt Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the excerpt post id of the tag",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WikiPostId",
+     "inferred_business_name": "Wiki Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the wiki post id of the tag",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "users",
+   "inferred_business_entity": "Users",
+   "table_description": "Table users of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the user id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Reputation",
+     "inferred_business_name": "Reputation",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the user's reputation Values: commonsense evidence: The user with higher reputation has more influence.",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreationDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the creation date of the user account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DisplayName",
+     "inferred_business_name": "Display Name",
+     "data_type": "TEXT",
+     "sample_values": [
+      "Community",
+      "Geoff Dalgas",
+      "Jarrod Dixon"
+     ],
+     "business_description": "the user's display name",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "LastAccessDate",
+     "inferred_business_name": "Last Access Date",
+     "data_type": "DATETIME",
+     "sample_values": [],
+     "business_description": "the last access date of the user account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "WebsiteUrl",
+     "inferred_business_name": "Website Url",
+     "data_type": "TEXT",
+     "sample_values": [
+      "http://meta.stackexchange.com/",
+      "http://stackoverflow.com",
+      "http://minesweeperonline.com"
+     ],
+     "business_description": "the website url of the user account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Location",
+     "inferred_business_name": "Location",
+     "data_type": "TEXT",
+     "sample_values": [
+      "on the server farm",
+      "Corvallis, OR",
+      "New York, NY"
+     ],
+     "business_description": "user's location",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AboutMe",
+     "inferred_business_name": "About Me",
+     "data_type": "TEXT",
+     "sample_values": [
+      "<p>Hi, I'm not really a person.</p>\n\n<p>I'm a background pro",
+      "<p>Developer on the StackOverflow team.  Find me on</p>\n\n<p>",
+      "<p><a href=\"http://blog.stackoverflow.com/2009/01/welcome-st"
+     ],
+     "business_description": "the self introduction of the user",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Views",
+     "inferred_business_name": "Views",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the number of views",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UpVotes",
+     "inferred_business_name": "Upvotes",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the number of upvotes",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "DownVotes",
+     "inferred_business_name": "Downvotes",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the number of downvotes",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "AccountId",
+     "inferred_business_name": "Account Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the unique id of the account",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "Age",
+     "inferred_business_name": "Age",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "user's age Values:  teenager: 13-18  adult: 19-65  elder: > 65",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "ProfileImageUrl",
+     "inferred_business_name": "Profile Image Url",
+     "data_type": "TEXT",
+     "sample_values": [
+      "http://i.stack.imgur.com/d1oHX.jpg",
+      "http://i.stack.imgur.com/km1pr.jpg",
+      "http://i.stack.imgur.com/wSfuj.png"
+     ],
+     "business_description": "the profile image url",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  },
+  {
+   "table_name": "votes",
+   "inferred_business_entity": "Votes",
+   "table_description": "Table votes of the codebase_community database (BIRD benchmark).",
+   "columns": [
+    {
+     "column_name": "Id",
+     "inferred_business_name": "Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the vote id",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "PostId",
+     "inferred_business_name": "Post Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the post that is voted",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "VoteTypeId",
+     "inferred_business_name": "Vote Type Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the vote type",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "CreationDate",
+     "inferred_business_name": "Creation Date",
+     "data_type": "DATE",
+     "sample_values": [],
+     "business_description": "the creation date of the vote",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "UserId",
+     "inferred_business_name": "User Id",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the id of the voter",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    },
+    {
+     "column_name": "BountyAmount",
+     "inferred_business_name": "Bounty Amount",
+     "data_type": "INT",
+     "sample_values": [],
+     "business_description": "the amount of bounty",
+     "needs_human_feedback": false,
+     "feedback_question": null
+    }
+   ]
+  }
+ ],
+ "overall_summary": "The codebase_community database of the BIRD benchmark.",
+ "requires_human_feedback": false,
+ "relationships": [
+  {
+   "source_table": "badges",
+   "source_column": "UserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Badges references Users",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "comments",
+   "source_column": "PostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Comments references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "comments",
+   "source_column": "UserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Comments references Users",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "postHistory",
+   "source_column": "PostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Posthistory references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "postHistory",
+   "source_column": "UserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Posthistory references Users",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "postLinks",
+   "source_column": "PostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Postlinks references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "postLinks",
+   "source_column": "RelatedPostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Postlinks references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "posts",
+   "source_column": "LastEditorUserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Posts references Users",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "posts",
+   "source_column": "OwnerUserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Posts references Users",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "posts",
+   "source_column": "ParentId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Posts references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "tags",
+   "source_column": "ExcerptPostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Tags references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "votes",
+   "source_column": "PostId",
+   "target_table": "posts",
+   "target_column": "Id",
+   "relationship_label": "Votes references Posts",
+   "relationship_source": "database_fk"
+  },
+  {
+   "source_table": "votes",
+   "source_column": "UserId",
+   "target_table": "users",
+   "target_column": "Id",
+   "relationship_label": "Votes references Users",
+   "relationship_source": "database_fk"
+  }
+ ]
+}

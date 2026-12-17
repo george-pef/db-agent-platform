@@ -1,0 +1,3475 @@
+{
+  "tables": [
+    {
+      "table_name": "dim_date_2",
+      "inferred_business_entity": "Date Dimension",
+      "table_description": "This table stores various date-related attributes, including day of the week, month, year, and special events.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "date",
+          "data_type": "INT",
+          "sample_values": [
+            "20180101",
+            "20180102",
+            "20180103"
+          ],
+          "business_description": "A date in YYYYMMDD format.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "date_range",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-01-01, Max=2026-06-21, Distinct=3094, Nulls=0/3094]"
+          ],
+          "business_description": "Range of dates available in the dimension, from 2018 to 2026. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_2' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2018-01-01, Max=2026-06-21, Distinct=3094, Nulls=0/3094]). The agents read it as 'date_range'. What does it represent?"
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "day_of_week",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=7, Distinct=7]"
+          ],
+          "business_description": "Numeric representation of the day of the week (1=Monday, 7=Sunday). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_3' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'day_of_week'. What does it represent?"
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "day_name",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "Δευτέρα",
+            "Τρίτη",
+            "Τετάρτη"
+          ],
+          "business_description": "Name of the day in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "day_of_month",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=31, Distinct=31]"
+          ],
+          "business_description": "Numeric representation of the day of the month. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_5' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'day_of_month'. What does it represent?"
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "day_of_year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=366, Distinct=366]"
+          ],
+          "business_description": "Numeric representation of the day of the year (1-366). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_6' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'day_of_year'. What does it represent?"
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "week_of_year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=53, Distinct=53]"
+          ],
+          "business_description": "Numeric representation of the week of the year (1-53). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_7' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'week_of_year'. What does it represent?"
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "month_number",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=12, Distinct=12]"
+          ],
+          "business_description": "Numeric representation of the month (1=January, 12=December). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'month_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "month_name",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "Ιανουάριος",
+            "Φεβρουάριος",
+            "Μάρτιος"
+          ],
+          "business_description": "Name of the month in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "quarter_number",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=4, Distinct=4]"
+          ],
+          "business_description": "The quarter of the year (1-4). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'quarter_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "quarter_name",
+          "data_type": "VARCHAR(2)",
+          "sample_values": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "business_description": "Name of the quarter (e.g., Q1, Q2). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (Q1, Q2, Q3). The agents read it as 'quarter_name'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "2018",
+            "2019",
+            "2020",
+            "[Integer Stats: Min=2018, Max=2026, Distinct=9]"
+          ],
+          "business_description": "The year in YYYY format. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (2018, 2019, 2020). The agents read it as 'year'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "is_holiday",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator if the date is a holiday (0=False, 1=True). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_holiday'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "is_weekend",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator if the date falls on a weekend (0=False, 1=True). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_weekend'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "holiday_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Πρωτοχρονιά",
+            "Θεοφάνεια",
+            "Εθνική Εορτή"
+          ],
+          "business_description": "The name of the holiday (in Greek) if the date is a holiday.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "event_year",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "2018",
+            "2019",
+            "2020",
+            "[Integer Stats: Min=2018, Max=2026, Distinct=9]"
+          ],
+          "business_description": "Year of the special event in YYYY format. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_16' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (2018, 2019, 2020). The agents read it as 'event_year'. What does it represent?"
+        },
+        {
+          "column_name": "column_17",
+          "inferred_business_name": "event_id",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=4, Distinct=4]"
+          ],
+          "business_description": "Identifier for special events on the date. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_17' in table 'dim_date_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'event_id'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_transaction_2",
+      "inferred_business_entity": "Transaction",
+      "table_description": "Stores transactional data, capturing details of each transaction made by customers.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "transaction_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "357",
+            "2842",
+            "3601"
+          ],
+          "business_description": "Unique identifier for each transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates (357, 2842, 3601). The agents read it as 'transaction_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "transaction_code",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "TXN99999999",
+            "TXN99999999",
+            "TXN99999999",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 585320 distinct values in 585320 of 585320 rows, unique per row; every value starts with 'TXN'; formats: TXN99999999 100%]"
+          ],
+          "business_description": "A unique code assigned to the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "transaction_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the date of the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "account_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_account_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the account involved in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the customer involved in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "transaction_type_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_transaction_type_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the type of transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "channel_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_channel_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the channel through which the transaction occurred.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "branch_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_branch_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the branch associated with the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "currency_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_currency_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the currency used in the transaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "transaction_amount",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "[Numeric Range: Min=5.00, Max=2999.99]"
+          ],
+          "business_description": "The total amount of the transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=5.00, Max=2999.99]). The agents read it as 'transaction_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "fee_amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=4.63, Max=3289.53]"
+          ],
+          "business_description": "The fee associated with the transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=4.63, Max=3289.53]). The agents read it as 'fee_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "discount_amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=5.00]"
+          ],
+          "business_description": "The discount applied to the transaction, if any. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=5.00]). The agents read it as 'discount_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "tax_amount",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.850010, Max=1.149995]"
+          ],
+          "business_description": "The tax amount applied to the transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.850010, Max=1.149995]). The agents read it as 'tax_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "total_amount",
+          "data_type": "DECIMAL(14,6)",
+          "sample_values": [
+            "[Numeric Range: Min=0.04, Max=29999.99]"
+          ],
+          "business_description": "Total amount after applying fees and discounts. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.04, Max=29999.99]). The agents read it as 'total_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "transaction_timestamp",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 00:01:16, Max=2026-06-21 23:57:54, Distinct=582595, Nulls=0/585320]"
+          ],
+          "business_description": "The exact date and time when the transaction occurred. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2024-07-01 00:01:16, Max=2026-06-21 23:57:54, Distinct=582595, Nulls=0/585320]). The agents read it as 'transaction_timestamp'. What does it represent?"
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "transaction_end_date",
+          "data_type": "DATETIME",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 00:01:16, Max=2026-06-21 23:57:54, Distinct=582595, Nulls=0/585320]"
+          ],
+          "business_description": "The date when the transaction is no longer valid. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_16' in table 'fact_transaction_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2024-07-01 00:01:16, Max=2026-06-21 23:57:54, Distinct=582595, Nulls=0/585320]). The agents read it as 'transaction_end_date'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_account_balance_2",
+      "inferred_business_entity": "Account Balance Snapshot",
+      "table_description": "This fact table stores periodic snapshots of account balances for various accounts.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "snapshot_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for the account balance snapshot. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'snapshot_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "snapshot_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the date of the balance snapshot.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "account_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_account_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the account for which the balance is recorded.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the customer associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_product_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the product associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "branch_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_branch_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the branch associated with the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "currency_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_currency_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the currency of the balance snapshot.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "balance_amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=171267.27]"
+          ],
+          "business_description": "The recorded balance amount for the account at the snapshot date. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=75.96, Max=171267.27]). The agents read it as 'balance_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "previous_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=196380.76]"
+          ],
+          "business_description": "The previous balance of the account before the snapshot date. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=75.96, Max=196380.76]). The agents read it as 'previous_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "minimum_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=77.67, Max=182236.82]"
+          ],
+          "business_description": "The minimum balance recorded for the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=77.67, Max=182236.82]). The agents read it as 'minimum_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "maximum_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=64.68, Max=162450.22]"
+          ],
+          "business_description": "The maximum balance recorded for the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=64.68, Max=162450.22]). The agents read it as 'maximum_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "average_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=88.20, Max=221462.51]"
+          ],
+          "business_description": "The average balance of the account over the period. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=88.20, Max=221462.51]). The agents read it as 'average_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "outstanding_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=40858.64]"
+          ],
+          "business_description": "The outstanding balance of the account at the snapshot date. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=40858.64]). The agents read it as 'outstanding_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "credit_limit",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.01, Max=26451.59]"
+          ],
+          "business_description": "The credit limit set for the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.01, Max=26451.59]). The agents read it as 'credit_limit'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "transaction_count",
+          "data_type": "INT",
+          "sample_values": [
+            "7",
+            "18",
+            "31",
+            "[Integer Stats: Min=0, Max=45, Distinct=46]"
+          ],
+          "business_description": "The number of transactions associated with the account during the period. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates (7, 18, 31). The agents read it as 'transaction_count'. What does it represent?"
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "average_transaction_amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.01, Max=306.15]"
+          ],
+          "business_description": "The average amount of transactions associated with the account during the period. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_16' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.01, Max=306.15]). The agents read it as 'average_transaction_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_17",
+          "inferred_business_name": "balance_snapshot_amount",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=75.96, Max=196380.76]"
+          ],
+          "business_description": "The amount of the balance snapshot recorded. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_17' in table 'fact_account_balance_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=75.96, Max=196380.76]). The agents read it as 'balance_snapshot_amount'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_customer_account_relationship_2",
+      "inferred_business_entity": "Customer Account Relationship",
+      "table_description": "This fact table captures the relationships between customers and their accounts.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "relationship_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "1",
+            "3",
+            "4"
+          ],
+          "business_description": "Unique identifier for each customer-account relationship. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_customer_account_relationship_2' says nothing about its meaning and its values are numbers or dates (1, 3, 4). The agents read it as 'relationship_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the customer involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "account_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_account_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the account involved in the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "relationship_type_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_relationship_type_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the type of relationship between the customer and the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "start_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the start date of the relationship.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "end_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the end date of the relationship (if applicable).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "relationship_strength",
+          "data_type": "DECIMAL(5,2)",
+          "sample_values": [
+            "[Numeric Range: Min=50.00, Max=100.00]"
+          ],
+          "business_description": "A score representing the strength of the customer-account relationship. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_7' in table 'fact_customer_account_relationship_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=50.00, Max=100.00]). The agents read it as 'relationship_strength'. What does it represent?"
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator if the relationship is currently active (0=False, 1=True). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'fact_customer_account_relationship_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "relationship_version",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Version of the relationship record for historical tracking. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'fact_customer_account_relationship_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'relationship_version'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_branch_2",
+      "inferred_business_entity": "Branch",
+      "table_description": "This table stores information about different branches of the organization, including their identifiers and locations.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "branch_id",
+          "data_type": "INT",
+          "sample_values": [
+            "29",
+            "33",
+            "60"
+          ],
+          "business_description": "Unique identifier for each branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "branch_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "BR9999",
+            "BR9999",
+            "BR9999"
+          ],
+          "business_description": "Unique code assigned to each branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "branch_alternative_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "B-9999",
+            "B-9999",
+            "B-9999"
+          ],
+          "business_description": "Alternative code for the branch used in other contexts. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_3' in table 'dim_branch_2' says nothing about its meaning and its values are numbers or dates (B-9999, B-9999, B-9999). The agents read it as 'branch_alternative_code'. What does it represent?"
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "branch_name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [
+            "Κατάστημα Aaaaa 9",
+            "Κατάστημα Aaaaaaaa 9",
+            "Κατάστημα Aaaaaaaaaaa 9"
+          ],
+          "business_description": "The name of the branch, usually indicating its location or function.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "branch_type",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Digital",
+            "Sub",
+            "Main"
+          ],
+          "business_description": "Type of the branch (e.g., Digital, Sub-branch, Main branch).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "geography_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_geography_2.column_1]"
+          ],
+          "business_description": "Foreign key to the geography dimension indicating the location of the branch.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "contact_number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "+999999999999",
+            "9999999999",
+            "9999999999"
+          ],
+          "business_description": "Contact phone number of the branch. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_7' in table 'dim_branch_2' says nothing about its meaning and its values are numbers or dates (+999999999999, 9999999999, 9999999999). The agents read it as 'contact_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "established_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "1995-10-06",
+            "2022-11-02"
+          ],
+          "business_description": "The date when the branch was established. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'dim_branch_2' says nothing about its meaning and its values are numbers or dates (1995-10-06, 2022-11-02). The agents read it as 'established_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1"
+          ],
+          "business_description": "Indicates if the branch is currently active (1 for yes, 0 for no). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'dim_branch_2' says nothing about its meaning and its values are numbers or dates (1). The agents read it as 'is_active'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_customer_interaction_2",
+      "inferred_business_entity": "Customer Interaction",
+      "table_description": "Stores interactions with customers, including feedback and updates related to their accounts.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "interaction_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "429",
+            "618",
+            "742"
+          ],
+          "business_description": "Unique identifier for each customer interaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates (429, 618, 742). The agents read it as 'interaction_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "customer_id",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "INT9999999",
+            "INT9999999",
+            "INT9999999"
+          ],
+          "business_description": "Identifier for the customer involved in the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "interaction_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Date of the customer interaction, referencing the Date Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Identifier for the customer, referencing the Customer Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "employee_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_employee_2.column_1]"
+          ],
+          "business_description": "Identifier for the employee handling the interaction, referencing the Employee Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "channel_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_channel_2.column_1]"
+          ],
+          "business_description": "Identifier for the channel of interaction, referencing the Channel Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "interaction_type",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_campaign_2.column_1]"
+          ],
+          "business_description": "Type of interaction recorded",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "campaign_id",
+          "data_type": "INT",
+          "sample_values": [
+            "General Feedback",
+            "Account Update",
+            "Inquiry"
+          ],
+          "business_description": "Foreign key linking to the associated campaign, if any",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "interaction_notes",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Αναφορά ύποπτης συναλλαγής",
+            "Ερώτημα για επιτόκια",
+            "Αίτημα νέας κάρτας"
+          ],
+          "business_description": "Notes or details regarding the interaction.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "interaction_status",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Pending",
+            "Closed - No Action",
+            "Resolved"
+          ],
+          "business_description": "Status of the interaction, indicating its resolution state.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "interaction_duration",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "[Numeric Range: Min=2.00, Max=45.00]"
+          ],
+          "business_description": "Duration of the interaction in minutes. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=2.00, Max=45.00]). The agents read it as 'interaction_duration'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "interaction_rating",
+          "data_type": "DECIMAL(8,2)",
+          "sample_values": [
+            "4",
+            "5",
+            "9",
+            "[Integer Stats: Min=1, Max=10, Distinct=10]"
+          ],
+          "business_description": "Rating given to the interaction by the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates (4, 5, 9). The agents read it as 'interaction_rating'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "is_follow_up_required",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether a follow-up is required after the interaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_follow_up_required'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "interaction_timestamp",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 11:17:00, Max=2026-06-21 17:32:00, Distinct=5973, Nulls=0/6000]"
+          ],
+          "business_description": "Timestamp marking when the interaction occurred. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2024-07-01 11:17:00, Max=2026-06-21 17:32:00, Distinct=5973, Nulls=0/6000]). The agents read it as 'interaction_timestamp'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "interaction_timestamp",
+          "data_type": "DATETIME",
+          "sample_values": [
+            "[Date Range: Min=2024-07-01 11:17:00, Max=2026-06-21 17:32:00, Distinct=5973, Nulls=0/6000]"
+          ],
+          "business_description": "Timestamp of when the interaction occurred. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'fact_customer_interaction_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2024-07-01 11:17:00, Max=2026-06-21 17:32:00, Distinct=5973, Nulls=0/6000]). The agents read it as 'interaction_timestamp'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_campaign_response_2",
+      "inferred_business_entity": "Campaign Response",
+      "table_description": "Stores responses to campaigns, including metrics on engagement and associated customer details.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "response_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "733",
+            "1097",
+            "1691"
+          ],
+          "business_description": "Unique identifier for each campaign response. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_campaign_response_2' says nothing about its meaning and its values are numbers or dates (733, 1097, 1691). The agents read it as 'response_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "response_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Date of the response, referencing the Date Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Identifier for the customer providing the response, referencing the Customer Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "campaign_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_campaign_2.column_1]"
+          ],
+          "business_description": "Identifier for the campaign associated with the response, referencing the Campaign Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "channel_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_channel_2.column_1]"
+          ],
+          "business_description": "Identifier for the channel through which the response was made, referencing the Channel Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_product_2.column_1]"
+          ],
+          "business_description": "Identifier for the product related to the response, referencing the Product Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "response_type",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Clicked",
+            "Sent",
+            "Opened"
+          ],
+          "business_description": "Type of response received from the customer regarding the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "is_successful",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Flag indicating whether the response was successful (1 = yes, 0 = no) (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'fact_campaign_response_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_successful'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "is_follow_up_required",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether a follow-up is required after the response. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'fact_campaign_response_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_follow_up_required'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "response_value",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=4998.69]"
+          ],
+          "business_description": "Value associated with the response, possibly monetary or a score of engagement. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'fact_campaign_response_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=4998.69]). The agents read it as 'response_value'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "response_duration",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.50, Max=15.00]"
+          ],
+          "business_description": "Duration of the response process in seconds. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'fact_campaign_response_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.50, Max=15.00]). The agents read it as 'response_duration'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "fact_loan_payment_2",
+      "inferred_business_entity": "Loan Payment",
+      "table_description": "Stores information related to loan payments, including payment details and associated accounts and customers.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "payment_id",
+          "data_type": "BIGINT",
+          "sample_values": [
+            "5",
+            "38",
+            "40"
+          ],
+          "business_description": "Unique identifier for each loan payment. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_1' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates (5, 38, 40). The agents read it as 'payment_id'. What does it represent?"
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "payment_date_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_date_2.column_1]"
+          ],
+          "business_description": "Date of the payment, referencing the Date Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "account_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_account_2.column_1]"
+          ],
+          "business_description": "Identifier for the account from which the payment is made, referencing the Account Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_2.column_1]"
+          ],
+          "business_description": "Identifier for the customer making the payment, referencing the Customer Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_product_2.column_1]"
+          ],
+          "business_description": "Identifier for the product associated with the loan, referencing the Product Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "currency_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_currency_2.column_1]"
+          ],
+          "business_description": "Identifier for the currency used in the payment, referencing the Currency Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "payment_amount",
+          "data_type": "INT",
+          "sample_values": [
+            "[Numeric Range: Min=100.08, Max=2617.34]"
+          ],
+          "business_description": "Amount paid in the loan payment transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_7' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=100.08, Max=2617.34]). The agents read it as 'payment_amount'. What does it represent?"
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "interest_paid",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=100.00, Max=1499.97]"
+          ],
+          "business_description": "Amount of interest paid in the loan payment transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=100.00, Max=1499.97]). The agents read it as 'interest_paid'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "principal_paid",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=1194.46]"
+          ],
+          "business_description": "Amount of principal paid in the loan payment transaction. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=1194.46]). The agents read it as 'principal_paid'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "total_payment",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=199133.10]"
+          ],
+          "business_description": "Total amount paid including principal and interest. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=199133.10]). The agents read it as 'total_payment'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "is_late",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether the payment is late (1) or on time (0). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_late'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "payment_period",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "17",
+            "12",
+            "[Integer Stats: Min=0, Max=30, Distinct=31]"
+          ],
+          "business_description": "Indicates the payment period (e.g., month number of the payment) (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'fact_loan_payment_2' says nothing about its meaning and its values are numbers or dates (0, 17, 12). The agents read it as 'payment_period'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "(unresolved)",
+          "data_type": "INT",
+          "sample_values": [
+            "0",
+            "17",
+            "12"
+          ],
+          "business_description": "The agents did not document this column. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "What does column 'column_13' in table 'fact_loan_payment_2' represent? Sample values: 0, 17, 12."
+        }
+      ]
+    },
+    {
+      "table_name": "dim_customer_2",
+      "inferred_business_entity": "Customer",
+      "table_description": "This table stores information about customers, including their unique identifiers, demographic details, and contact information, along with segmentation and geographical data.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "customer_id",
+          "data_type": "INT",
+          "sample_values": [
+            "6",
+            "7",
+            "8"
+          ],
+          "business_description": "Unique identifier for each customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "customer_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "CUST999999",
+            "CUST999999",
+            "CUST999999"
+          ],
+          "business_description": "Unique code assigned to each customer, starting with 'CUST'.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "customer_type",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Individual",
+            "Corporate"
+          ],
+          "business_description": "Indicates whether the customer is an individual or a corporate entity.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "customer_name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaaa",
+            "Aaaaa",
+            "Aaaaaaaaaaaaa"
+          ],
+          "business_description": "The name of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "customer_surname",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaa",
+            "Aaaaaa",
+            "Aaaaaa"
+          ],
+          "business_description": "The surname of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "customer_full_name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Aaaaaaaaa Aaaaaaaa",
+            "Aaaaa Aaaaaa",
+            "Aaaaaaaaaaaaa Aaaaaa"
+          ],
+          "business_description": "Full name of the customer, combining first and last names.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "customer_address",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Aaaaaaaaaa-Aaaaaaaa",
+            "Aaaaaaaa, Aaaaaa aaa Aaaaaaaaa…",
+            "Aaaaaaaaaa-Aaaaaaaaaa"
+          ],
+          "business_description": "The customer's address.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "date_of_birth",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=1940-01-02, Max=2007-12-29, Distinct=7672, Nulls=784/10000]"
+          ],
+          "business_description": "The date of birth of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=1940-01-02, Max=2007-12-29, Distinct=7672, Nulls=784/10000]). The agents read it as 'date_of_birth'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "gender",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "F",
+            "M"
+          ],
+          "business_description": "Gender of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (F, M). The agents read it as 'gender'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "marital_status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Married",
+            "Single",
+            "Widowed"
+          ],
+          "business_description": "Marital status of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "tax_number",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "999999999",
+            "999999999",
+            "999999999"
+          ],
+          "business_description": "Tax or VAT number of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (999999999, 999999999, 999999999). The agents read it as 'tax_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "social_security_number",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "999999999",
+            "999999999",
+            "999999999"
+          ],
+          "business_description": "Social security number of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (999999999, 999999999, 999999999). The agents read it as 'social_security_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "email_address",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "aaaaaa.aaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaa99@aaaaaaa.aaa"
+          ],
+          "business_description": "Email address of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "phone_number_home",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "9999999999",
+            "(+99) 9999 999999",
+            "9999999999"
+          ],
+          "business_description": "Home phone number of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (9999999999, (+99) 9999 999999, 9999999999). The agents read it as 'phone_number_home'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "phone_number_mobile",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "(+99) 9999 999999",
+            "9999 999999",
+            "9999 999 999"
+          ],
+          "business_description": "Mobile phone number of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates ((+99) 9999 999999, 9999 999999, 9999 999 999). The agents read it as 'phone_number_mobile'. What does it represent?"
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "occupation",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Δικηγόρος",
+            "Ιατρός",
+            "Συνταξιούχος"
+          ],
+          "business_description": "Occupation of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_17",
+          "inferred_business_name": "income_bracket",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "<15K",
+            "30K-50K",
+            "50K-100K"
+          ],
+          "business_description": "Income classification of the customer. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_17' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (<15K, 30K-50K, 50K-100K). The agents read it as 'income_bracket'. What does it represent?"
+        },
+        {
+          "column_name": "column_18",
+          "inferred_business_name": "education_level",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Διδακτορικό",
+            "Πτυχίο ΑΕΙ/ΤΕΙ",
+            "Δημοτικό"
+          ],
+          "business_description": "Education level of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_19",
+          "inferred_business_name": "nationality",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ελληνική"
+          ],
+          "business_description": "Nationality of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_20",
+          "inferred_business_name": "customer_segment_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_customer_segment_2.column_1]"
+          ],
+          "business_description": "Foreign key to the customer segment dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_21",
+          "inferred_business_name": "geography_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_geography_2.column_1]"
+          ],
+          "business_description": "Foreign key to the geography dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_22",
+          "inferred_business_name": "risk_level",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Low",
+            "High",
+            "Medium"
+          ],
+          "business_description": "Risk level classification for the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_23",
+          "inferred_business_name": "verification_status",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "Verified",
+            "Expired",
+            "Pending"
+          ],
+          "business_description": "Indicates the verification status of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_24",
+          "inferred_business_name": "registration_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-02, Max=2026-06-20, Distinct=5230, Nulls=0/10000]"
+          ],
+          "business_description": "The date when the customer registered. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_24' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2008-01-02, Max=2026-06-20, Distinct=5230, Nulls=0/10000]). The agents read it as 'registration_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_25",
+          "inferred_business_name": "interaction_channel",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "WEB",
+            "CALL",
+            "RM"
+          ],
+          "business_description": "The channel through which the customer interacts.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_26",
+          "inferred_business_name": "country_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "el"
+          ],
+          "business_description": "Country code of the customer.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_27",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicates if the customer account is active (1) or inactive (0). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_27' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        },
+        {
+          "column_name": "column_28",
+          "inferred_business_name": "is_verified",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicates if the customer is verified (1). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_28' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'is_verified'. What does it represent?"
+        },
+        {
+          "column_name": "column_29",
+          "inferred_business_name": "last_update_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/10000]"
+          ],
+          "business_description": "The date when the customer information was last updated. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_29' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/10000]). The agents read it as 'last_update_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_30",
+          "inferred_business_name": "scd_end_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/10000]"
+          ],
+          "business_description": "The date when the customer record is no longer active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_30' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/10000]). The agents read it as 'scd_end_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_31",
+          "inferred_business_name": "scd_is_current",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicates if this is the current version of the customer record. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_31' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_is_current'. What does it represent?"
+        },
+        {
+          "column_name": "column_32",
+          "inferred_business_name": "scd_version",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "The version number of the customer record for SCD tracking. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_32' in table 'dim_customer_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_version'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_account_2",
+      "inferred_business_entity": "Account",
+      "table_description": "This table stores information about accounts, including identifiers, account types, and status.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "account_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "15",
+            "36"
+          ],
+          "business_description": "Unique identifier for each account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "account_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "ACC9999999",
+            "ACC9999999",
+            "ACC9999999"
+          ],
+          "business_description": "Unique code assigned to each account, starting with 'ACC'.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "iban",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "GR999999999999999999",
+            "GR999999999999999999",
+            "GR999999999999999999"
+          ],
+          "business_description": "International Bank Account Number (IBAN) for the account.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "iban_check_digit",
+          "data_type": "VARCHAR(34)",
+          "sample_values": [
+            "GR9999999999999999999",
+            "GR9999999999999999999",
+            "GR9999999999999999999"
+          ],
+          "business_description": "Check digit for the IBAN.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "outstanding_balance",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [],
+          "business_description": "The outstanding balance of the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "What does column_5 represent in dim_account_2?"
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_product_2.column_1]"
+          ],
+          "business_description": "Foreign key to the product dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "branch_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_branch_2.column_1]"
+          ],
+          "business_description": "Foreign key to the branch dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "currency_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_currency_2.column_1]"
+          ],
+          "business_description": "Foreign key to the currency dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "account_status_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_account_status_2.column_1]"
+          ],
+          "business_description": "Foreign key to the account status dimension table.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "creation_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-01, Max=2026-06-21, Distinct=6245, Nulls=0/18001]"
+          ],
+          "business_description": "The date when the account was created. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2008-01-01, Max=2026-06-21, Distinct=6245, Nulls=0/18001]). The agents read it as 'creation_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "last_update_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2009-02-27, Max=2026-06-21, Distinct=621, Nulls=17304/18001]"
+          ],
+          "business_description": "The date when the account was last updated. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2009-02-27, Max=2026-06-21, Distinct=621, Nulls=17304/18001]). The agents read it as 'last_update_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "minimum_balance",
+          "data_type": "DECIMAL(7,4)",
+          "sample_values": [
+            "[Numeric Range: Min=0.0010, Max=0.0800]"
+          ],
+          "business_description": "The minimum balance required for the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.0010, Max=0.0800]). The agents read it as 'minimum_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "maximum_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=500.44, Max=14999.69]"
+          ],
+          "business_description": "The maximum balance allowed for the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=500.44, Max=14999.69]). The agents read it as 'maximum_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "average_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.26, Max=2999.91]"
+          ],
+          "business_description": "The average balance of the account. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.26, Max=2999.91]). The agents read it as 'average_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicates if the account is active (1) or inactive (0). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "scd_end_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/18001]"
+          ],
+          "business_description": "The date when the account record is no longer active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_16' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/18001]). The agents read it as 'scd_end_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_17",
+          "inferred_business_name": "scd_is_current",
+          "data_type": "DATE",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicates if this is the current version of the account record. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_17' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_is_current'. What does it represent?"
+        },
+        {
+          "column_name": "column_18",
+          "inferred_business_name": "scd_version",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "The version number of the account record for SCD tracking. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_18' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_version'. What does it represent?"
+        },
+        {
+          "column_name": "column_19",
+          "inferred_business_name": "scd_version",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Version number of the account record for SCD purposes. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_19' in table 'dim_account_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_version'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_currency_2",
+      "inferred_business_entity": "Currency",
+      "table_description": "This table stores information about different currencies, including their codes and symbols.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "currency_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each currency.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "currency_code",
+          "data_type": "CHAR(3)",
+          "sample_values": [
+            "EUR",
+            "USD",
+            "GBP"
+          ],
+          "business_description": "The currency code (ISO 4217).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "currency_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ευρώ",
+            "Δολάριο ΗΠΑ",
+            "Λίρα Αγγλίας"
+          ],
+          "business_description": "Full name of the currency in the native language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "currency_symbol",
+          "data_type": "VARCHAR(5)",
+          "sample_values": [
+            "€",
+            "$",
+            "£"
+          ],
+          "business_description": "Symbol used for the currency. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_4' in table 'dim_currency_2' says nothing about its meaning and its values are numbers or dates (€, $, £). The agents read it as 'currency_symbol'. What does it represent?"
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicates if the currency is currently active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_5' in table 'dim_currency_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_channel_2",
+      "inferred_business_entity": "Channel",
+      "table_description": "This table stores information about various channels through which transactions occur, including sales and service channels.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "channel_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each channel.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "channel_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "BR",
+            "ATM",
+            "MOBILE"
+          ],
+          "business_description": "Code representing the channel (e.g., BR for Branch, ATM for ATM, MOBILE for Mobile App).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "channel_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κατάστημα",
+            "ATM",
+            "Mobile App"
+          ],
+          "business_description": "Name of the channel in the local language.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "channel_type",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Physical",
+            "Digital",
+            "Assisted"
+          ],
+          "business_description": "Type of the channel (e.g., Physical, Digital, Assisted).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Indicates if the channel is active (1). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_5' in table 'dim_channel_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'is_active'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_transaction_type_2",
+      "inferred_business_entity": "Transaction Type",
+      "table_description": "Stores various types of transactions that can occur within the system, categorized by their nature and functionality.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "transaction_type_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each transaction type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "transaction_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "DEP",
+            "WD",
+            "TRF_IN"
+          ],
+          "business_description": "Code representing the type of transaction (e.g., Deposit, Withdrawal, Transfer In).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "transaction_type_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κατάθεση Μετρητών",
+            "Ανάληψη Μετρητών",
+            "Εισερχόμενο Έμβασμα"
+          ],
+          "business_description": "Name of the transaction type in Greek (e.g., Cash Deposit, Cash Withdrawal, Incoming Transfer).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "transaction_category",
+          "data_type": "VARCHAR(10)",
+          "sample_values": [
+            "Credit",
+            "Debit"
+          ],
+          "business_description": "Indicates whether the transaction is a credit or debit.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "transaction_description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Κατάθεση μετρητών σε λογαριασμό",
+            "Ανάληψη μετρητών από λογαριασμό",
+            "Μεταφορά από άλλο λογαριασμό"
+          ],
+          "business_description": "Description of the transaction type in Greek (e.g., Cash deposit to account, Cash withdrawal from account, Transfer from another account).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_product_2",
+      "inferred_business_entity": "Product",
+      "table_description": "Stores detailed information about various financial products offered by the institution.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "product_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "PRD0001",
+            "PRD0002",
+            "PRD0003"
+          ],
+          "business_description": "Code assigned to each product for identification purposes.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "product_reference_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "P-1001",
+            "P-1002",
+            "P-1003"
+          ],
+          "business_description": "Reference code for the product, potentially used in internal systems. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_3' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates (P-1001, P-1002, P-1003). The agents read it as 'product_reference_code'. What does it represent?"
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "product_name",
+          "data_type": "VARCHAR(100)",
+          "sample_values": [
+            "Λογαριασμός Ταμιευτηρίου",
+            "Λογαριασμός Όψεως",
+            "Προθεσμιακή Κατάθεση 3 μηνών"
+          ],
+          "business_description": "Name of the product in Greek (e.g., Savings Account, Current Account, 3-Month Term Deposit).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "product_type",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Deposit",
+            "Loan",
+            "Card"
+          ],
+          "business_description": "Type of product (e.g., Deposit account, Loan, Credit Card).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "product_category",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Savings",
+            "Current",
+            "Term Deposit"
+          ],
+          "business_description": "Category of the product indicating its primary function.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "product_full_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Savings Account",
+            "Current Account",
+            "Term Deposit"
+          ],
+          "business_description": "Full descriptive name of the product.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "interest_rate",
+          "data_type": "DECIMAL(7,4)",
+          "sample_values": [
+            "[Numeric Range: Min=0.0000, Max=0.1990]"
+          ],
+          "business_description": "Interest rate applicable to the product, represented as a decimal. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_8' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.0000, Max=0.1990]). The agents read it as 'interest_rate'. What does it represent?"
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "max_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=5000.00]"
+          ],
+          "business_description": "Maximum balance allowed for the product, expressed in decimal amounts. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=5000.00]). The agents read it as 'max_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "max_transactions_per_month",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=8.00]"
+          ],
+          "business_description": "Maximum number of transactions allowed per month for the product. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=8.00]). The agents read it as 'max_transactions_per_month'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "monthly_fee",
+          "data_type": "DECIMAL(12,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=200.00]"
+          ],
+          "business_description": "Monthly fee associated with maintaining the product. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=200.00]). The agents read it as 'monthly_fee'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "product_creation_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2010-06-24, Max=2023-12-18, Distinct=25, Nulls=0/25]"
+          ],
+          "business_description": "Date when the product was created. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2010-06-24, Max=2023-12-18, Distinct=25, Nulls=0/25]). The agents read it as 'product_creation_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Flag indicating whether the product is currently active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'dim_product_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'is_active'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "product_description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Τραπεζικό προϊόν κατηγορίας Deposit",
+            "Τραπεζικό προϊόν κατηγορίας Loan",
+            "Τραπεζικό προϊόν κατηγορίας Card"
+          ],
+          "business_description": "Description of the product category in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_relationship_type_2",
+      "inferred_business_entity": "Relationship Type",
+      "table_description": "Defines the various types of relationships that can exist between customers and accounts.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "relationship_type_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each relationship type.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "relationship_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "PRIMARY",
+            "JOINT",
+            "AUTHORIZED"
+          ],
+          "business_description": "Code representing the type of relationship (e.g., Primary, Joint, Authorized).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "relationship_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Κύριος Δικαιούχος",
+            "Συνδικαιούχος",
+            "Εξουσιοδοτημένος"
+          ],
+          "business_description": "Name of the relationship type in Greek (e.g., Main Beneficiary, Joint Account Holder, Authorized Person).",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "relationship_description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Ο βασικός κάτοχος του λογαριασμού",
+            "Συνδικαιούχος σε κοινό λογαριασμό",
+            "Έχει δικαίωμα κίνησης χωρίς να είναι κάτοχος"
+          ],
+          "business_description": "Description of the relationship type in Greek.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        }
+      ]
+    },
+    {
+      "table_name": "dim_employee_2",
+      "inferred_business_entity": "Employee",
+      "table_description": "Stores detailed information about employees, including their roles and contact information.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "employee_id",
+          "data_type": "INT",
+          "sample_values": [
+            "119",
+            "146",
+            "150"
+          ],
+          "business_description": "Unique identifier for each employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "employee_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "EMP99999",
+            "EMP99999",
+            "EMP99999",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 400 distinct values in 400 of 400 rows, unique per row; every value starts with 'EMP'; formats: EMP99999 100%]"
+          ],
+          "business_description": "Code assigned to each employee for identification purposes.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "first_name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaa",
+            "Aaaaaaaaa",
+            "Aaaaaaaa",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 307 distinct values in 400 of 400 rows; formats: Aaaaaaaa 26%, Aaaaaaa 20%, Aaaaaaaaa 14%]"
+          ],
+          "business_description": "First name of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "last_name",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Aaaaaaaaa",
+            "Aaaaaaaaa",
+            "Aaaaaa",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 340 distinct values in 400 of 400 rows]"
+          ],
+          "business_description": "Last name of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "full_name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Aaaa Aaaaaaaaa",
+            "Aaaaaaaaa Aaaaaaaaa",
+            "Aaaaaaaa Aaaaaa",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 400 distinct values in 400 of 400 rows, unique per row]"
+          ],
+          "business_description": "Full name of the employee, combining first and last names.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "job_title",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Private Banker",
+            "Relationship Manager",
+            "Loan Officer"
+          ],
+          "business_description": "Job title of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "department",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Private Banking",
+            "Retail Banking",
+            "Credit"
+          ],
+          "business_description": "Department in which the employee works.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "role",
+          "data_type": "VARCHAR(60)",
+          "sample_values": [
+            "Private Banker",
+            "Relationship Manager",
+            "Loan Officer"
+          ],
+          "business_description": "Role of the employee within the organization.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "branch_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_branch_2.column_1]"
+          ],
+          "business_description": "Identifier for the branch where the employee works, referencing the Branch Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "manager_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_employee_2.column_1]"
+          ],
+          "business_description": "Identifier for the employee's manager, referencing the Employee Dimension.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "email",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "aaaaaaaaaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaa.aaaaaaa@aaaaaaa.aaa",
+            "aaaaaaaaaa.aaaaaaaa@aaaaaaa.aa…",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 400 distinct values in 400 of 400 rows, unique per row; type detected on the premises: e-mail address]"
+          ],
+          "business_description": "Email address of the employee.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "phone_number",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "+99 9999 999999",
+            "9999 999 999",
+            "999 9999999",
+            "[Personal data hidden by the platform; the stored values are real and only their shape is shown: 400 distinct values in 400 of 400 rows, unique per row; formats: 9999999999 24%, +99 9999 999999 13%, 9999 999999 13%; type detected on the premises: phone number]"
+          ],
+          "business_description": "Phone number of the employee. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates (+99 9999 999999, 9999 999 999, 999 9999999). The agents read it as 'phone_number'. What does it represent?"
+        },
+        {
+          "column_name": "column_13",
+          "inferred_business_name": "hire_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2005-01-20, Max=2025-05-12, Distinct=394, Nulls=0/400]"
+          ],
+          "business_description": "Date when the employee was hired. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_13' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2005-01-20, Max=2025-05-12, Distinct=394, Nulls=0/400]). The agents read it as 'hire_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_14",
+          "inferred_business_name": "termination_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2008-01-22, Max=2026-03-09, Distinct=21, Nulls=379/400]"
+          ],
+          "business_description": "Date when the employee was terminated (if applicable). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_14' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2008-01-22, Max=2026-03-09, Distinct=21, Nulls=379/400]). The agents read it as 'termination_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_15",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Flag indicating whether the employee is currently active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_15' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        },
+        {
+          "column_name": "column_16",
+          "inferred_business_name": "last_review_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/400]"
+          ],
+          "business_description": "Date of the last performance review for the employee. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_16' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2026-01-01, Max=2026-01-01, Distinct=1, Nulls=0/400]). The agents read it as 'last_review_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_17",
+          "inferred_business_name": "scd_end_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/400]"
+          ],
+          "business_description": "End date for the SCD record, indicating it is not current. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_17' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=9999-12-31, Max=9999-12-31, Distinct=1, Nulls=0/400]). The agents read it as 'scd_end_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_18",
+          "inferred_business_name": "scd_version",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Version number for the employee record, used for Slowly Changing Dimensions tracking. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_18' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_version'. What does it represent?"
+        },
+        {
+          "column_name": "column_19",
+          "inferred_business_name": "scd_is_current",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "[Integer Stats: Min=1, Max=1, Distinct=1]"
+          ],
+          "business_description": "Flag indicating whether this is the current version of the employee record (1) or not (0). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_19' in table 'dim_employee_2' says nothing about its meaning and its values are numbers or dates (1, [Integer Stats: Min=1, Max=1, Distinct=1]). The agents read it as 'scd_is_current'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_campaign_2",
+      "inferred_business_entity": "Campaign",
+      "table_description": "This table stores information about marketing campaigns, including their identifiers, types, and objectives. It helps in analyzing the effectiveness of various campaigns.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "campaign_id",
+          "data_type": "INT",
+          "sample_values": [
+            "2",
+            "5",
+            "6"
+          ],
+          "business_description": "Unique identifier for each campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "campaign_code",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "CMP9999",
+            "CMP9999",
+            "CMP9999"
+          ],
+          "business_description": "A unique code assigned to each campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "campaign_name",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Καμπάνια Aaaaaaaa aaaa aaaaaaa…",
+            "Καμπάνια Aaaaaaaa aaaaaaaaaa a…",
+            "Καμπάνια Aaaaaaaa aaaaaaaaaaa …"
+          ],
+          "business_description": "The name of the campaign, which may include descriptive text.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "campaign_type",
+          "data_type": "VARCHAR(40)",
+          "sample_values": [
+            "Email",
+            "Outbound Call",
+            "Direct Mail"
+          ],
+          "business_description": "The type of communication method used in the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "channel_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_channel_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the channel related to the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "product_id",
+          "data_type": "INT",
+          "sample_values": [
+            "[FK → dim_product_2.column_1]"
+          ],
+          "business_description": "Foreign key referencing the product associated with the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "customer_segment_code",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "MASS_AFF",
+            "AFFLUENT",
+            "MASS"
+          ],
+          "business_description": "Code representing the customer segment targeted by the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "campaign_objective",
+          "data_type": "VARCHAR(120)",
+          "sample_values": [
+            "Διατήρηση πελατών υψηλής αξίας",
+            "Αύξηση καταθέσεων",
+            "Προώθηση στεγαστικών δανείων"
+          ],
+          "business_description": "The main objective or goal of the campaign.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "budget",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=6146.72, Max=149754.67]"
+          ],
+          "business_description": "The allocated budget for the campaign. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'dim_campaign_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=6146.72, Max=149754.67]). The agents read it as 'budget'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "start_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-01-06, Max=2026-05-15, Distinct=78, Nulls=0/80]"
+          ],
+          "business_description": "The date when the campaign starts. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'dim_campaign_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2018-01-06, Max=2026-05-15, Distinct=78, Nulls=0/80]). The agents read it as 'start_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_11",
+          "inferred_business_name": "end_date",
+          "data_type": "DATE",
+          "sample_values": [
+            "[Date Range: Min=2018-03-23, Max=2026-08-11, Distinct=79, Nulls=0/80]"
+          ],
+          "business_description": "The date when the campaign ends. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_11' in table 'dim_campaign_2' says nothing about its meaning and its values are numbers or dates ([Date Range: Min=2018-03-23, Max=2026-08-11, Distinct=79, Nulls=0/80]). The agents read it as 'end_date'. What does it represent?"
+        },
+        {
+          "column_name": "column_12",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "0",
+            "1",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether the campaign is currently active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_12' in table 'dim_campaign_2' says nothing about its meaning and its values are numbers or dates (0, 1, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_geography_2",
+      "inferred_business_entity": "Geography",
+      "table_description": "This table contains geographical information including regions, postal codes, and other location-based attributes. It is used to analyze data geographically.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "geography_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each geography entry.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "geography_name",
+          "data_type": "VARCHAR(150)",
+          "sample_values": [
+            "Aaaaaaaa Aaaaaa Aaaaa 99",
+            "Aaa. Aaaaaaaaaa 999",
+            "Aaaaaaaaaaaa 9"
+          ],
+          "business_description": "Name of the geographical area.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "postal_code",
+          "data_type": "VARCHAR(15)",
+          "sample_values": [
+            "999 99",
+            "ΤΚ 999 99",
+            "99999"
+          ],
+          "business_description": "Postal code associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "city",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Ηράκλειο",
+            "Καβάλα",
+            "Πάτρα"
+          ],
+          "business_description": "City name associated with the geography.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "region",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Κρήτη",
+            "Ανατολική Μακεδονία και Θράκη",
+            "Δυτική Ελλάδα"
+          ],
+          "business_description": "Region name associated with the geography.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "country",
+          "data_type": "VARCHAR(80)",
+          "sample_values": [
+            "Ελλάδα"
+          ],
+          "business_description": "Country of the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "country_code",
+          "data_type": "CHAR(2)",
+          "sample_values": [
+            "GR"
+          ],
+          "business_description": "ISO country code for the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_8",
+          "inferred_business_name": "continent",
+          "data_type": "VARCHAR(30)",
+          "sample_values": [
+            "Europe"
+          ],
+          "business_description": "Continent name associated with the geographical location.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_9",
+          "inferred_business_name": "latitude",
+          "data_type": "DECIMAL(9,6)",
+          "sample_values": [
+            "[Numeric Range: Min=34.800637, Max=41.699923]"
+          ],
+          "business_description": "Latitude coordinate of the geographical location. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_9' in table 'dim_geography_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=34.800637, Max=41.699923]). The agents read it as 'latitude'. What does it represent?"
+        },
+        {
+          "column_name": "column_10",
+          "inferred_business_name": "longitude",
+          "data_type": "DECIMAL(9,6)",
+          "sample_values": [
+            "[Numeric Range: Min=19.300318, Max=28.199592]"
+          ],
+          "business_description": "Longitude coordinate of the geographical location. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_10' in table 'dim_geography_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=19.300318, Max=28.199592]). The agents read it as 'longitude'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_customer_segment_2",
+      "inferred_business_entity": "Customer Segment",
+      "table_description": "This table categorizes customers into different segments based on their characteristics and behaviors. It is used for targeted marketing and analysis.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "segment_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "segment_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "MASS",
+            "MASS_AFF",
+            "AFFLUENT"
+          ],
+          "business_description": "Code representing the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "segment_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Mass Market",
+            "Mass Affluent",
+            "Affluent"
+          ],
+          "business_description": "The name of the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "segment_description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Γενικό πελατολόγιο, χωρίς ειδικές απαιτήσεις",
+            "Πελάτες με αυξημένη αποταμίευση",
+            "Πελάτες υψηλού εισοδήματος"
+          ],
+          "business_description": "Description of the characteristics of the customer segment.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "segment_rank",
+          "data_type": "SMALLINT",
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "[Integer Stats: Min=1, Max=5, Distinct=5]"
+          ],
+          "business_description": "Ranking of the customer segment based on certain criteria (e.g., profitability). (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_5' in table 'dim_customer_segment_2' says nothing about its meaning and its values are numbers or dates (1, 2, 3). The agents read it as 'segment_rank'. What does it represent?"
+        },
+        {
+          "column_name": "column_6",
+          "inferred_business_name": "min_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=0.00, Max=1000000.00]"
+          ],
+          "business_description": "Minimum balance required for the customer segment. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_6' in table 'dim_customer_segment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=0.00, Max=1000000.00]). The agents read it as 'min_balance'. What does it represent?"
+        },
+        {
+          "column_name": "column_7",
+          "inferred_business_name": "max_balance",
+          "data_type": "DECIMAL(18,2)",
+          "sample_values": [
+            "[Numeric Range: Min=10000.00, Max=100000000.00]"
+          ],
+          "business_description": "Maximum balance allowed for the customer segment. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_7' in table 'dim_customer_segment_2' says nothing about its meaning and its values are numbers or dates ([Numeric Range: Min=10000.00, Max=100000000.00]). The agents read it as 'max_balance'. What does it represent?"
+        }
+      ]
+    },
+    {
+      "table_name": "dim_account_status_2",
+      "inferred_business_entity": "Account Status",
+      "table_description": "This table contains information about the status of accounts, indicating whether they are active, dormant, or frozen. It is used for monitoring and managing account statuses.",
+      "columns": [
+        {
+          "column_name": "column_1",
+          "inferred_business_name": "status_id",
+          "data_type": "INT",
+          "sample_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "business_description": "Unique identifier for each account status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_2",
+          "inferred_business_name": "status_code",
+          "data_type": "VARCHAR(20)",
+          "sample_values": [
+            "ACT",
+            "DORM",
+            "FROZEN"
+          ],
+          "business_description": "Code representing the account status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_3",
+          "inferred_business_name": "status_name",
+          "data_type": "VARCHAR(50)",
+          "sample_values": [
+            "Ενεργός",
+            "Αδρανής",
+            "Παγωμένος"
+          ],
+          "business_description": "Human-readable name of the account status.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_4",
+          "inferred_business_name": "status_description",
+          "data_type": "VARCHAR(255)",
+          "sample_values": [
+            "Ο λογαριασμός λειτουργεί κανονικά",
+            "Καμία κίνηση πάνω από 12 μήνες",
+            "Δέσμευση λόγω νομικού/κανονιστικού ζητήματος"
+          ],
+          "business_description": "Description of the account status and its implications.",
+          "needs_human_feedback": false,
+          "feedback_question": null
+        },
+        {
+          "column_name": "column_5",
+          "inferred_business_name": "is_active",
+          "data_type": "TINYINT(1)",
+          "sample_values": [
+            "1",
+            "0",
+            "[Integer Stats: Min=0, Max=1, Distinct=2]"
+          ],
+          "business_description": "Indicator of whether the account status is currently active. (Unconfirmed: the column name carries no meaning and the values do not explain it; the agents' reading awaits the data steward.)",
+          "needs_human_feedback": true,
+          "feedback_question": "The name of column 'column_5' in table 'dim_account_status_2' says nothing about its meaning and its values are numbers or dates (1, 0, [Integer Stats: Min=0, Max=1, Distinct=2]). The agents read it as 'is_active'. What does it represent?"
+        }
+      ]
+    }
+  ],
+  "overall_summary": "The database schema is designed to support the banking and financial services domain by capturing and analyzing various aspects of customer interactions, transactions, and account management. It comprises a structured set of dimension and fact tables, where dimension tables provide descriptive attributes related to customers, accounts, products, and campaigns, while fact tables record quantitative transactional data and account snapshots. This architecture enables effective historical tracking of changes, comprehensive reporting, and in-depth analysis of customer behavior and business performance, facilitating informed decision-making and strategic planning within the organization.",
+  "requires_human_feedback": true,
+  "relationships": [
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_3",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_8",
+      "target_table": "dim_branch_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Branch Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_5",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Customer Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_4",
+      "target_table": "dim_account_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Account Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_9",
+      "target_table": "dim_currency_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Currency Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_7",
+      "target_table": "dim_channel_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Channel Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_transaction_2",
+      "source_column": "column_6",
+      "target_table": "dim_transaction_type_2",
+      "target_column": "column_1",
+      "relationship_label": "Transaction references Transaction Type Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_2",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_6",
+      "target_table": "dim_branch_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Branch Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_4",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Customer Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_3",
+      "target_table": "dim_account_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Account Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_7",
+      "target_table": "dim_currency_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Currency Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_account_balance_2",
+      "source_column": "column_5",
+      "target_table": "dim_product_2",
+      "target_column": "column_1",
+      "relationship_label": "Account Balance Snapshot references Product Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_account_relationship_2",
+      "source_column": "column_2",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Account Relationship references Customer Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_account_relationship_2",
+      "source_column": "column_3",
+      "target_table": "dim_account_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Account Relationship references Account Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_account_relationship_2",
+      "source_column": "column_6",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Account Relationship references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_account_relationship_2",
+      "source_column": "column_5",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Account Relationship references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_account_relationship_2",
+      "source_column": "column_4",
+      "target_table": "dim_relationship_type_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Account Relationship references Relationship Type Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_3",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_7",
+      "target_table": "dim_branch_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_5",
+      "target_table": "dim_employee_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Employee",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_4",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_8",
+      "target_table": "dim_campaign_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Campaign",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_customer_interaction_2",
+      "source_column": "column_6",
+      "target_table": "dim_channel_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer Interaction references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_campaign_response_2",
+      "source_column": "column_2",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign Response references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_campaign_response_2",
+      "source_column": "column_3",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign Response references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_campaign_response_2",
+      "source_column": "column_4",
+      "target_table": "dim_campaign_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign Response references Campaign",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_campaign_response_2",
+      "source_column": "column_5",
+      "target_table": "dim_channel_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign Response references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_campaign_response_2",
+      "source_column": "column_6",
+      "target_table": "dim_product_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign Response references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_loan_payment_2",
+      "source_column": "column_2",
+      "target_table": "dim_date_2",
+      "target_column": "column_1",
+      "relationship_label": "Loan Payment references Date Dimension",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_loan_payment_2",
+      "source_column": "column_4",
+      "target_table": "dim_customer_2",
+      "target_column": "column_1",
+      "relationship_label": "Loan Payment references Customer",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_loan_payment_2",
+      "source_column": "column_3",
+      "target_table": "dim_account_2",
+      "target_column": "column_1",
+      "relationship_label": "Loan Payment references Account",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_loan_payment_2",
+      "source_column": "column_6",
+      "target_table": "dim_currency_2",
+      "target_column": "column_1",
+      "relationship_label": "Loan Payment references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "fact_loan_payment_2",
+      "source_column": "column_5",
+      "target_table": "dim_product_2",
+      "target_column": "column_1",
+      "relationship_label": "Loan Payment references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_branch_2",
+      "source_column": "column_6",
+      "target_table": "dim_geography_2",
+      "target_column": "column_1",
+      "relationship_label": "Branch references Geography",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_customer_2",
+      "source_column": "column_21",
+      "target_table": "dim_geography_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer references Geography",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_customer_2",
+      "source_column": "column_20",
+      "target_table": "dim_customer_segment_2",
+      "target_column": "column_1",
+      "relationship_label": "Customer references Customer Segment",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_account_2",
+      "source_column": "column_7",
+      "target_table": "dim_branch_2",
+      "target_column": "column_1",
+      "relationship_label": "Account references Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_account_2",
+      "source_column": "column_8",
+      "target_table": "dim_currency_2",
+      "target_column": "column_1",
+      "relationship_label": "Account references Currency",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_account_2",
+      "source_column": "column_9",
+      "target_table": "dim_account_status_2",
+      "target_column": "column_1",
+      "relationship_label": "Account references Account Status",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_account_2",
+      "source_column": "column_6",
+      "target_table": "dim_product_2",
+      "target_column": "column_1",
+      "relationship_label": "Account references Product",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_employee_2",
+      "source_column": "column_10",
+      "target_table": "dim_employee_2",
+      "target_column": "column_1",
+      "relationship_label": "Employee supervises Employee",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_employee_2",
+      "source_column": "column_9",
+      "target_table": "dim_branch_2",
+      "target_column": "column_1",
+      "relationship_label": "Employee works at Branch",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_campaign_2",
+      "source_column": "column_5",
+      "target_table": "dim_channel_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign references Channel",
+      "relationship_source": "database_fk"
+    },
+    {
+      "source_table": "dim_campaign_2",
+      "source_column": "column_6",
+      "target_table": "dim_product_2",
+      "target_column": "column_1",
+      "relationship_label": "Campaign references Product",
+      "relationship_source": "database_fk"
+    }
+  ]
+}

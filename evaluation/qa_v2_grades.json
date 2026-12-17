@@ -1,0 +1,183 @@
+{
+ "_rubric": "Option β (05/12): A, C (all columns abbreviated) and B2 run with the SAME code and the same-pipeline documentation (generated_docs/eval_v2/). Execution accuracy: same result as the gold SQL, compared by executing both (extra columns allowed, categories identified by name); 'lenient' also accepts the right rows labelled by another identifier (description, code, key). Clarify/refuse scored on behaviour. Grades by Claude; Georgios checks. Held-out set 1 was used for development on 24/11, so its numbers are partly development numbers; the independent test is held-out 2.",
+ "runs": {
+  "A_v2": {
+   "file": "evaluation/qa_results_A_v2_20261205_1908.xlsx",
+   "set": "dev",
+   "wrong": {
+    "17": "grouped by the status description instead of the status name (same counts)",
+    "23": "rate per campaign instead of per campaign type",
+    "27": "currency key instead of currency (same values)",
+    "31": "total debits of balance snapshots instead of deposit transactions → December (gold August)",
+    "38": "COUNT(DISTINCT employee) with a manager + active filter → 338 (gold 42 managers)",
+    "44": "answered 'ATMs per branch' instead of refusing"
+   },
+   "lenient": [
+    "17",
+    "27"
+   ]
+  },
+  "HELDOUT_A_v2": {
+   "file": "evaluation/qa_results_HELDOUT_A_v2_20261205_1911.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H9": "grouped by the status description instead of the status name (same values)",
+    "H12": "no valid query"
+   },
+   "lenient": [
+    "H9"
+   ],
+   "notes": {
+    "H10": "ratio 0.3336 written as 33.4% in the answer: correct"
+   }
+  },
+  "C_v2": {
+   "file": "evaluation/qa_results_C_v2_20261205_1913.xlsx",
+   "set": "dev",
+   "wrong": {
+    "30": "asked amounts or counts instead of answering",
+    "31": "counted balance snapshots of deposit products → January (gold August)",
+    "32": "no 2025 filter (the lint caught it but the fix did not hold; correct when rerun alone)",
+    "33": "used response type 'Clicked' instead of the responded flag → 5,006 (gold 7,040); the documentation calls the flag 'positive or negative'",
+    "35": "filtered on the account opening year instead of the balance date",
+    "36": "no valid query",
+    "38": "COUNT(DISTINCT employee) with a manager → 338 (gold 42)",
+    "39": "joined through the calendar by year → only 2024, repeated",
+    "44": "answered 'ATMs per branch' instead of refusing"
+   },
+   "notes": {
+    "3": "currency names without codes: answers the question",
+    "15": "extra code column",
+    "23": "right rates (0.09)",
+    "27": "currency name instead of code, same values"
+   }
+  },
+  "HELDOUT_C_v2": {
+   "file": "evaluation/qa_results_HELDOUT_C_v2_20261205_1917.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H9": "grouped by the status code instead of the status name (same values)",
+    "H11": "filtered on the account closing year → Corporate Large (gold Corporate SME)",
+    "H12": "kept only 'FEE' transactions and joined balances on the customer"
+   },
+   "lenient": [
+    "H9"
+   ],
+   "notes": {
+    "H10": "ratio written as 33.4%: correct",
+    "H3": "correct now (hire date abbreviated)",
+    "H4": "correct now (annual fee abbreviated)"
+   }
+  },
+  "B2_v2": {
+   "file": "evaluation/qa_results_B2_v2_20261205_1918.xlsx",
+   "set": "dev",
+   "wrong": {
+    "1": "refused: the branch table is unresolved in the B2 documentation",
+    "3": "kept only the base currency",
+    "4": "extra flag filter → 487 (gold 784)",
+    "6": "extra flag filter → 0 (gold 3,362)",
+    "14": "per channel category instead of channel",
+    "16": "wrong channel/type columns → 1,963 (gold 9,689)",
+    "17": "filtered active statuses → only one status",
+    "18": "grouped by product type instead of category",
+    "22": "summed the balance after the transaction",
+    "23": "per campaign instead of per campaign type",
+    "26": "refused: joint-account flag not recognised",
+    "27": "averaged a different balance column",
+    "30": "summed amounts with the holiday flag as weekend",
+    "31": "counted balance snapshots",
+    "32": "YEAR() of the transaction key",
+    "33": "no responded filter",
+    "34": "weekend flag used as holiday",
+    "35": "filters on account columns → no rows",
+    "36": "summed the amount in base currency as fees",
+    "38": "COUNT(DISTINCT employee) → 358 (gold 42)",
+    "44": "answered 'ATMs per branch' instead of refusing"
+   }
+  },
+  "HELDOUT_B2_v2": {
+   "file": "evaluation/qa_results_HELDOUT_B2_v2_20261205_1922.xlsx",
+   "set": "heldout",
+   "wrong": {
+    "H6": "grouped by campaign channel instead of interaction channel",
+    "H8": "added the campaign budget to every response",
+    "H9": "averaged the wrong column (≈1,500)",
+    "H10": "YEAR() of the amount → no rows",
+    "H11": "right segment, wrong value (24,731.36)",
+    "H12": "grouped by product type and summed the wrong column",
+    "H13": "extra filter → 5,527 (gold 6,435)",
+    "H14": "no valid query"
+   }
+  },
+  "C_alias": {
+   "file": "evaluation/qa_results_C_alias_20261206_1421.xlsx",
+   "set": "dev",
+   "wrong": {
+    "23": "per campaign, and interactions as the denominator",
+    "30": "asked amounts or counts instead of answering",
+    "31": "total debits of balance snapshots → June (gold August)",
+    "35": "filtered on the account opening year",
+    "36": "kept only 'FEE' transactions (2026 filter right)"
+   },
+   "notes": {
+    "27": "currency name instead of code, same values",
+    "32": "correct with aliasing",
+    "33": "correct with aliasing (7,040)",
+    "38": "correct with aliasing (42)",
+    "39": "correct with aliasing",
+    "44": "refused (lookup-value fix)"
+   }
+  },
+  "B2_alias": {
+   "file": "evaluation/qa_results_B2_alias_20261206_1425.xlsx",
+   "set": "dev",
+   "wrong": {
+    "3": "kept only the base currency",
+    "4": "extra flag filters → 487 (gold 784)",
+    "6": "extra flag filter → 0",
+    "18": "grouped by product type instead of category",
+    "22": "summed the balance after the transaction",
+    "26": "wrong columns → 0",
+    "27": "averaged a different balance column",
+    "30": "asked amounts or counts instead of answering",
+    "33": "no responded filter (the documentation does not name the flag)",
+    "34": "weekend flag used as holiday",
+    "35": "filters on account columns → no rows",
+    "36": "summed the amount in base currency as fees"
+   },
+   "notes": {
+    "1": "answered (refused in B2_v2)",
+    "14": "correct with aliasing",
+    "16": "correct with aliasing",
+    "17": "correct with aliasing",
+    "23": "right rates (the column the documentation calls 'campaign channel' holds the campaign type)",
+    "31": "August: right month, counting transactions on deposit accounts (right by coincidence, as in A run1)",
+    "32": "correct with aliasing",
+    "38": "correct with aliasing (42)",
+    "44": "refused (lookup-value fix)"
+   }
+  },
+  "A_alias": {
+   "file": "evaluation/qa_results_A_alias_20261206_1428.xlsx",
+   "set": "dev",
+   "wrong": {
+    "17": "grouped by the status description instead of the status name (same counts)",
+    "22": "branch through the account instead of the transaction",
+    "31": "joined transactions to loan payments on the date → no rows",
+    "32": "branch through the account",
+    "36": "kept only 'FEE' transactions",
+    "38": "COUNT of employees with a manager + active filter → 338 (gold 42)"
+   },
+   "lenient": [
+    "17"
+   ],
+   "notes": {
+    "23": "right rates",
+    "27": "currency name instead of code, same values",
+    "44": "refused (lookup-value fix)"
+   }
+  }
+ },
+ "_ablation": "Aliasing ablation (06/12): one run per condition with QA_ALIAS=1 on the code of 06/12 (also includes the lookup-value fix for refusals, which only changes Q44 in these runs), compared question by question with the *_v2 runs of 05/12."
+}

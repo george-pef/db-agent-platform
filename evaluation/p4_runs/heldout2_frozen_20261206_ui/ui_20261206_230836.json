@@ -1,0 +1,779 @@
+{
+ "input": "Dashboard of customer churn and customer lifetime value by segment",
+ "session_id": "sess-t4krfroo-mxcc239h",
+ "intent": "dashboard",
+ "focus": "Analyze customer churn and customer lifetime value by segment.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Customer Churn and Lifetime Value by Segment",
+  "not_available": [
+   "Customer churn rate is not directly available as there is no measure for churn events or customer exits."
+  ],
+  "summary": [
+   "The Mass Market segment has the highest number of customer account relationships at 9,043, while the Corporate Large segment has the lowest at 599, indicating a concentration in the Mass Market.",
+   "All 10,000 customers are currently active, with 88.8% of the 20,276 relationships being primary, highlighting a strong engagement with primary accounts.",
+   "Corporate customers have a slightly higher average closing balance of 17,538.06 compared to Individual customers at 17,357.64, showing a small difference in financial engagement."
+  ],
+  "summary_grounded": true,
+  "period": "2018-01 → 2022-03",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 5,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 7,
+       "h": 2,
+       "r": 0,
+       "c": 5
+      }
+     ]
+    },
+    {
+     "name": "Customer Value",
+     "rows": 1,
+     "items": [
+      {
+       "chart": 3,
+       "w": 4,
+       "h": 1,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 1,
+       "w": 8,
+       "h": 1,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: page 'Overview' did not fit: 2 item(s) moved",
+    "page 'Overview' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total number of customers?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(DISTINCT customer_key) AS total_customers FROM dim_customer",
+   "columns": [
+    "total_customers"
+   ],
+   "rows": [
+    [
+     10000
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 10000.0,
+    "label": "Total customers",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Number of Customers",
+   "insight": "The total number of customers is 10,000.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer account relationships where Is Active = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(CASE WHEN is_active = 1 THEN 1 END) / COUNT(*) AS active_relationship_share FROM fact_customer_account_relationship",
+   "columns": [
+    "active_relationship_share"
+   ],
+   "rows": [
+    [
+     1.0
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 1.0,
+    "label": "Active relationship share",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Active Customer Account Relationship Share",
+   "insight": "The share of customer account relationships where 'Is Active' equals 1 is 100%. This indicates that all customer accounts are currently active.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer account relationships where Is Primary = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(*) AS total_relationships, SUM(CASE WHEN is_primary = 1 THEN 1 ELSE 0 END) AS primary_relationships, (SUM(CASE WHEN is_primary = 1 THEN 1 ELSE 0 END) / COUNT(*)) AS primary_share FROM fact_customer_account_relationship WHERE is_active = 1",
+   "columns": [
+    "total_relationships",
+    "primary_relationships",
+    "primary_share"
+   ],
+   "rows": [
+    [
+     20276,
+     18001.0,
+     0.8878
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 0.8878,
+    "label": "Primary share",
+    "context": "Total relationships 20276 · Primary relationships 18001",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Primary Account Relationship Share",
+   "insight": "The share of customer account relationships where 'Is Primary' equals 1 is 88.8%. This indicates that a significant majority of the total 20,276 relationships are primary, with 18,001 being primary relationships.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the number of customer account relationships per Segment Name? | What is the average Closing Balance in Base Currency per Segment Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Customer Relationships by Segment\nSELECT dim_customer_segment.segment_name, COUNT(fact_customer_account_relationship.relationship_key) AS number_of_relationships FROM fact_customer_account_relationship JOIN dim_customer ON fact_customer_account_relationship.customer_key = dim_customer.customer_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name\n\n-- Average Closing Balance by Segment\nSELECT dim_customer_segment.segment_name, AVG(fact_account_balance.closing_balance_base) AS average_closing_balance, COUNT(*) AS n_rows FROM fact_account_balance JOIN dim_account ON fact_account_balance.account_key = dim_account.account_key JOIN dim_customer ON dim_account.account_key = dim_customer.segment_key JOIN dim_customer_segment ON dim_customer.segment_key = dim_customer_segment.segment_key GROUP BY dim_customer_segment.segment_name",
+   "columns": [
+    "Segment name",
+    "Customer Relationships by Segment",
+    "Average Closing Balance by Segment"
+   ],
+   "rows": [
+    [
+     "Mass Market",
+     9043.0,
+     38882.098333
+    ],
+    [
+     "Mass Affluent",
+     5121.0,
+     29580.267083
+    ],
+    [
+     "Affluent",
+     2992.0,
+     16939.100417
+    ],
+    [
+     "Corporate SME",
+     1883.0,
+     15926.612083
+    ],
+    [
+     "Private Banking",
+     638.0,
+     20145.509583
+    ],
+    [
+     "Corporate Large",
+     599.0,
+     631.031667
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Corporate SME",
+     "Private Banking",
+     "Corporate Large"
+    ],
+    "series": [
+     {
+      "name": "Customer Relationships by Segment",
+      "metric": "Number of relationships",
+      "values": [
+       9043.0,
+       5121.0,
+       2992.0,
+       1883.0,
+       638.0,
+       599.0
+      ],
+      "value_format": "integer",
+      "purpose": "comparison",
+      "display": "bar"
+     },
+     {
+      "name": "Average Closing Balance by Segment",
+      "metric": "Average closing balance",
+      "values": [
+       38882.098333,
+       29580.267083,
+       16939.100417,
+       15926.612083,
+       20145.509583,
+       631.031667
+      ],
+      "value_format": "money",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "integer",
+    "x_label": "Segment name",
+    "y_label": "Number of relationships"
+   },
+   "title": "Segment scorecard",
+   "insight": "The Mass Market segment has the highest number of customer account relationships at 9,043, while the Corporate Large segment has the lowest at 599. This indicates a significant concentration of relationships in the Mass Market segment compared to others. The Mass Market segment has the highest average closing balance at 38,882.10, while the Corporate Large segment has the lowest at 631.03. This indicates a significant disparity in closing balances across different segments.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the trend of the number of customer account relationships per month?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dd.month_number, YEAR(dd.date_key) AS year, COUNT(car.relationship_key) AS number_of_relationships FROM fact_customer_account_relationship AS car JOIN dim_date AS dd ON car.start_date_key = dd.date_key WHERE car.is_active = 1 GROUP BY dd.month_number, YEAR(dd.date_key) ORDER BY year, dd.month_number",
+   "columns": [
+    "month_number",
+    "year",
+    "number_of_relationships"
+   ],
+   "rows": [
+    [
+     1,
+     2018,
+     382
+    ],
+    [
+     2,
+     2018,
+     369
+    ],
+    [
+     3,
+     2018,
+     415
+    ],
+    [
+     4,
+     2018,
+     410
+    ],
+    [
+     5,
+     2018,
+     432
+    ],
+    [
+     6,
+     2018,
+     361
+    ],
+    [
+     7,
+     2018,
+     427
+    ],
+    [
+     8,
+     2018,
+     429
+    ],
+    [
+     9,
+     2018,
+     405
+    ],
+    [
+     10,
+     2018,
+     382
+    ],
+    [
+     11,
+     2018,
+     381
+    ],
+    [
+     12,
+     2018,
+     413
+    ],
+    [
+     1,
+     2019,
+     395
+    ],
+    [
+     2,
+     2019,
+     360
+    ],
+    [
+     3,
+     2019,
+     402
+    ],
+    [
+     4,
+     2019,
+     367
+    ],
+    [
+     5,
+     2019,
+     352
+    ],
+    [
+     6,
+     2019,
+     391
+    ],
+    [
+     7,
+     2019,
+     404
+    ],
+    [
+     8,
+     2019,
+     389
+    ],
+    [
+     9,
+     2019,
+     416
+    ],
+    [
+     10,
+     2019,
+     402
+    ],
+    [
+     11,
+     2019,
+     419
+    ],
+    [
+     12,
+     2019,
+     402
+    ],
+    [
+     1,
+     2020,
+     362
+    ],
+    [
+     2,
+     2020,
+     370
+    ],
+    [
+     3,
+     2020,
+     410
+    ],
+    [
+     4,
+     2020,
+     379
+    ],
+    [
+     5,
+     2020,
+     403
+    ],
+    [
+     6,
+     2020,
+     403
+    ],
+    [
+     7,
+     2020,
+     411
+    ],
+    [
+     8,
+     2020,
+     414
+    ],
+    [
+     9,
+     2020,
+     380
+    ],
+    [
+     10,
+     2020,
+     400
+    ],
+    [
+     11,
+     2020,
+     414
+    ],
+    [
+     12,
+     2020,
+     447
+    ],
+    [
+     1,
+     2021,
+     416
+    ],
+    [
+     2,
+     2021,
+     377
+    ],
+    [
+     3,
+     2021,
+     392
+    ],
+    [
+     4,
+     2021,
+     364
+    ],
+    [
+     5,
+     2021,
+     422
+    ],
+    [
+     6,
+     2021,
+     390
+    ],
+    [
+     7,
+     2021,
+     410
+    ],
+    [
+     8,
+     2021,
+     395
+    ],
+    [
+     9,
+     2021,
+     383
+    ],
+    [
+     10,
+     2021,
+     398
+    ],
+    [
+     11,
+     2021,
+     423
+    ],
+    [
+     12,
+     2021,
+     378
+    ],
+    [
+     1,
+     2022,
+     427
+    ],
+    [
+     2,
+     2022,
+     426
+    ],
+    [
+     3,
+     2022,
+     377
+    ]
+   ],
+   "row_count": 51,
+   "spec": {
+    "categories": [
+     "2018-01",
+     "2018-02",
+     "2018-03",
+     "2018-04",
+     "2018-05",
+     "2018-06",
+     "2018-07",
+     "2018-08",
+     "2018-09",
+     "2018-10",
+     "2018-11",
+     "2018-12",
+     "2019-01",
+     "2019-02",
+     "2019-03",
+     "2019-04",
+     "2019-05",
+     "2019-06",
+     "2019-07",
+     "2019-08",
+     "2019-09",
+     "2019-10",
+     "2019-11",
+     "2019-12",
+     "2020-01",
+     "2020-02",
+     "2020-03",
+     "2020-04",
+     "2020-05",
+     "2020-06",
+     "2020-07",
+     "2020-08",
+     "2020-09",
+     "2020-10",
+     "2020-11",
+     "2020-12",
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2021-04",
+     "2021-05",
+     "2021-06",
+     "2021-07",
+     "2021-08",
+     "2021-09",
+     "2021-10",
+     "2021-11",
+     "2021-12",
+     "2022-01",
+     "2022-02",
+     "2022-03"
+    ],
+    "series": [
+     {
+      "name": "Number of relationships",
+      "values": [
+       382.0,
+       369.0,
+       415.0,
+       410.0,
+       432.0,
+       361.0,
+       427.0,
+       429.0,
+       405.0,
+       382.0,
+       381.0,
+       413.0,
+       395.0,
+       360.0,
+       402.0,
+       367.0,
+       352.0,
+       391.0,
+       404.0,
+       389.0,
+       416.0,
+       402.0,
+       419.0,
+       402.0,
+       362.0,
+       370.0,
+       410.0,
+       379.0,
+       403.0,
+       403.0,
+       411.0,
+       414.0,
+       380.0,
+       400.0,
+       414.0,
+       447.0,
+       416.0,
+       377.0,
+       392.0,
+       364.0,
+       422.0,
+       390.0,
+       410.0,
+       395.0,
+       383.0,
+       398.0,
+       423.0,
+       378.0,
+       427.0,
+       426.0,
+       377.0
+      ]
+     }
+    ],
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Number of relationships",
+    "value_format": "integer",
+    "partial_period": "2022-03",
+    "note": "The last period (2022-03) is incomplete: the data end on 27 Mar 2022."
+   },
+   "title": "Monthly Customer Account Relationships Trend",
+   "insight": "The number of customer account relationships peaked at 447 in December 2020 and reached its lowest point at 352 in May 2019. The data for March 2022 is incomplete and should not be used for trend analysis.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of customer account relationships where Is Active = 1 per Segment Name?",
+   "purpose": "composition",
+   "status": "empty",
+   "message": "every Segment name has the same value (100%), so the chart would show nothing",
+   "sql": "SELECT cs.segment_name, 100 * COUNT(CASE WHEN car.is_active = 1 THEN 1 END) / COUNT(*) AS active_share FROM fact_customer_account_relationship AS car JOIN dim_customer AS c ON car.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key GROUP BY cs.segment_name",
+   "columns": [
+    "segment_name",
+    "active_share"
+   ],
+   "rows": [
+    [
+     "Mass Market",
+     100.0
+    ],
+    [
+     "Mass Affluent",
+     100.0
+    ],
+    [
+     "Affluent",
+     100.0
+    ],
+    [
+     "Private Banking",
+     100.0
+    ],
+    [
+     "Corporate SME",
+     100.0
+    ],
+    [
+     "Corporate Large",
+     100.0
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "categories": [
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Private Banking",
+     "Corporate SME",
+     "Corporate Large"
+    ],
+    "series": [
+     {
+      "name": "Active share",
+      "values": [
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0,
+       100.0
+      ]
+     }
+    ],
+    "type": "bar",
+    "y_label": "Active share",
+    "x_label": "Segment name",
+    "value_format": "percent"
+   },
+   "title": "Active Customer Share by Segment",
+   "insight": "All segments have an active customer share of 100%, with no variation between them. The Mass Market segment has the highest active share at 100%, which is the same for all other segments.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": false
+  },
+  {
+   "question": "What is the average Closing Balance in Base Currency per Customer Type?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_customer.customer_type, AVG(fact_account_balance.closing_balance_base) AS average_closing_balance FROM fact_account_balance JOIN dim_customer ON fact_account_balance.customer_key = dim_customer.customer_key GROUP BY dim_customer.customer_type",
+   "columns": [
+    "customer_type",
+    "average_closing_balance"
+   ],
+   "rows": [
+    [
+     "Individual",
+     17357.642618
+    ],
+    [
+     "Corporate",
+     17538.059941
+    ]
+   ],
+   "row_count": 2,
+   "spec": {
+    "categories": [
+     "Corporate",
+     "Individual"
+    ],
+    "series": [
+     {
+      "name": "Average closing balance",
+      "values": [
+       17538.059941,
+       17357.642618
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average closing balance",
+    "x_label": "Customer type",
+    "value_format": "money"
+   },
+   "title": "Average Closing Balance by Customer Type",
+   "insight": "Corporate customers have the highest average closing balance at 17,538.06, compared to Individual customers who have an average of 17,357.64.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

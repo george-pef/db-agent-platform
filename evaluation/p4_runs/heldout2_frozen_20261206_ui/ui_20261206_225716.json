@@ -1,0 +1,861 @@
+{
+ "input": "Give me a dashboard of how each topic's sentiment evolved month by month",
+ "session_id": "sess-n3lrecf3-mxcbloq8",
+ "intent": "dashboard",
+ "focus": "Evolution of each topic's sentiment month by month",
+ "explicit_chart_type": null,
+ "schema": "social_db",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Monthly Sentiment Evolution by Topic",
+  "not_available": [],
+  "summary": [
+   "The average aspect sentiment score is slightly negative at -0.061, with 58.21% of mentions being negative.",
+   "The Scent topic had the highest sentiment score, peaking at 0.683 in August 2026, while Pricing had the lowest at -0.656 in September 2026.",
+   "Quality was the most mentioned topic in August 2026 with 166 mentions, whereas Packaging had the fewest mentions in June 2026 with 3."
+  ],
+  "summary_grounded": true,
+  "period": "2026-06 → 2026-10",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Aspect Analysis",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 1,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 2,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 8
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: page 'Sentiment Trends' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the average Aspect Sentiment Score?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(sentiment_score) AS average_aspect_sentiment_score FROM fact_post_aspect",
+   "columns": [
+    "average_aspect_sentiment_score"
+   ],
+   "rows": [
+    [
+     -0.0613684
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": -0.0613684,
+    "label": "Average aspect sentiment score",
+    "context": "",
+    "value_format": "score",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Aspect Sentiment Score",
+   "insight": "The average aspect sentiment score is -0.061, indicating a slightly negative sentiment overall.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the total number of aspect mentions?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(*) AS total_aspect_mentions FROM fact_post_aspect",
+   "columns": [
+    "total_aspect_mentions"
+   ],
+   "rows": [
+    [
+     950
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 950.0,
+    "label": "Total aspect mentions",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Aspect Mentions",
+   "insight": "The total number of aspect mentions is 950.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of aspect mentions per Aspect Sentiment Label?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT sentiment AS aspect_sentiment_label, 100 * COUNT(*) / SUM(COUNT(*)) OVER () AS share_of_mentions FROM fact_post_aspect GROUP BY sentiment",
+   "columns": [
+    "aspect_sentiment_label",
+    "share_of_mentions"
+   ],
+   "rows": [
+    [
+     "negative",
+     58.2105
+    ],
+    [
+     "positive",
+     40.5263
+    ],
+    [
+     "neutral",
+     1.2632
+    ]
+   ],
+   "row_count": 3,
+   "spec": {
+    "type": "kpi",
+    "value": 58.2105,
+    "label": "Share of mentions",
+    "context": "negative",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Top Aspect sentiment label",
+   "insight": "",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the average Aspect Sentiment Score per month, split by Topic Name?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_topic.topic_name, DATE_FORMAT(fact_post.date_key, '%Y-%m') AS month, AVG(fact_post_aspect.sentiment_score) AS average_sentiment_score, COUNT(*) AS n_rows FROM fact_post_aspect JOIN dim_topic ON fact_post_aspect.topic_key = dim_topic.topic_key JOIN fact_post ON fact_post_aspect.post_key = fact_post.post_key GROUP BY dim_topic.topic_name, month",
+   "columns": [
+    "topic_name",
+    "month",
+    "average_sentiment_score",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Pricing",
+     "2026-08",
+     -0.5962963,
+     54
+    ],
+    [
+     "Pricing",
+     "2026-07",
+     -0.6152174,
+     46
+    ],
+    [
+     "Pricing",
+     "2026-06",
+     -0.5909091,
+     11
+    ],
+    [
+     "Pricing",
+     "2026-09",
+     -0.6564103,
+     39
+    ],
+    [
+     "Pricing",
+     "2026-10",
+     -0.6,
+     22
+    ],
+    [
+     "Quality",
+     "2026-06",
+     -0.0026316,
+     38
+    ],
+    [
+     "Quality",
+     "2026-07",
+     -0.0435714,
+     140
+    ],
+    [
+     "Quality",
+     "2026-08",
+     -0.0259036,
+     166
+    ],
+    [
+     "Quality",
+     "2026-09",
+     0.0119048,
+     126
+    ],
+    [
+     "Quality",
+     "2026-10",
+     0.1961538,
+     52
+    ],
+    [
+     "Packaging",
+     "2026-07",
+     -0.2333333,
+     3
+    ],
+    [
+     "Packaging",
+     "2026-06",
+     -0.5,
+     3
+    ],
+    [
+     "Packaging",
+     "2026-08",
+     0.1,
+     4
+    ],
+    [
+     "Packaging",
+     "2026-09",
+     -0.075,
+     8
+    ],
+    [
+     "Packaging",
+     "2026-10",
+     -0.275,
+     4
+    ],
+    [
+     "Scent",
+     "2026-06",
+     0.3181818,
+     11
+    ],
+    [
+     "Scent",
+     "2026-09",
+     0.4125,
+     24
+    ],
+    [
+     "Scent",
+     "2026-08",
+     0.6826087,
+     46
+    ],
+    [
+     "Scent",
+     "2026-07",
+     0.6521739,
+     23
+    ],
+    [
+     "Scent",
+     "2026-10",
+     0.6764706,
+     17
+    ],
+    [
+     "Ingredients",
+     "2026-07",
+     -0.6307692,
+     13
+    ],
+    [
+     "Ingredients",
+     "2026-06",
+     -0.675,
+     4
+    ],
+    [
+     "Ingredients",
+     "2026-08",
+     -0.575,
+     16
+    ],
+    [
+     "Ingredients",
+     "2026-09",
+     -0.4666667,
+     15
+    ],
+    [
+     "Ingredients",
+     "2026-10",
+     -0.4571429,
+     7
+    ],
+    [
+     "Availability",
+     "2026-09",
+     0.4,
+     3
+    ],
+    [
+     "Availability",
+     "2026-07",
+     0.1,
+     3
+    ],
+    [
+     "Availability",
+     "2026-08",
+     -0.55,
+     2
+    ],
+    [
+     "Customer Service",
+     "2026-07",
+     0.3,
+     5
+    ],
+    [
+     "Customer Service",
+     "2026-08",
+     -0.14,
+     5
+    ],
+    [
+     "Customer Service",
+     "2026-10",
+     -0.55,
+     2
+    ],
+    [
+     "Customer Service",
+     "2026-09",
+     -0.02,
+     5
+    ],
+    [
+     "Brand Image",
+     "2026-08",
+     0.2,
+     13
+    ],
+    [
+     "Brand Image",
+     "2026-07",
+     0.1333333,
+     9
+    ],
+    [
+     "Brand Image",
+     "2026-09",
+     0.5333333,
+     9
+    ],
+    [
+     "Brand Image",
+     "2026-10",
+     0.1,
+     2
+    ]
+   ],
+   "row_count": 36,
+   "spec": {
+    "categories": [
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09",
+     "2026-10"
+    ],
+    "series": [
+     {
+      "name": "Pricing",
+      "values": [
+       -0.5909091,
+       -0.6152174,
+       -0.5962963,
+       -0.6564103,
+       -0.6
+      ]
+     },
+     {
+      "name": "Quality",
+      "values": [
+       -0.0026316,
+       -0.0435714,
+       -0.0259036,
+       0.0119048,
+       0.1961538
+      ]
+     },
+     {
+      "name": "Packaging",
+      "values": [
+       -0.5,
+       -0.2333333,
+       0.1,
+       -0.075,
+       -0.275
+      ]
+     },
+     {
+      "name": "Scent",
+      "values": [
+       0.3181818,
+       0.6521739,
+       0.6826087,
+       0.4125,
+       0.6764706
+      ]
+     },
+     {
+      "name": "Ingredients",
+      "values": [
+       -0.675,
+       -0.6307692,
+       -0.575,
+       -0.4666667,
+       -0.4571429
+      ]
+     },
+     {
+      "name": "Availability",
+      "values": [
+       null,
+       0.1,
+       -0.55,
+       0.4,
+       null
+      ]
+     },
+     {
+      "name": "Customer Service",
+      "values": [
+       null,
+       0.3,
+       -0.14,
+       -0.02,
+       -0.55
+      ]
+     },
+     {
+      "name": "Brand Image",
+      "values": [
+       null,
+       0.1333333,
+       0.2,
+       0.5333333,
+       0.1
+      ]
+     }
+    ],
+    "series_label": "Topic name",
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Average sentiment score",
+    "value_format": "score",
+    "partial_period": "2026-10",
+    "note": "The last period (2026-10) is incomplete: the data end on 11 Oct 2026."
+   },
+   "title": "Average Sentiment Score by Topic Over Time",
+   "insight": "The Scent topic consistently had the highest sentiment scores, peaking at 0.683 in August 2026. In contrast, the Pricing topic had the lowest sentiment scores, reaching a low of -0.656 in September 2026.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of aspect mentions per month, split by Topic Name?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT DATE_FORMAT(fact_post.date_key, '%Y-%m') AS month, dim_topic.topic_name, COUNT(fact_post_aspect.aspect_key) AS aspect_mentions FROM fact_post_aspect JOIN dim_topic ON fact_post_aspect.topic_key = dim_topic.topic_key JOIN fact_post ON fact_post_aspect.post_key = fact_post.post_key GROUP BY month, dim_topic.topic_name",
+   "columns": [
+    "month",
+    "topic_name",
+    "aspect_mentions"
+   ],
+   "rows": [
+    [
+     "2026-08",
+     "Pricing",
+     54
+    ],
+    [
+     "2026-07",
+     "Pricing",
+     46
+    ],
+    [
+     "2026-06",
+     "Pricing",
+     11
+    ],
+    [
+     "2026-09",
+     "Pricing",
+     39
+    ],
+    [
+     "2026-10",
+     "Pricing",
+     22
+    ],
+    [
+     "2026-06",
+     "Quality",
+     38
+    ],
+    [
+     "2026-07",
+     "Quality",
+     140
+    ],
+    [
+     "2026-08",
+     "Quality",
+     166
+    ],
+    [
+     "2026-09",
+     "Quality",
+     126
+    ],
+    [
+     "2026-10",
+     "Quality",
+     52
+    ],
+    [
+     "2026-07",
+     "Packaging",
+     3
+    ],
+    [
+     "2026-06",
+     "Packaging",
+     3
+    ],
+    [
+     "2026-08",
+     "Packaging",
+     4
+    ],
+    [
+     "2026-09",
+     "Packaging",
+     8
+    ],
+    [
+     "2026-10",
+     "Packaging",
+     4
+    ],
+    [
+     "2026-06",
+     "Scent",
+     11
+    ],
+    [
+     "2026-09",
+     "Scent",
+     24
+    ],
+    [
+     "2026-08",
+     "Scent",
+     46
+    ],
+    [
+     "2026-07",
+     "Scent",
+     23
+    ],
+    [
+     "2026-10",
+     "Scent",
+     17
+    ],
+    [
+     "2026-07",
+     "Ingredients",
+     13
+    ],
+    [
+     "2026-06",
+     "Ingredients",
+     4
+    ],
+    [
+     "2026-08",
+     "Ingredients",
+     16
+    ],
+    [
+     "2026-09",
+     "Ingredients",
+     15
+    ],
+    [
+     "2026-10",
+     "Ingredients",
+     7
+    ],
+    [
+     "2026-09",
+     "Availability",
+     3
+    ],
+    [
+     "2026-07",
+     "Availability",
+     3
+    ],
+    [
+     "2026-08",
+     "Availability",
+     2
+    ],
+    [
+     "2026-07",
+     "Customer Service",
+     5
+    ],
+    [
+     "2026-08",
+     "Customer Service",
+     5
+    ],
+    [
+     "2026-10",
+     "Customer Service",
+     2
+    ],
+    [
+     "2026-09",
+     "Customer Service",
+     5
+    ],
+    [
+     "2026-08",
+     "Brand Image",
+     13
+    ],
+    [
+     "2026-07",
+     "Brand Image",
+     9
+    ],
+    [
+     "2026-09",
+     "Brand Image",
+     9
+    ],
+    [
+     "2026-10",
+     "Brand Image",
+     2
+    ]
+   ],
+   "row_count": 36,
+   "spec": {
+    "categories": [
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09",
+     "2026-10"
+    ],
+    "series": [
+     {
+      "name": "Pricing",
+      "values": [
+       11.0,
+       46.0,
+       54.0,
+       39.0,
+       22.0
+      ]
+     },
+     {
+      "name": "Quality",
+      "values": [
+       38.0,
+       140.0,
+       166.0,
+       126.0,
+       52.0
+      ]
+     },
+     {
+      "name": "Packaging",
+      "values": [
+       3.0,
+       3.0,
+       4.0,
+       8.0,
+       4.0
+      ]
+     },
+     {
+      "name": "Scent",
+      "values": [
+       11.0,
+       23.0,
+       46.0,
+       24.0,
+       17.0
+      ]
+     },
+     {
+      "name": "Ingredients",
+      "values": [
+       4.0,
+       13.0,
+       16.0,
+       15.0,
+       7.0
+      ]
+     },
+     {
+      "name": "Availability",
+      "values": [
+       null,
+       3.0,
+       2.0,
+       3.0,
+       null
+      ]
+     },
+     {
+      "name": "Customer Service",
+      "values": [
+       null,
+       5.0,
+       5.0,
+       5.0,
+       2.0
+      ]
+     },
+     {
+      "name": "Brand Image",
+      "values": [
+       null,
+       9.0,
+       13.0,
+       9.0,
+       2.0
+      ]
+     }
+    ],
+    "series_label": "Topic name",
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Aspect mentions",
+    "value_format": "integer",
+    "partial_period": "2026-10",
+    "note": "The last period (2026-10) is incomplete: the data end on 11 Oct 2026."
+   },
+   "title": "Aspect Mentions by Topic Over Time",
+   "insight": "Quality had the highest number of mentions in August 2026 with 166, while Packaging had the lowest in June 2026 with 3. The data for October 2026 is incomplete.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of aspect mentions per Aspect Sentiment Label?",
+   "purpose": "composition",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT sentiment AS aspect_sentiment_label, 100 * COUNT(*) / SUM(COUNT(*)) OVER () AS share_of_mentions FROM fact_post_aspect GROUP BY sentiment",
+   "columns": [
+    "aspect_sentiment_label",
+    "share_of_mentions"
+   ],
+   "rows": [
+    [
+     "negative",
+     58.2105
+    ],
+    [
+     "positive",
+     40.5263
+    ],
+    [
+     "neutral",
+     1.2632
+    ]
+   ],
+   "row_count": 3,
+   "spec": {
+    "categories": [
+     "negative",
+     "positive",
+     "neutral"
+    ],
+    "series": [
+     {
+      "name": "Share of mentions",
+      "values": [
+       58.2105,
+       40.5263,
+       1.2632
+      ]
+     }
+    ],
+    "type": "doughnut",
+    "y_label": "Share of mentions",
+    "x_label": "Aspect sentiment label",
+    "value_format": "percent"
+   },
+   "title": "Aspect Sentiment Label Share",
+   "insight": "The majority of aspect mentions are negative, accounting for 58.21% of the total. Positive mentions make up 40.53%, while neutral mentions are the least common at 1.26%.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

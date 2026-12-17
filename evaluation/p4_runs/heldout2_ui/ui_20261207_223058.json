@@ -1,0 +1,993 @@
+{
+ "input": "Give me a dashboard of loan risk: late payment rate by customer segment and product, and the current outstanding balance",
+ "session_id": "sess-h8234qqj-mxdq5fwl",
+ "intent": "dashboard",
+ "focus": "Dashboard on loan risk focusing on late payment rate by customer segment and product, and current outstanding balance.",
+ "explicit_chart_type": null,
+ "schema": "crm_dw",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Loan Risk Analysis by Segment and Product",
+  "not_available": [],
+  "summary": [
+   "The total outstanding loan balance is $360,143,116.01, with an overall late payment share of 7.94%.",
+   "Private Banking has the highest late payment share among customer segments at 8.48%, indicating a higher risk compared to Corporate SME, which has the lowest at 7.74%.",
+   "Among products, Δάνειο Αυτοκινήτου has the highest late payment share at 8.7%, while Στεγαστικό Δάνειο Σταθερού has the lowest at 7.4%."
+  ],
+  "summary_grounded": true,
+  "period": "2024-07 → 2026-06",
+  "layout": {
+   "pages": [
+    {
+     "name": "Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 3,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Outstanding Balance",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 2,
+       "w": 6,
+       "h": 1,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 6
+      },
+      {
+       "chart": 1,
+       "w": 6,
+       "h": 1,
+       "r": 1,
+       "c": 0
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: page 'Overview' did not fit: 2 item(s) moved",
+    "page 'Overview' did not fit: 2 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the total Outstanding Balance?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT SUM(latest_balances.outstanding_balance) AS total_outstanding_balance FROM (SELECT outstanding_balance, account_key AS account_identifier FROM fact_loan_payment WHERE (account_key, date_key) IN (SELECT account_key AS account_identifier, MAX(date_key) FROM fact_loan_payment GROUP BY account_key)) AS latest_balances",
+   "columns": [
+    "total_outstanding_balance"
+   ],
+   "rows": [
+    [
+     360143116.01
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 360143116.01,
+    "label": "Total outstanding balance",
+    "context": "",
+    "value_format": "money",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Outstanding Loan Balance",
+   "insight": "The total outstanding balance for all loans is $360,143,116.01.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the overall share of loan payments where Late Payment Indicator = 1?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT (SUM(CASE WHEN is_late = 1 THEN 1 ELSE 0 END) / COUNT(*)) * 100 AS late_payment_share FROM fact_loan_payment",
+   "columns": [
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     7.9405
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 7.9405,
+    "label": "Late payment share",
+    "context": "",
+    "value_format": "percent",
+    "categories": [],
+    "series": []
+   },
+   "title": "Overall Late Payment Share",
+   "insight": "The overall share of loan payments with a late payment indicator is 7.94%.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the number of customer segments?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(DISTINCT segment_key) AS number_of_segments FROM dim_customer_segment",
+   "columns": [
+    "number_of_segments"
+   ],
+   "rows": [
+    [
+     6
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 6.0,
+    "label": "Number of segments",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Number of Customer Segments",
+   "insight": "There are 6 customer segments in the loan risk analysis.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Segment Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT cs.segment_name, 100 * COUNT(CASE WHEN lp.is_late = 1 THEN 1 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment AS lp JOIN dim_customer AS c ON lp.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key WHERE lp.product_key IN (SELECT product_key FROM dim_product WHERE product_category = 'Loan') GROUP BY cs.segment_name",
+   "columns": [
+    "segment_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Mass Affluent",
+     7.948
+    ],
+    [
+     "Mass Market",
+     8.0044
+    ],
+    [
+     "Corporate SME",
+     7.7386
+    ],
+    [
+     "Affluent",
+     7.7614
+    ],
+    [
+     "Private Banking",
+     8.4784
+    ],
+    [
+     "Corporate Large",
+     7.7402
+    ]
+   ],
+   "row_count": 6,
+   "spec": {
+    "categories": [
+     "Private Banking",
+     "Mass Market",
+     "Mass Affluent",
+     "Affluent",
+     "Corporate Large",
+     "Corporate SME"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       8.4784,
+       8.0044,
+       7.948,
+       7.7614,
+       7.7402,
+       7.7386
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Late payment share",
+    "x_label": "Segment name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Share by Customer Segment",
+   "insight": "Private Banking has the highest late payment share at 8.48%, while Corporate SME has the lowest at 7.74%. This indicates a higher risk of late payments in the Private Banking segment compared to Corporate SME.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Product Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_product.product_name, SUM(CASE WHEN fact_loan_payment.is_late = 1 THEN 1 ELSE 0 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment JOIN dim_product ON fact_loan_payment.product_key = dim_product.product_key WHERE dim_product.product_category = 'Loan' GROUP BY dim_product.product_name",
+   "columns": [
+    "product_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Στεγαστικό Δάνειο Σταθερού",
+     0.0739
+    ],
+    [
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     0.0746
+    ],
+    [
+     "Καταναλωτικό Δάνειο",
+     0.0787
+    ],
+    [
+     "Δάνειο Αυτοκινήτου",
+     0.0868
+    ],
+    [
+     "Επιχειρηματικό Δάνειο",
+     0.0835
+    ],
+    [
+     "Φοιτητικό Δάνειο",
+     0.0834
+    ],
+    [
+     "Ναυτιλιακό Δάνειο",
+     0.0755
+    ]
+   ],
+   "row_count": 7,
+   "spec": {
+    "categories": [
+     "Δάνειο Αυτοκινήτου",
+     "Επιχειρηματικό Δάνειο",
+     "Φοιτητικό Δάνειο",
+     "Καταναλωτικό Δάνειο",
+     "Ναυτιλιακό Δάνειο",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     "Στεγαστικό Δάνειο Σταθερού"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       0.0868,
+       0.0835,
+       0.0834,
+       0.0787,
+       0.0755,
+       0.0746,
+       0.0739
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Late payment share",
+    "x_label": "Product name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Share by Product Name",
+   "insight": "The highest late payment share is for Δάνειο Αυτοκινήτου at 8.7%, while the lowest is for Στεγαστικό Δάνειο Σταθερού at 7.4%. This indicates that car loans have the highest risk of late payments among the products.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the trend of Outstanding Balance per month?",
+   "purpose": "trend",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_date.month_number, YEAR(dim_date.date_key) AS year, AVG(fact_loan_payment.outstanding_balance) AS average_outstanding_balance FROM fact_loan_payment JOIN dim_date ON fact_loan_payment.date_key = dim_date.date_key GROUP BY dim_date.month_number, YEAR(dim_date.date_key) ORDER BY year, dim_date.month_number",
+   "columns": [
+    "month_number",
+    "year",
+    "average_outstanding_balance"
+   ],
+   "rows": [
+    [
+     7,
+     2024,
+     94056.725536
+    ],
+    [
+     8,
+     2024,
+     94095.128386
+    ],
+    [
+     9,
+     2024,
+     96752.252975
+    ],
+    [
+     10,
+     2024,
+     96601.924966
+    ],
+    [
+     11,
+     2024,
+     93140.364368
+    ],
+    [
+     12,
+     2024,
+     96085.429482
+    ],
+    [
+     1,
+     2025,
+     94821.129732
+    ],
+    [
+     2,
+     2025,
+     93336.529732
+    ],
+    [
+     3,
+     2025,
+     96011.538379
+    ],
+    [
+     4,
+     2025,
+     94679.977931
+    ],
+    [
+     5,
+     2025,
+     94866.966251
+    ],
+    [
+     6,
+     2025,
+     96715.926534
+    ],
+    [
+     7,
+     2025,
+     94903.294309
+    ],
+    [
+     8,
+     2025,
+     96230.812141
+    ],
+    [
+     9,
+     2025,
+     95352.75668
+    ],
+    [
+     10,
+     2025,
+     96499.86739
+    ],
+    [
+     11,
+     2025,
+     93434.906331
+    ],
+    [
+     12,
+     2025,
+     97258.814143
+    ],
+    [
+     1,
+     2026,
+     93265.122029
+    ],
+    [
+     2,
+     2026,
+     94194.721632
+    ],
+    [
+     3,
+     2026,
+     95308.804091
+    ],
+    [
+     4,
+     2026,
+     93011.073391
+    ],
+    [
+     5,
+     2026,
+     97672.180012
+    ],
+    [
+     6,
+     2026,
+     92568.971449
+    ]
+   ],
+   "row_count": 24,
+   "spec": {
+    "categories": [
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2024-12",
+     "2025-01",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2025-12",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06"
+    ],
+    "series": [
+     {
+      "name": "Average outstanding balance",
+      "values": [
+       94056.725536,
+       94095.128386,
+       96752.252975,
+       96601.924966,
+       93140.364368,
+       96085.429482,
+       94821.129732,
+       93336.529732,
+       96011.538379,
+       94679.977931,
+       94866.966251,
+       96715.926534,
+       94903.294309,
+       96230.812141,
+       95352.75668,
+       96499.86739,
+       93434.906331,
+       97258.814143,
+       93265.122029,
+       94194.721632,
+       95308.804091,
+       93011.073391,
+       97672.180012,
+       92568.971449
+      ]
+     }
+    ],
+    "type": "line",
+    "x_label": "Period",
+    "y_label": "Average outstanding balance",
+    "value_format": "money"
+   },
+   "title": "Monthly Trend of Outstanding Loan Balance",
+   "insight": "The average outstanding balance peaked at 97,672.18 in May 2026 and reached its lowest point at 92,568.97 in June 2026.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the share of loan payments where Late Payment Indicator = 1 per Segment Name and Product?",
+   "purpose": "composition",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT cs.segment_name, p.product_name, 100 * COUNT(CASE WHEN lp.is_late = 1 THEN 1 END) / COUNT(*) AS late_payment_share FROM fact_loan_payment AS lp JOIN dim_customer AS c ON lp.customer_key = c.customer_key JOIN dim_customer_segment AS cs ON c.segment_key = cs.segment_key JOIN dim_product AS p ON lp.product_key = p.product_key WHERE p.product_category = 'Loan' GROUP BY cs.segment_name, p.product_name",
+   "columns": [
+    "segment_name",
+    "product_name",
+    "late_payment_share"
+   ],
+   "rows": [
+    [
+     "Mass Affluent",
+     "Στεγαστικό Δάνειο Σταθερού",
+     7.5017
+    ],
+    [
+     "Mass Market",
+     "Στεγαστικό Δάνειο Σταθερού",
+     7.2539
+    ],
+    [
+     "Corporate SME",
+     "Στεγαστικό Δάνειο Σταθερού",
+     7.5926
+    ],
+    [
+     "Affluent",
+     "Στεγαστικό Δάνειο Σταθερού",
+     7.075
+    ],
+    [
+     "Private Banking",
+     "Στεγαστικό Δάνειο Σταθερού",
+     10.4895
+    ],
+    [
+     "Corporate Large",
+     "Στεγαστικό Δάνειο Σταθερού",
+     4.6243
+    ],
+    [
+     "Affluent",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     6.7188
+    ],
+    [
+     "Mass Affluent",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     8.3398
+    ],
+    [
+     "Private Banking",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     5.5172
+    ],
+    [
+     "Mass Market",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     7.5025
+    ],
+    [
+     "Corporate SME",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     6.6563
+    ],
+    [
+     "Corporate Large",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     7.4074
+    ],
+    [
+     "Mass Market",
+     "Καταναλωτικό Δάνειο",
+     8.2105
+    ],
+    [
+     "Mass Affluent",
+     "Καταναλωτικό Δάνειο",
+     7.6879
+    ],
+    [
+     "Affluent",
+     "Καταναλωτικό Δάνειο",
+     7.6167
+    ],
+    [
+     "Corporate SME",
+     "Καταναλωτικό Δάνειο",
+     6.4171
+    ],
+    [
+     "Corporate Large",
+     "Καταναλωτικό Δάνειο",
+     8.5366
+    ],
+    [
+     "Private Banking",
+     "Καταναλωτικό Δάνειο",
+     9.1304
+    ],
+    [
+     "Mass Market",
+     "Δάνειο Αυτοκινήτου",
+     8.7725
+    ],
+    [
+     "Affluent",
+     "Δάνειο Αυτοκινήτου",
+     8.2294
+    ],
+    [
+     "Mass Affluent",
+     "Δάνειο Αυτοκινήτου",
+     8.0431
+    ],
+    [
+     "Corporate SME",
+     "Δάνειο Αυτοκινήτου",
+     9.8
+    ],
+    [
+     "Corporate Large",
+     "Δάνειο Αυτοκινήτου",
+     12.3288
+    ],
+    [
+     "Private Banking",
+     "Δάνειο Αυτοκινήτου",
+     10.8696
+    ],
+    [
+     "Affluent",
+     "Επιχειρηματικό Δάνειο",
+     8.1703
+    ],
+    [
+     "Mass Market",
+     "Επιχειρηματικό Δάνειο",
+     8.5591
+    ],
+    [
+     "Corporate SME",
+     "Επιχειρηματικό Δάνειο",
+     8.3176
+    ],
+    [
+     "Mass Affluent",
+     "Επιχειρηματικό Δάνειο",
+     8.6366
+    ],
+    [
+     "Corporate Large",
+     "Επιχειρηματικό Δάνειο",
+     5.9259
+    ],
+    [
+     "Private Banking",
+     "Επιχειρηματικό Δάνειο",
+     5.2941
+    ],
+    [
+     "Mass Market",
+     "Φοιτητικό Δάνειο",
+     8.2816
+    ],
+    [
+     "Affluent",
+     "Φοιτητικό Δάνειο",
+     7.6818
+    ],
+    [
+     "Mass Affluent",
+     "Φοιτητικό Δάνειο",
+     8.5667
+    ],
+    [
+     "Corporate SME",
+     "Φοιτητικό Δάνειο",
+     8.6331
+    ],
+    [
+     "Private Banking",
+     "Φοιτητικό Δάνειο",
+     8.9552
+    ],
+    [
+     "Corporate Large",
+     "Φοιτητικό Δάνειο",
+     8.805
+    ],
+    [
+     "Mass Market",
+     "Ναυτιλιακό Δάνειο",
+     7.4939
+    ],
+    [
+     "Mass Affluent",
+     "Ναυτιλιακό Δάνειο",
+     6.9522
+    ],
+    [
+     "Affluent",
+     "Ναυτιλιακό Δάνειο",
+     8.4545
+    ],
+    [
+     "Corporate Large",
+     "Ναυτιλιακό Δάνειο",
+     8.5271
+    ],
+    [
+     "Corporate SME",
+     "Ναυτιλιακό Δάνειο",
+     7.0994
+    ],
+    [
+     "Private Banking",
+     "Ναυτιλιακό Δάνειο",
+     7.2848
+    ]
+   ],
+   "row_count": 42,
+   "spec": {
+    "type": "heatmap",
+    "categories": [
+     "Affluent",
+     "Corporate Large",
+     "Corporate SME",
+     "Mass Affluent",
+     "Mass Market",
+     "Private Banking"
+    ],
+    "y_categories": [
+     "Δάνειο Αυτοκινήτου",
+     "Επιχειρηματικό Δάνειο",
+     "Καταναλωτικό Δάνειο",
+     "Ναυτιλιακό Δάνειο",
+     "Στεγαστικό Δάνειο Κυμαινόμενου",
+     "Στεγαστικό Δάνειο Σταθερού",
+     "Φοιτητικό Δάνειο"
+    ],
+    "series": [
+     {
+      "name": "Late payment share",
+      "values": [
+       [
+        3,
+        5,
+        7.5017
+       ],
+       [
+        4,
+        5,
+        7.2539
+       ],
+       [
+        2,
+        5,
+        7.5926
+       ],
+       [
+        0,
+        5,
+        7.075
+       ],
+       [
+        5,
+        5,
+        10.4895
+       ],
+       [
+        1,
+        5,
+        4.6243
+       ],
+       [
+        0,
+        4,
+        6.7188
+       ],
+       [
+        3,
+        4,
+        8.3398
+       ],
+       [
+        5,
+        4,
+        5.5172
+       ],
+       [
+        4,
+        4,
+        7.5025
+       ],
+       [
+        2,
+        4,
+        6.6563
+       ],
+       [
+        1,
+        4,
+        7.4074
+       ],
+       [
+        4,
+        2,
+        8.2105
+       ],
+       [
+        3,
+        2,
+        7.6879
+       ],
+       [
+        0,
+        2,
+        7.6167
+       ],
+       [
+        2,
+        2,
+        6.4171
+       ],
+       [
+        1,
+        2,
+        8.5366
+       ],
+       [
+        5,
+        2,
+        9.1304
+       ],
+       [
+        4,
+        0,
+        8.7725
+       ],
+       [
+        0,
+        0,
+        8.2294
+       ],
+       [
+        3,
+        0,
+        8.0431
+       ],
+       [
+        2,
+        0,
+        9.8
+       ],
+       [
+        1,
+        0,
+        12.3288
+       ],
+       [
+        5,
+        0,
+        10.8696
+       ],
+       [
+        0,
+        1,
+        8.1703
+       ],
+       [
+        4,
+        1,
+        8.5591
+       ],
+       [
+        2,
+        1,
+        8.3176
+       ],
+       [
+        3,
+        1,
+        8.6366
+       ],
+       [
+        1,
+        1,
+        5.9259
+       ],
+       [
+        5,
+        1,
+        5.2941
+       ],
+       [
+        4,
+        6,
+        8.2816
+       ],
+       [
+        0,
+        6,
+        7.6818
+       ],
+       [
+        3,
+        6,
+        8.5667
+       ],
+       [
+        2,
+        6,
+        8.6331
+       ],
+       [
+        5,
+        6,
+        8.9552
+       ],
+       [
+        1,
+        6,
+        8.805
+       ],
+       [
+        4,
+        3,
+        7.4939
+       ],
+       [
+        3,
+        3,
+        6.9522
+       ],
+       [
+        0,
+        3,
+        8.4545
+       ],
+       [
+        1,
+        3,
+        8.5271
+       ],
+       [
+        2,
+        3,
+        7.0994
+       ],
+       [
+        5,
+        3,
+        7.2848
+       ]
+      ]
+     }
+    ],
+    "x_label": "Segment name",
+    "y_label": "Product name",
+    "value_format": "percent"
+   },
+   "title": "Late Payment Rate by Segment and Product",
+   "insight": "The highest late payment rate is for Corporate Large with Δάνειο Αυτοκινήτου at 12.33%, while the lowest is for Corporate Large with Στεγαστικό Δάνειο Σταθερού at 4.62%. Private Banking has the highest rate for Καταναλωτικό Δάνειο at 9.13%.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

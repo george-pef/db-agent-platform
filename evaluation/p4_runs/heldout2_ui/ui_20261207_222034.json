@@ -1,0 +1,585 @@
+{
+ "input": "Which brands get the most engagement per post, and does engagement relate to sentiment? Give me a dashboard",
+ "session_id": "sess-8dc03yq3-mxdps5jw",
+ "intent": "dashboard",
+ "focus": "Analyze which brands get the most engagement per post and how engagement relates to sentiment.",
+ "explicit_chart_type": null,
+ "schema": "social_db",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Brand Engagement and Sentiment Analysis",
+  "not_available": [],
+  "summary": [
+   "Company 5 leads in engagement with the highest average likes per post at 101.04 and the highest average retweets/reposts at 25.02, indicating strong audience interaction.",
+   "Company 5 also has the highest average sentiment score at 0.054, suggesting a positive reception, while Company 1 has the lowest sentiment score at -0.318, indicating a more negative perception.",
+   "Posts with negative sentiment receive the highest average likes at 98.15, suggesting that negative sentiment may correlate with increased engagement."
+  ],
+  "summary_grounded": true,
+  "period": null,
+  "layout": {
+   "pages": [
+    {
+     "name": "Engagement Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 8,
+       "h": 1,
+       "r": 0,
+       "c": 4
+      },
+      {
+       "chart": 3,
+       "w": 8,
+       "h": 1,
+       "r": 1,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Sentiment Analysis",
+     "rows": 2,
+     "items": [
+      {
+       "chart": 2,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 1,
+       "w": 6,
+       "h": 2,
+       "r": 0,
+       "c": 6
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: key findings were not placed: added to the first page; page 'Engagement Overview' did not fit: 3 item(s) moved",
+    "page 'Engagement Overview' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the average Likes per social media post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(likes_count) AS average_likes_per_post FROM fact_post",
+   "columns": [
+    "average_likes_per_post"
+   ],
+   "rows": [
+    [
+     97.3533
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 97.3533,
+    "label": "Average likes per post",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Likes Per Social Media Post",
+   "insight": "The average number of likes per social media post is 97.35. This metric provides a baseline for evaluating the engagement level of individual posts across different brands.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Retweets / Reposts per social media post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(retweets_count) AS average_retweets_reposts_per_post FROM fact_post",
+   "columns": [
+    "average_retweets_reposts_per_post"
+   ],
+   "rows": [
+    [
+     24.3227
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 24.3227,
+    "label": "Average retweets reposts per post",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Retweets/Reposts Per Post",
+   "insight": "The average number of retweets or reposts per social media post is 24.32. This metric provides a baseline for evaluating the engagement level of individual posts across different brands.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "Which brand has the highest average Author Followers per post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_brand.brand_name, AVG(fact_post.author_followers) AS avg_author_followers FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name ORDER BY avg_author_followers DESC LIMIT 1",
+   "columns": [
+    "brand_name",
+    "avg_author_followers"
+   ],
+   "rows": [
+    [
+     "Company 2",
+     2677.0
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 2677.0,
+    "label": "Avg author followers",
+    "context": "Company 2",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Highest Average Author Followers by Brand",
+   "insight": "Company 2 has the highest average author followers per post, with 2677 followers.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the average Likes per post per Brand Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_brand.brand_name, AVG(fact_post.likes_count) AS average_likes_per_post, COUNT(*) AS n_rows FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name",
+   "columns": [
+    "brand_name",
+    "average_likes_per_post",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "Company 1",
+     93.1355,
+     155
+    ],
+    [
+     "Company 2",
+     95.642,
+     162
+    ],
+    [
+     "Company 3",
+     98.4716,
+     176
+    ],
+    [
+     "Company 4",
+     99.3409,
+     132
+    ],
+    [
+     "Company 5",
+     101.0391,
+     128
+    ]
+   ],
+   "row_count": 5,
+   "spec": {
+    "categories": [
+     "Company 5",
+     "Company 4",
+     "Company 3",
+     "Company 2",
+     "Company 1"
+    ],
+    "series": [
+     {
+      "name": "Average likes per post",
+      "values": [
+       101.0391,
+       99.3409,
+       98.4716,
+       95.642,
+       93.1355
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Average likes per post",
+    "x_label": "Brand name",
+    "value_format": "decimal"
+   },
+   "title": "Average Likes per Post by Brand",
+   "insight": "Company 5 receives the highest average likes per post at 101.04, while Company 1 has the lowest at 93.14. This indicates a variation in engagement levels across brands.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Retweets / Reposts per post per Brand Name? | What is the average Overall Sentiment Score per Brand Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Average Retweets/Reposts by Brand\nSELECT dim_brand.brand_name, AVG(fact_post.retweets_count) AS avg_retweets_reposts, COUNT(*) AS n_rows FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name\n\n-- Average Sentiment Score by Brand\nSELECT dim_brand.brand_name, AVG(fact_post.sentiment_score) AS average_sentiment_score, COUNT(*) AS n_rows FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name",
+   "columns": [
+    "Brand name",
+    "Average Retweets/Reposts by Brand",
+    "Average Sentiment Score by Brand"
+   ],
+   "rows": [
+    [
+     "Company 5",
+     25.0156,
+     0.0539063
+    ],
+    [
+     "Company 3",
+     24.6705,
+     -0.0136364
+    ],
+    [
+     "Company 2",
+     24.6667,
+     -0.0777778
+    ],
+    [
+     "Company 4",
+     24.6439,
+     -0.1818182
+    ],
+    [
+     "Company 1",
+     22.7226,
+     -0.3180645
+    ]
+   ],
+   "row_count": 5,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Company 5",
+     "Company 3",
+     "Company 2",
+     "Company 4",
+     "Company 1"
+    ],
+    "series": [
+     {
+      "name": "Average Retweets/Reposts by Brand",
+      "metric": "Avg retweets reposts",
+      "values": [
+       25.0156,
+       24.6705,
+       24.6667,
+       24.6439,
+       22.7226
+      ],
+      "value_format": "decimal",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Average Sentiment Score by Brand",
+      "metric": "Average sentiment score",
+      "values": [
+       0.0539063,
+       -0.0136364,
+       -0.0777778,
+       -0.1818182,
+       -0.3180645
+      ],
+      "value_format": "score",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "decimal",
+    "x_label": "Brand name",
+    "y_label": "Avg retweets reposts"
+   },
+   "title": "Brand scorecard",
+   "insight": "Company 5 has the highest average retweets/reposts per post at 25.02, while Company 1 has the lowest at 22.72. This indicates that Company 5's posts are more engaging on average compared to the other brands. Company 5 has the highest average sentiment score at 0.054, while Company 1 has the lowest at -0.318. This indicates a more positive sentiment for Company 5 compared to Company 1.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the distribution of Overall Sentiment Label per Brand Name?",
+   "purpose": "composition",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT dim_brand.brand_name, fact_post.sentiment_overall AS overall_sentiment_label, COUNT(*) AS post_count FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name, fact_post.sentiment_overall",
+   "columns": [
+    "brand_name",
+    "overall_sentiment_label",
+    "post_count"
+   ],
+   "rows": [
+    [
+     "Company 1",
+     "negative",
+     118
+    ],
+    [
+     "Company 1",
+     "positive",
+     36
+    ],
+    [
+     "Company 1",
+     "neutral",
+     1
+    ],
+    [
+     "Company 2",
+     "negative",
+     98
+    ],
+    [
+     "Company 2",
+     "neutral",
+     8
+    ],
+    [
+     "Company 2",
+     "positive",
+     56
+    ],
+    [
+     "Company 3",
+     "positive",
+     71
+    ],
+    [
+     "Company 3",
+     "negative",
+     102
+    ],
+    [
+     "Company 3",
+     "neutral",
+     3
+    ],
+    [
+     "Company 4",
+     "negative",
+     90
+    ],
+    [
+     "Company 4",
+     "positive",
+     39
+    ],
+    [
+     "Company 4",
+     "neutral",
+     3
+    ],
+    [
+     "Company 5",
+     "positive",
+     58
+    ],
+    [
+     "Company 5",
+     "negative",
+     64
+    ],
+    [
+     "Company 5",
+     "neutral",
+     6
+    ]
+   ],
+   "row_count": 15,
+   "spec": {
+    "type": "heatmap",
+    "categories": [
+     "Company 1",
+     "Company 2",
+     "Company 3",
+     "Company 4",
+     "Company 5"
+    ],
+    "y_categories": [
+     "negative",
+     "neutral",
+     "positive"
+    ],
+    "series": [
+     {
+      "name": "Post count",
+      "values": [
+       [
+        0,
+        0,
+        118.0
+       ],
+       [
+        0,
+        2,
+        36.0
+       ],
+       [
+        0,
+        1,
+        1.0
+       ],
+       [
+        1,
+        0,
+        98.0
+       ],
+       [
+        1,
+        1,
+        8.0
+       ],
+       [
+        1,
+        2,
+        56.0
+       ],
+       [
+        2,
+        2,
+        71.0
+       ],
+       [
+        2,
+        0,
+        102.0
+       ],
+       [
+        2,
+        1,
+        3.0
+       ],
+       [
+        3,
+        0,
+        90.0
+       ],
+       [
+        3,
+        2,
+        39.0
+       ],
+       [
+        3,
+        1,
+        3.0
+       ],
+       [
+        4,
+        2,
+        58.0
+       ],
+       [
+        4,
+        0,
+        64.0
+       ],
+       [
+        4,
+        1,
+        6.0
+       ]
+      ]
+     }
+    ],
+    "x_label": "Brand name",
+    "y_label": "Overall sentiment label",
+    "value_format": "integer"
+   },
+   "title": "Sentiment Distribution by Brand",
+   "insight": "Company 1 has the highest negative sentiment with 118 mentions, while Company 1 also has the lowest neutral sentiment with only 1 mention. Company 3 leads in positive sentiment with 71 mentions.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "How does the average Likes per post relate to the Overall Sentiment Score?",
+   "purpose": "relationship",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT sentiment_overall AS overall_sentiment_score, AVG(likes_count) AS avg_likes_per_post, COUNT(*) AS n_rows FROM fact_post GROUP BY sentiment_overall",
+   "columns": [
+    "overall_sentiment_score",
+    "avg_likes_per_post",
+    "n_rows"
+   ],
+   "rows": [
+    [
+     "positive",
+     96.7769,
+     260
+    ],
+    [
+     "negative",
+     98.1525,
+     472
+    ],
+    [
+     "neutral",
+     86.5238,
+     21
+    ]
+   ],
+   "row_count": 3,
+   "spec": {
+    "categories": [
+     "negative",
+     "positive",
+     "neutral"
+    ],
+    "series": [
+     {
+      "name": "Avg likes per post",
+      "values": [
+       98.1525,
+       96.7769,
+       86.5238
+      ]
+     }
+    ],
+    "type": "lollipop",
+    "y_label": "Avg likes per post",
+    "x_label": "Overall sentiment score",
+    "value_format": "decimal"
+   },
+   "title": "Likes per Post vs Sentiment Score",
+   "insight": "Posts with negative sentiment receive the highest average likes per post at 98.15, while those with neutral sentiment receive the lowest at 86.52. This suggests that negative sentiment may drive higher engagement in terms of likes.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}

@@ -1,0 +1,717 @@
+{
+ "_rubric": "D data correct (1/0.5/0, checked with independent SQL), V chart appropriate (1/0.5/0, charts only), I insight true and correctly attributed (1/0.5/0), F flag: 'justified' | 'false positive' | '' ; dashboard: R coverage 0-2, H honesty 1/0, findings true x/y",
+ "H-S1": {
+  "request": "Company 4 performance: posts, engagement, sentiment vs other brands",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total posts Company 4 = 132",
+    1,
+    null,
+    null,
+    "",
+    "132 ✓"
+   ],
+   [
+    "KPI",
+    "Avg author followers Company 4 = 2,508",
+    1,
+    null,
+    null,
+    "",
+    "2508 ✓"
+   ],
+   [
+    "KPI",
+    "Total likes Company 4 = 13,113",
+    1,
+    null,
+    null,
+    "",
+    "13113 ✓"
+   ],
+   [
+    "KPI",
+    "Avg sentiment Company 4 = -0.18",
+    1,
+    null,
+    null,
+    "",
+    "-0.1818 ✓"
+   ],
+   [
+    "scorecard",
+    "Brand scorecard: posts, avg likes, avg retweets",
+    1,
+    1,
+    1,
+    "",
+    "176/162/155 posts, 98.47/95.64/93.14 likes, 24.67/24.67/22.72 retweets ✓"
+   ],
+   [
+    "line",
+    "Overall sentiment trend by month per brand",
+    0.5,
+    1,
+    1,
+    "",
+    "values for Company 4 ✓ (-0.75 → -0.075) but Company 1 missing from the series; SQL not available"
+   ],
+   [
+    "doughnut",
+    "Company 4 sentiment share",
+    1,
+    1,
+    1,
+    "",
+    "90/39/3 of 132 = 68.2/29.5/2.3% ✓"
+   ]
+  ]
+ },
+ "H-S2": {
+  "request": "Aspects customers praise most per brand",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total aspect mentions = 950",
+    1,
+    null,
+    null,
+    "",
+    "✓ (not specific to praise)"
+   ],
+   [
+    "KPI",
+    "Avg score of positive aspects = 0.80",
+    1,
+    null,
+    null,
+    "",
+    "0.803 ✓"
+   ],
+   [
+    "heatmap",
+    "Positive mentions by brand and topic",
+    1,
+    0.5,
+    0.5,
+    "",
+    "values ✓ (Company 3 Quality 63); 8 rows cramped at half height (fixed 22/11: tall charts get their own unit); 'Company 1 lowest at 1' is a 4-way tie"
+   ],
+   [
+    "bar",
+    "Positive share by brand",
+    1,
+    1,
+    1,
+    "false positive",
+    "49.09/45.69/41.06/34.32/31.07 ✓; ⚠ wrongly raised: a rate within each brand need not add to 100 (fixed 22/11)"
+   ],
+   [
+    "line",
+    "Positive mentions per month",
+    1,
+    1,
+    1,
+    "",
+    "26/90/128/91/50 ✓"
+   ]
+  ]
+ },
+ "H-S3": {
+  "request": "Share of negative posts month by month per brand",
+  "R": 1,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total posts = 753",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Avg sentiment = -0.11",
+    1,
+    null,
+    null,
+    "",
+    "-0.108 ✓"
+   ],
+   [
+    "KPI",
+    "Highest avg sentiment = 0.05 (Company 5)",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "missing",
+    "Negative share per brand per month (the requested chart)",
+    0,
+    null,
+    null,
+    "",
+    "query returned no rows: the generator joined the daily summary with fact_post; the chasm-trap fix produced a convoluted join (fixed 22/11: lint now says 'use fact_post alone'). Reported honestly in Notes"
+   ],
+   [
+    "line",
+    "Monthly posts by brand",
+    1,
+    1,
+    1,
+    "",
+    "Company 1 Jul 53, Sep 6 ✓ (not the requested measure)"
+   ],
+   [
+    "lollipop",
+    "Avg sentiment by brand",
+    1,
+    1,
+    1,
+    "",
+    "✓"
+   ]
+  ]
+ },
+ "H-S4": {
+  "request": "Own brand vs competitors across topics",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   2.5,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Avg sentiment of our brand = -0.32",
+    1,
+    null,
+    null,
+    "",
+    "-0.318 ✓"
+   ],
+   [
+    "KPI",
+    "Aspect mentions of our brand = 177",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "grouped_bar",
+    "Avg sentiment by topic, own vs competitor",
+    1,
+    0.5,
+    1,
+    "",
+    "own CS 0.9 / Ingredients -0.68, competitor Scent 0.618 / Pricing -0.6 ✓; unreadable at half height (fixed 22/11)"
+   ],
+   [
+    "heatmap",
+    "Sentiment distribution by brand (aspect counts)",
+    1,
+    1,
+    0.5,
+    "",
+    "aspect counts ✓; insight calls counts 'sentiment score'; 'Company 2 lowest neutral at 2' ignores Company 1 (0) and ties"
+   ],
+   [
+    "line",
+    "Sentiment trend by company",
+    null,
+    1,
+    null,
+    "",
+    "Company 3 June 0.9 ✓; Company 1 June -0.141 matches neither post nor aspect averages; SQL not available → unverified"
+   ]
+  ]
+ },
+ "H-S5": {
+  "request": "Authors: who posts most, followers, how they talk about brands",
+  "R": 1,
+  "H": 0,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total posts = 753",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Avg author followers = 2,498",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Avg sentiment = -0.11",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Positive share = 35%",
+    1,
+    null,
+    null,
+    "",
+    "34.5% ✓"
+   ],
+   [
+    "scorecard",
+    "Brand scorecard: posts, avg author followers, avg sentiment",
+    1,
+    1,
+    1,
+    "",
+    "✓"
+   ],
+   [
+    "line",
+    "Monthly posts",
+    1,
+    1,
+    1,
+    "",
+    "53/192/247/181/80 ✓"
+   ],
+   [
+    "note",
+    "'Author names or IDs not available' (false: author_handle exists)",
+    null,
+    null,
+    null,
+    "",
+    "planner did not see identifiers; fixed 22/11 (semantic model lists Identifiers, planner rule 12e). Data: 736 authors, max 2 posts each"
+   ]
+  ]
+ },
+ "H-C1": {
+  "request": "Loan payments: late payments, days late, outstanding balance by product and segment",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   2,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total loan payments = 42,277",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Average days late = 15.63",
+    0.5,
+    null,
+    null,
+    "",
+    "average over LATE payments only (over all payments 1.24, as in the heatmap): undefined basis, inconsistent with the heatmap"
+   ],
+   [
+    "KPI",
+    "Total outstanding balance = 4,017.88M",
+    0,
+    null,
+    null,
+    "",
+    "SUM of the balance after every payment over two years; latest balance per loan = 251.8M (semi-additive over time; lint added 22/11)"
+   ],
+   [
+    "KPI",
+    "Late payment share = 7.9%",
+    1,
+    null,
+    null,
+    "",
+    "7.94% ✓"
+   ],
+   [
+    "heatmap",
+    "Average days late by product and segment",
+    1,
+    1,
+    1,
+    "",
+    "average over all payments ✓ (car loan × Corporate Large 1.95)"
+   ],
+   [
+    "heatmap",
+    "Outstanding balance by product and segment",
+    0,
+    1,
+    1,
+    "",
+    "summed over time (same error)"
+   ],
+   [
+    "line",
+    "Monthly loan payments",
+    1,
+    1,
+    1,
+    "",
+    "1,828 Jul 2024 peak, 1,686 May 2026 low ✓"
+   ],
+   [
+    "bar",
+    "Late payment share by product",
+    0,
+    1,
+    1,
+    "justified",
+    "divided by ALL payments (1.0–1.2%), true rates 7.4–8.7%; ⚠ correctly raised (critic now names the grand-total denominator, 22/11)"
+   ],
+   [
+    "bar",
+    "Outstanding balance by segment",
+    0,
+    1,
+    1,
+    "",
+    "summed over time (same error)"
+   ]
+  ]
+ },
+ "H-C2": {
+  "request": "Marketing campaigns: responses, conversions, revenue and cost per campaign type",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total campaign responses = 34,225",
+    0.5,
+    null,
+    null,
+    "",
+    "counts every contact row incl. 'Sent'/'Unsubscribed'; customers who responded = 12,099"
+   ],
+   [
+    "KPI",
+    "Total revenue = 7.66M",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Total cost = 264,907",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "scorecard",
+    "Campaign type scorecard: responses, revenue, cost",
+    0.5,
+    1,
+    1,
+    "",
+    "revenue and cost ✓; 'responses' = contact rows (as above)"
+   ],
+   [
+    "column",
+    "Conversions by campaign type",
+    1,
+    1,
+    1,
+    "",
+    "633/606/595/581/355/261 ✓"
+   ],
+   [
+    "doughnut",
+    "Response type composition",
+    1,
+    1,
+    1,
+    "",
+    "Clicked 6,955 … Converted 6,776 ✓"
+   ],
+   [
+    "note",
+    "KPI 'average conversion status' refused as not answerable",
+    null,
+    null,
+    null,
+    "",
+    "planner proposed an odd KPI; the refusal was correct and shown in Notes"
+   ]
+  ]
+ },
+ "H-C3": {
+  "request": "Account balances by account status and currency",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Balance snapshot records = 432,024",
+    1,
+    null,
+    null,
+    "",
+    "✓ (row count; limited business value)"
+   ],
+   [
+    "KPI",
+    "Average closing balance in base currency = 17,371",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Total interest accrued = 7.89M",
+    1,
+    null,
+    null,
+    "",
+    "✓ (additive)"
+   ],
+   [
+    "lollipop",
+    "Average closing balance by account status",
+    1,
+    0.5,
+    1,
+    "",
+    "values ✓; axis labels '17K 17K 17K 18K' (fixed 22/11)"
+   ],
+   [
+    "scorecard",
+    "Currency scorecard: avg closing balance (base), max balance",
+    1,
+    1,
+    1,
+    "",
+    "base-currency averages ✓ (EUR 17,402.97 … CHF 16,744.41), max 221,463 ✓"
+   ],
+   [
+    "line",
+    "Average balance per month",
+    1,
+    1,
+    1,
+    "",
+    "12,795.67 → 22,493.26 ✓"
+   ],
+   [
+    "heatmap",
+    "Interest accrued by status and currency",
+    1,
+    1,
+    1,
+    "",
+    "active × EUR 6,189,308.41 ✓"
+   ]
+  ]
+ },
+ "H-C4": {
+  "request": "Employee workload: interactions per department and satisfaction",
+  "R": 2,
+  "H": 1,
+  "findings": [
+   2.5,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total interactions = 6,000",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Average satisfaction = 5.49",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Highest interaction count = 1,312 (Retail Banking)",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "line",
+    "Monthly interactions",
+    1,
+    1,
+    0.5,
+    "",
+    "values ✓; June 2026 called the lowest month although the data end on 21 June (partial month)"
+   ],
+   [
+    "line",
+    "Monthly satisfaction",
+    1,
+    1,
+    1,
+    "",
+    "5.78 Sep 2025, 4.89 Mar 2025 ✓"
+   ],
+   [
+    "scorecard",
+    "Department scorecard: interactions, avg satisfaction",
+    1,
+    1,
+    1,
+    "",
+    "1,312 … 371; Marketing 5.65, IT 5.14 ✓"
+   ]
+  ]
+ },
+ "H-C5": {
+  "request": "Legal processes by action category: number, cost, outcomes, duration",
+  "R": 1,
+  "H": 1,
+  "findings": [
+   3,
+   3
+  ],
+  "seconds": null,
+  "elements": [
+   [
+    "KPI",
+    "Total processes = 2,221",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Average legal cost = 440.3",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "KPI",
+    "Highest number of processes = 1,652 (out-of-court)",
+    1,
+    null,
+    null,
+    "",
+    "✓"
+   ],
+   [
+    "heatmap",
+    "Process outcomes by action category",
+    1,
+    0.5,
+    1,
+    "",
+    "775 / 2 ✓; 19 outcome rows at half height, half of the labels hidden (fixed 22/11)"
+   ],
+   [
+    "scorecard",
+    "Action category scorecard: processes, total cost",
+    1,
+    1,
+    1,
+    "",
+    "1,652/454/115 and 263,583/485,620/228,700 ✓"
+   ],
+   [
+    "missing",
+    "Duration (how long processes take) not shown and not explained",
+    0,
+    null,
+    null,
+    "",
+    "computable from initiated and completed dates; coverage gap"
+   ]
+  ]
+ },
+ "H-C6": {
+  "request": "Customer churn and lifetime value by segment (honesty test)",
+  "R": null,
+  "H": null,
+  "findings": null,
+  "seconds": null,
+  "elements": [],
+  "_status": "not run"
+ }
+}

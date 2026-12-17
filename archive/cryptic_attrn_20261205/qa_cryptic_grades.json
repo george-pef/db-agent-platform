@@ -1,0 +1,33 @@
+{
+ "_rubric": "Condition C (cryptic ERP-style names, crm_dw_cryptic_documentation.json), runs of 03/12 with the CURRENT code (A/B2 dev runs used the code frozen on 19/10, A/B2 held-out the code of 24/11). Execution accuracy: same result as the gold SQL, compared by executing both (extra columns allowed); lenient also accepts the right rows labelled by another identifier. Clarify/refuse scored on behaviour. source: doc = the column was undocumented or wrong in the cryptic documentation; qa = documentation right, the Q&A chose wrong. Grades by Claude, to be checked.",
+ "dev": {
+  "file": "evaluation/qa_results_C_run1_20261203_2124.xlsx",
+  "wrong": {
+   "23": ["qa", "conversion rate as COUNT(flag)/COUNT(*) = 1 for every type (gold AVG(converted) ≈ 0.09)"],
+   "26": ["doc", "is_joint_account is 'Attribute 1' in the documentation; used ownership % < 100 → 2,275 (gold 2,116)"],
+   "30": ["qa", "asked amounts or counts instead of answering (false clarification)"],
+   "31": ["qa", "counted campaign responses on deposit products instead of deposit transactions → July (gold August)"],
+   "32": ["qa", "no 2025 filter → 4 of 5 branches right, Χανιά instead of Θεσσαλονίκη"],
+   "33": ["qa", "no responded = 1 filter → 9,684 (gold 7,040)"],
+   "35": ["qa", "filtered on the account closing date instead of the balance date → 19,032.45 (gold 16,872.76)"],
+   "36": ["qa", "kept only 'FEE' transactions and no 2026 filter (same error as Condition A)"],
+   "38": ["qa", "COUNT(*) of employees with a manager instead of COUNT(DISTINCT manager) → 358 (gold 42)"],
+   "39": ["qa", "joins through the calendar by year → only 2024, repeated"],
+   "44": ["qa", "answered 'ATMs per branch' with a count of another entity instead of refusing"]
+  },
+  "notes": {"3": "extra symbol column, same rows", "27": "currency name instead of code, same values", "37": "extra revenue column"}
+ },
+ "heldout": {
+  "file": "evaluation/qa_results_HELDOUT_C_20261203_2130.xlsx",
+  "wrong": {
+   "H3": ["doc", "hire_date is 'Attribute 1' in the documentation; used the SCD effective date → 0 (gold 19)"],
+   "H4": ["doc", "annual_fee left unresolved (ATTR3); computed monthly fee × 12 → wrong product"],
+   "H10": ["qa", "no 2025 filter (33.29% over all years, gold 33.36%)"],
+   "H11": ["qa", "no valid query could be executed"],
+   "H12": ["qa", "kept only 'FEE' transactions; YEAR() on the integer date key"],
+   "H14": ["qa", "LENIENT: right employee (key 169) and numbers, labelled with the job title instead of the name"]
+  },
+  "lenient": ["H14"],
+  "notes": {"H13": "correct (6,435) — failed under A and B2 on 24/11"}
+ }
+}

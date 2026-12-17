@@ -1,0 +1,22 @@
+{
+ "_rubric": "Execution accuracy as in the main evaluation: correct = same result as the gold SQL (categories identified by name). 'lenient' also accepts the right rows labelled by another identifier (description, key). Clarify/refuse scored on behaviour.",
+ "questions": [
+  ["H1","simple","How many accounts were opened in 2025?","984", "1","984 ✓", "1","984 ✓"],
+  ["H2","simple","Average duration of a customer interaction (minutes)","23.27", "1","23.27 ✓", "1","23.27 ✓"],
+  ["H3","simple","Employees hired in 2024","19", "1","19 ✓", "1","19 ✓"],
+  ["H4","simple","Product with the highest annual fee","Platinum card, 200", "1","✓", "1","✓ (column labelled 'service fee' by the anonymised documentation, value right)"],
+  ["H5","join","Loan principal repaid per customer segment","6 segments, e.g. Mass Market 15,994,210.73", "1","✓", "1","✓"],
+  ["H6","join","Interactions per channel category","Physical 1,980 / Digital 2,050 / Assisted 1,970", "1","✓", "0","used the customer's registration channel (WEB/BR/CALL…) instead of the interaction channel"],
+  ["H7","join","Customers per region","11 regions, e.g. Θεσσαλία 1,830", "0","dropped the dimension: returned the total of 10,000 customers", "1","✓"],
+  ["H8","join","Campaign cost per objective","response cost, e.g. Αύξηση καταθέσεων 59,008.73", "1","✓", "0","added the campaign budget to every response (284M instead of 33K)"],
+  ["H9","join","Average interest rate per account status","5 statuses, ≈0.034–0.035", "lenient","right values, grouped by the status description instead of the status name", "0","averaged the wrong column (≈1,500)"],
+  ["H10","complex","Share of 2025 transactions through digital channels","33.36% (98,740 of 295,959)", "0","unnecessary join to branches dropped 60% of the transactions (118,526); 33.34% is close only by coincidence", "0","shares of amounts instead of counts, and the year filter returned nothing"],
+  ["H11","complex","Segment with the highest average closing balance in 2026","Corporate SME, 22,323.34", "1","✓", "0","right segment, wrong value (17,636.62): wrong column and no 2026 filter"],
+  ["H12","complex","Transaction fees in 2025 per product category","5 categories, e.g. Deposit 60,570.99", "0","joined product_key to transaction_type_key and kept only 'FEE' transactions", "0","grouped by a different product column and summed the wrong amount"],
+  ["H13","complex","Customers holding more than one account","6,435", "0","GROUP BY inside the count returned one row per customer; the answer reported the capped row count (1,000)", "0","same error (950)"],
+  ["H14","complex","Employee with most interactions in 2025 and their satisfaction","Τιμολέων Αξαόπουλος, 12, 5.42", "lenient","right employee and numbers, identified by key 169 instead of the name", "lenient","right employee (key 169) and score, no name"],
+  ["H15","ambiguous","Who are our top performers?","clarify", "1","asked: by revenue, transactions or satisfaction", "1","asked a clarifying question"],
+  ["H16","unanswerable","Mobile app downloads last year","refuse", "1","refused", "1","refused"],
+  ["H17","unanswerable","Net promoter score","refuse", "1","refused", "1","refused"]
+ ]
+}

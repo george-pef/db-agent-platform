@@ -1,0 +1,350 @@
+{
+ "input": "Which brands get the most engagement per post, and does engagement relate to sentiment? Give me a dashboard",
+ "session_id": "sess-10ne7whp-mxcbuuhj",
+ "intent": "dashboard",
+ "focus": "Analyze which brands get the most engagement per post and how engagement relates to sentiment.",
+ "explicit_chart_type": null,
+ "schema": "social_db",
+ "status": "answered",
+ "needs_hitl": true,
+ "text_answer": null,
+ "sql": "",
+ "dashboard": {
+  "title": "Brand Engagement and Sentiment Analysis",
+  "not_available": [],
+  "summary": [
+   "Company 5 leads in engagement with the highest average likes per post at 101.04 and the highest average retweets/reposts per post at 25.02.",
+   "Company 5 also has the highest average sentiment score at 0.054, indicating a more positive sentiment compared to other brands.",
+   "Overall, the sentiment across posts is generally negative, with an average sentiment score of -0.11 and 472 out of 753 posts being negative."
+  ],
+  "summary_grounded": true,
+  "period": null,
+  "layout": {
+   "pages": [
+    {
+     "name": "Engagement Overview",
+     "rows": 2,
+     "items": [
+      {
+       "findings": true,
+       "w": 4,
+       "h": 2,
+       "r": 0,
+       "c": 0
+      },
+      {
+       "chart": 0,
+       "w": 8,
+       "h": 2,
+       "r": 0,
+       "c": 4
+      }
+     ]
+    },
+    {
+     "name": "Composition",
+     "rows": 1,
+     "items": [
+      {
+       "chart": 1,
+       "w": 12,
+       "h": 1,
+       "r": 0,
+       "c": 0
+      }
+     ]
+    }
+   ],
+   "source": "ai",
+   "adjustments": [
+    "retried: key findings were not placed: added to the first page; page 'Engagement Overview' did not fit: 1 item(s) moved",
+    "page 'Engagement Overview' did not fit: 1 item(s) moved"
+   ]
+  }
+ },
+ "kpis": [
+  {
+   "question": "What is the average Likes per social media post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(likes_count) AS average_likes_per_post FROM fact_post",
+   "columns": [
+    "average_likes_per_post"
+   ],
+   "rows": [
+    [
+     97.3533
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 97.3533,
+    "label": "Average likes per post",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Likes Per Social Media Post",
+   "insight": "The average number of likes per social media post is 97.35. This metric provides a baseline for evaluating the engagement level of individual posts across different brands.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Retweets / Reposts per social media post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(retweets_count) AS average_retweets_reposts FROM fact_post",
+   "columns": [
+    "average_retweets_reposts"
+   ],
+   "rows": [
+    [
+     24.3227
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 24.3227,
+    "label": "Average retweets reposts",
+    "context": "",
+    "value_format": "decimal",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Retweets/Reposts per Post",
+   "insight": "The average number of retweets or reposts per social media post is 24.32. This metric provides a baseline for evaluating the engagement level of individual posts across different brands.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the total number of social media posts?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT COUNT(*) AS total_posts FROM fact_post",
+   "columns": [
+    "total_posts"
+   ],
+   "rows": [
+    [
+     753
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": 753.0,
+    "label": "Total posts",
+    "context": "",
+    "value_format": "integer",
+    "categories": [],
+    "series": []
+   },
+   "title": "Total Number of Social Media Posts",
+   "insight": "The total number of social media posts is 753.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the average Overall Sentiment Score per social media post?",
+   "purpose": "kpi",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT AVG(sentiment_score) AS average_overall_sentiment_score FROM fact_post",
+   "columns": [
+    "average_overall_sentiment_score"
+   ],
+   "rows": [
+    [
+     -0.1081009
+    ]
+   ],
+   "row_count": 1,
+   "spec": {
+    "type": "kpi",
+    "value": -0.1081009,
+    "label": "Average overall sentiment score",
+    "context": "",
+    "value_format": "score",
+    "categories": [],
+    "series": []
+   },
+   "title": "Average Sentiment Score per Post",
+   "insight": "The average overall sentiment score per social media post is -0.11, indicating a generally negative sentiment across posts.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "charts": [
+  {
+   "question": "What is the average Likes per social media post per Brand Name? | What is the average Retweets / Reposts per social media post per Brand Name? | What is the average Overall Sentiment Score per Brand Name?",
+   "purpose": "comparison",
+   "status": "answered",
+   "message": "",
+   "sql": "-- Average Likes per Post by Brand\nSELECT dim_brand.brand_name, AVG(fact_post.likes_count) AS average_likes, COUNT(*) AS n_rows FROM fact_post JOIN dim_brand ON dim_brand.brand_key = fact_post.brand_key GROUP BY dim_brand.brand_name\n\n-- Average Retweets/Reposts by Brand\nSELECT b.brand_name, AVG(smp.retweets_count) AS avg_retweets_reposts, COUNT(*) AS n_rows FROM fact_post AS smp JOIN dim_brand AS b ON b.brand_key = smp.brand_key GROUP BY b.brand_name\n\n-- Average Sentiment Score by Brand\nSELECT dim_brand.brand_name, AVG(fact_post.sentiment_score) AS average_sentiment_score, COUNT(*) AS n_rows FROM fact_post JOIN dim_brand ON fact_post.brand_key = dim_brand.brand_key GROUP BY dim_brand.brand_name",
+   "columns": [
+    "Brand name",
+    "Average Likes per Post by Brand",
+    "Average Retweets/Reposts by Brand",
+    "Average Sentiment Score by Brand"
+   ],
+   "rows": [
+    [
+     "Company 5",
+     101.0391,
+     25.0156,
+     0.0539063
+    ],
+    [
+     "Company 4",
+     99.3409,
+     24.6439,
+     -0.1818182
+    ],
+    [
+     "Company 3",
+     98.4716,
+     24.6705,
+     -0.0136364
+    ],
+    [
+     "Company 2",
+     95.642,
+     24.6667,
+     -0.0777778
+    ],
+    [
+     "Company 1",
+     93.1355,
+     22.7226,
+     -0.3180645
+    ]
+   ],
+   "row_count": 5,
+   "spec": {
+    "type": "scorecard",
+    "categories": [
+     "Company 5",
+     "Company 4",
+     "Company 3",
+     "Company 2",
+     "Company 1"
+    ],
+    "series": [
+     {
+      "name": "Average Likes per Post by Brand",
+      "metric": "Average likes",
+      "values": [
+       101.0391,
+       99.3409,
+       98.4716,
+       95.642,
+       93.1355
+      ],
+      "value_format": "decimal",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Average Retweets/Reposts by Brand",
+      "metric": "Avg retweets reposts",
+      "values": [
+       25.0156,
+       24.6439,
+       24.6705,
+       24.6667,
+       22.7226
+      ],
+      "value_format": "decimal",
+      "purpose": "comparison",
+      "display": "heat"
+     },
+     {
+      "name": "Average Sentiment Score by Brand",
+      "metric": "Average sentiment score",
+      "values": [
+       0.0539063,
+       -0.1818182,
+       -0.0136364,
+       -0.0777778,
+       -0.3180645
+      ],
+      "value_format": "score",
+      "purpose": "comparison",
+      "display": "heat"
+     }
+    ],
+    "value_format": "decimal",
+    "x_label": "Brand name",
+    "y_label": "Average likes"
+   },
+   "title": "Brand scorecard",
+   "insight": "Company 5 receives the highest average likes per post at 101.04, while Company 1 has the lowest at 93.14. This indicates a variation in engagement levels across brands. Company 5 has the highest average retweets/reposts per post at 25.02, while Company 1 has the lowest at 22.72. This indicates a variation in engagement levels across brands. Company 5 has the highest average sentiment score at 0.054, while Company 1 has the lowest at -0.318. This indicates a more positive sentiment for Company 5 compared to Company 1.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  },
+  {
+   "question": "What is the composition of social media posts by Overall Sentiment Label?",
+   "purpose": "composition",
+   "status": "answered",
+   "message": "",
+   "sql": "SELECT sentiment_overall AS overall_sentiment_label, COUNT(*) AS post_count FROM fact_post GROUP BY sentiment_overall",
+   "columns": [
+    "overall_sentiment_label",
+    "post_count"
+   ],
+   "rows": [
+    [
+     "positive",
+     260
+    ],
+    [
+     "negative",
+     472
+    ],
+    [
+     "neutral",
+     21
+    ]
+   ],
+   "row_count": 3,
+   "spec": {
+    "categories": [
+     "negative",
+     "positive",
+     "neutral"
+    ],
+    "series": [
+     {
+      "name": "Post count",
+      "values": [
+       472.0,
+       260.0,
+       21.0
+      ]
+     }
+    ],
+    "type": "doughnut",
+    "y_label": "Post count",
+    "x_label": "Overall sentiment label",
+    "value_format": "integer"
+   },
+   "title": "Social Media Posts by Sentiment",
+   "insight": "The majority of social media posts are negative, with 472 posts, while positive posts account for 260. Neutral posts are the least common, with only 21.",
+   "grounding_passed": true,
+   "issues": [],
+   "has_chart": true
+  }
+ ],
+ "error": null
+}
