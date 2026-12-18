@@ -71,6 +71,8 @@ every run.
 **Interactive map of all agents:** [Agent Ring](https://george-pef.github.io/db-agent-platform/docs/agent_ring.html)
 (click an agent for its role, inputs, outputs, model and the evaluation evidence; source `docs/agent_ring.html`).
 
+**Example dashboards:** [eight requests and every page of the dashboard each one produced](docs/dashboards.md).
+
 ```
                          ┌──────────────────────────────────────────┐
   MySQL database ──────► │ Project 1 · Documentation (LangGraph)    │
